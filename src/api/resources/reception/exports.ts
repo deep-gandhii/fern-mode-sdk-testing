@@ -1,0 +1,16 @@
+export * from './client';
+export * as receptionists from './resources/receptionists/exports';
+export * as team from './resources/team/exports';
+export * as phoneNumbers from './resources/phoneNumbers/exports';
+export * as assets from './resources/assets/exports';
+export * as services from './resources/services/exports';
+export * as products from './resources/products/exports';
+export * as staff from './resources/staff/exports';
+export * as holidays from './resources/holidays/exports';
+export * as locations from './resources/locations/exports';
+export * as businessProfile from './resources/businessProfile/exports';
+export * as knowledgeSources from './resources/knowledgeSources/exports';
+export * as workspaces from './resources/workspaces/exports';
+export * as subscriptions from './resources/subscriptions/exports';
+export * as tiers from './resources/tiers/exports';
+export * as billing from './resources/billing/exports';
