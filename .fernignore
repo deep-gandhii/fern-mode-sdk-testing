@@ -1,0 +1,19 @@
+# Specify files that shouldn't be modified by Fern
+
+README.md
+AGENTS.md
+assets/
+
+tests/custom/
+
+.agents/
+
+src/wrapper
+src/index.ts
+
+.github/workflows
+.npmignore
+
+.fern/replay.lock
+.fern/replay.yml
+.gitattributes
