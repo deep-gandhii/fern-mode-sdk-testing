@@ -1,0 +1,33 @@
+from ....types import (
+    UpdateAuthConnectionsResponse,
+    UpdateAuthConnectionsResponse_Oauth2ClientCredentials,
+    UpdateAuthConnectionsResponse_RefreshTokenAuth,
+    UpdateAuthConnectionsResponse_BasicAuth,
+    UpdateAuthConnectionsResponse_BearerAuth,
+    UpdateAuthConnectionsResponse_Oauth2Jwt,
+    UpdateAuthConnectionsResponse_PrivateKeyJwt,
+    UpdateAuthConnectionsResponse_Mtls,
+    UpdateAuthConnectionsResponse_CustomHeaderAuth,
+    UpdateAuthConnectionsResponse_ApiIntegrationOauth2AuthCode,
+    UpdateAuthConnectionsResponse_ApiIntegrationOauth2CustomApp,
+    UpdateAuthConnectionsResponse_WhatsappAuth,
+    UpdateAuthConnectionsResponse_SlackBotAuth,
+    UpdateAuthConnectionsResponse_UrlSecret,
+)
+
+__all__ = [
+    "UpdateAuthConnectionsResponse",
+    "UpdateAuthConnectionsResponse_Oauth2ClientCredentials",
+    "UpdateAuthConnectionsResponse_RefreshTokenAuth",
+    "UpdateAuthConnectionsResponse_BasicAuth",
+    "UpdateAuthConnectionsResponse_BearerAuth",
+    "UpdateAuthConnectionsResponse_Oauth2Jwt",
+    "UpdateAuthConnectionsResponse_PrivateKeyJwt",
+    "UpdateAuthConnectionsResponse_Mtls",
+    "UpdateAuthConnectionsResponse_CustomHeaderAuth",
+    "UpdateAuthConnectionsResponse_ApiIntegrationOauth2AuthCode",
+    "UpdateAuthConnectionsResponse_ApiIntegrationOauth2CustomApp",
+    "UpdateAuthConnectionsResponse_WhatsappAuth",
+    "UpdateAuthConnectionsResponse_SlackBotAuth",
+    "UpdateAuthConnectionsResponse_UrlSecret",
+]
