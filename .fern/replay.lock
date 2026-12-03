@@ -108,20 +108,26 @@ generations:
     cli_version: unknown
     generator_versions:
       fernapi/fern-typescript-sdk: 3.88.2
-current_generation: 634f3b164a3bddf928fe06ecd3df66faa21b430c
+  - commit_sha: ec6eaa6de0d667492eae374d1aaf8386976bd903
+    tree_hash: de633d1dae4abb22bdce7a458dc396c9eb094907
+    timestamp: 2026-12-03T01:44:23.829Z
+    cli_version: unknown
+    generator_versions:
+      fernapi/fern-typescript-sdk: next
+current_generation: ec6eaa6de0d667492eae374d1aaf8386976bd903
 patches:
   - id: patch-f50f1558
     content_hash: sha256:5a09c3db02b795ab544221e13bf2681e7f9bb43c07e8cd96ac063a405dc3a2c6
     original_commit: f50f1558f741e331dd3949ded57771c012ef27ab
     original_message: Add missing methods and test (#399)
     original_author: Paul Asjes <paul.asjes@elevenlabs.io>
-    base_generation: 634f3b164a3bddf928fe06ecd3df66faa21b430c
+    base_generation: ec6eaa6de0d667492eae374d1aaf8386976bd903
     files:
       - tests/unit/wrapper/music.test.ts
     patch_content: |
       diff --git a/tests/unit/wrapper/music.test.ts b/tests/unit/wrapper/music.test.ts
       new file mode 100644
-      index 00000000..733d6344
+      index 0000000..733d634
       --- /dev/null
       +++ b/tests/unit/wrapper/music.test.ts
       @@ -0,0 +1,19 @@
