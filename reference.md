@@ -1621,7 +1621,7 @@ client.voices().pvc().samples().delete(
 <dl>
 <dd>
 
-**requestParameters:** `com.elevenlabs.api.resources.voices.pvc.samples.requests.DeleteSamplesRequest` — _optional_ Request Parameters Object
+**requestParameters:** `com.fern.api.resources.voices.pvc.samples.requests.DeleteSamplesRequest` — _optional_ Request Parameters Object
 
 </dd>
 </dl>
@@ -1936,7 +1936,7 @@ client.voices().pvc().samples().speakers().audio().get(
 <dl>
 <dd>
 
-**requestParameters:** `com.elevenlabs.api.resources.voices.pvc.samples.speakers.audio.requests.GetAudioRequest` — _optional_ Request Parameters Object
+**requestParameters:** `com.fern.api.resources.voices.pvc.samples.speakers.audio.requests.GetAudioRequest` — _optional_ Request Parameters Object
 
 </dd>
 </dl>
@@ -2292,7 +2292,7 @@ client.voices().samples().audio().get(
 <dl>
 <dd>
 
-**requestParameters:** `com.elevenlabs.api.resources.voices.samples.audio.requests.GetAudioRequest` — _optional_ Request Parameters Object
+**requestParameters:** `com.fern.api.resources.voices.samples.audio.requests.GetAudioRequest` — _optional_ Request Parameters Object
 
 </dd>
 </dl>
@@ -3346,7 +3346,7 @@ client.dubbing().audio().get(
 <dl>
 <dd>
 
-**requestParameters:** `com.elevenlabs.api.resources.dubbing.audio.requests.GetAudioRequest` — _optional_ Request Parameters Object
+**requestParameters:** `com.fern.api.resources.dubbing.audio.requests.GetAudioRequest` — _optional_ Request Parameters Object
 
 </dd>
 </dl>
@@ -4121,7 +4121,7 @@ client.dubbing().project().language().transcript().updateSegments(
 </dl>
 </details>
 
-<details><summary><code>client.dubbing.project.language.transcript.regenerate(projectId, languageId, requestParameters) -> DubbingRegenerateResponse</code></summary>
+<details><summary><code>client.dubbing.project.language.transcript.regenerate(projectId, languageId, bodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost) -> DubbingRegenerateResponse</code></summary>
 <dl>
 <dd>
 
@@ -4152,7 +4152,7 @@ Enterprise only. Re-dub a target from its edited transcript, re-synthesizing onl
 client.dubbing().project().language().transcript().regenerate(
     projectId,
     languageId,
-    requestParameters
+    bodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost
 );
 ```
 
@@ -4185,7 +4185,7 @@ client.dubbing().project().language().transcript().regenerate(
 <dl>
 <dd>
 
-**requestParameters:** `RegenerateTranscriptRequest` — _optional_ Request Parameters Object
+**bodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost:** `BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost` — _optional_ Request Body
 
 </dd>
 </dl>
@@ -4253,7 +4253,7 @@ client.dubbing().project().transcript().get(
 <dl>
 <dd>
 
-**requestParameters:** `com.elevenlabs.api.resources.dubbing.project.transcript.requests.GetTranscriptRequest` — _optional_ Request Parameters Object
+**requestParameters:** `com.fern.api.resources.dubbing.project.transcript.requests.GetTranscriptRequest` — _optional_ Request Parameters Object
 
 </dd>
 </dl>
@@ -6201,7 +6201,7 @@ client.agents().conversations().audio().get(
 <dl>
 <dd>
 
-**requestParameters:** `com.elevenlabs.api.resources.agents.conversations.audio.requests.GetAudioRequest` — _optional_ Request Parameters Object
+**requestParameters:** `com.fern.api.resources.agents.conversations.audio.requests.GetAudioRequest` — _optional_ Request Parameters Object
 
 </dd>
 </dl>
@@ -9011,7 +9011,7 @@ client.agents().knowledgeBase().documents().bulkDelete(bodyBulkDeleteKnowledgeBa
 
 ## Agents KnowledgeBase Documents Summaries
 
-<details><summary><code>client.agents.knowledgeBase.documents.summaries.get(requestParameters) -> Map&lt;String, com.elevenlabs.api.resources.agents.knowledgebase.documents.summaries.types.GetSummariesResponse&gt;</code></summary>
+<details><summary><code>client.agents.knowledgeBase.documents.summaries.get(requestParameters) -> Map&lt;String, com.fern.api.resources.agents.knowledgebase.documents.summaries.types.GetSummariesResponse&gt;</code></summary>
 <dl>
 <dd>
 
@@ -9055,7 +9055,7 @@ client.agents().knowledgeBase().documents().summaries().get(requestParameters);
 <dl>
 <dd>
 
-**requestParameters:** `com.elevenlabs.api.resources.agents.knowledgebase.documents.summaries.requests.GetSummariesRequest` — _optional_ Request Parameters Object
+**requestParameters:** `com.fern.api.resources.agents.knowledgebase.documents.summaries.requests.GetSummariesRequest` — _optional_ Request Parameters Object
 
 </dd>
 </dl>
@@ -13269,7 +13269,7 @@ client.agents().mcpServers().tools().list(
 <dl>
 <dd>
 
-**requestParameters:** `com.elevenlabs.api.resources.agents.mcpservers.tools.requests.ListToolsRequest` — _optional_ Request Parameters Object
+**requestParameters:** `com.fern.api.resources.agents.mcpservers.tools.requests.ListToolsRequest` — _optional_ Request Parameters Object
 
 </dd>
 </dl>
@@ -17082,7 +17082,7 @@ client.agents().procedures().drafts().delete(
 <dl>
 <dd>
 
-**requestParameters:** `com.elevenlabs.api.resources.agents.procedures.drafts.requests.DeleteDraftsRequest` — _optional_ Request Parameters Object
+**requestParameters:** `com.fern.api.resources.agents.procedures.drafts.requests.DeleteDraftsRequest` — _optional_ Request Parameters Object
 
 </dd>
 </dl>
@@ -22967,7 +22967,7 @@ client.studio().projects().chapters().snapshots().list(
 <dl>
 <dd>
 
-**requestParameters:** `com.elevenlabs.api.resources.studio.projects.chapters.snapshots.requests.ListSnapshotsRequest` — _optional_ Request Parameters Object
+**requestParameters:** `com.fern.api.resources.studio.projects.chapters.snapshots.requests.ListSnapshotsRequest` — _optional_ Request Parameters Object
 
 </dd>
 </dl>
@@ -23051,7 +23051,7 @@ client.studio().projects().chapters().snapshots().get(
 <dl>
 <dd>
 
-**requestParameters:** `com.elevenlabs.api.resources.studio.projects.chapters.snapshots.requests.GetSnapshotsRequest` — _optional_ Request Parameters Object
+**requestParameters:** `com.fern.api.resources.studio.projects.chapters.snapshots.requests.GetSnapshotsRequest` — _optional_ Request Parameters Object
 
 </dd>
 </dl>
@@ -24078,7 +24078,7 @@ client.speechToText().transcripts().get(
 <dl>
 <dd>
 
-**requestParameters:** `com.elevenlabs.api.resources.speechtotext.transcripts.requests.GetTranscriptsRequest` — _optional_ Request Parameters Object
+**requestParameters:** `com.fern.api.resources.speechtotext.transcripts.requests.GetTranscriptsRequest` — _optional_ Request Parameters Object
 
 </dd>
 </dl>
@@ -24718,7 +24718,7 @@ client.reception().receptionists().procedures().list(
 <dl>
 <dd>
 
-**requestParameters:** `com.elevenlabs.api.resources.reception.receptionists.procedures.requests.ListProceduresRequest` — Request Parameters Object
+**requestParameters:** `com.fern.api.resources.reception.receptionists.procedures.requests.ListProceduresRequest` — Request Parameters Object
 
 </dd>
 </dl>
@@ -25565,7 +25565,7 @@ client.reception().phoneNumbers().list(requestParameters);
 <dl>
 <dd>
 
-**requestParameters:** `com.elevenlabs.api.resources.reception.phonenumbers.requests.ListPhoneNumbersRequest` — Request Parameters Object
+**requestParameters:** `com.fern.api.resources.reception.phonenumbers.requests.ListPhoneNumbersRequest` — Request Parameters Object
 
 </dd>
 </dl>
@@ -25752,7 +25752,7 @@ client.reception().phoneNumbers().delete(
 <dl>
 <dd>
 
-**requestParameters:** `com.elevenlabs.api.resources.reception.phonenumbers.requests.DeletePhoneNumbersRequest` — Request Parameters Object
+**requestParameters:** `com.fern.api.resources.reception.phonenumbers.requests.DeletePhoneNumbersRequest` — Request Parameters Object
 
 </dd>
 </dl>
@@ -29629,7 +29629,7 @@ client.serviceAccounts().apiKeys().disable(
 <dl>
 <dd>
 
-**requestParameters:** `com.elevenlabs.api.resources.serviceaccounts.apikeys.requests.DisableApiKeysRequest` — _optional_ Request Parameters Object
+**requestParameters:** `com.fern.api.resources.serviceaccounts.apikeys.requests.DisableApiKeysRequest` — _optional_ Request Parameters Object
 
 </dd>
 </dl>
@@ -30080,6 +30080,72 @@ client.workspace().groups().search(requestParameters);
 </dl>
 </details>
 
+<details><summary><code>client.workspace.groups.updateUsageLimit(groupId, updateWorkspaceGroupUsageLimitRequestModel) -> UpdateWorkspaceGroupUsageLimitResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Sets the monthly credit usage limit of a billing group, or removes it with `unlimited`. Requires admin access.
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.workspace().groups().updateUsageLimit(
+    groupId,
+    updateWorkspaceGroupUsageLimitRequestModel
+);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**groupId:** `String` — The ID of the target group.
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**updateWorkspaceGroupUsageLimitRequestModel:** `UpdateWorkspaceGroupUsageLimitRequestModel` — Request Body
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
 ## Workspace Groups Members
 
 <details><summary><code>client.workspace.groups.members.remove(groupId, bodyDeleteMemberFromUserGroupV1WorkspaceGroupsGroupIdMembersRemovePost) -> DeleteWorkspaceGroupMemberResponseModel</code></summary>
@@ -30311,6 +30377,72 @@ client.workspace().members().update(updateMemberRequest);
 </dl>
 </details>
 
+<details><summary><code>client.workspace.members.getUsageLimit(userId, requestParameters) -> GetMemberUsageLimitResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns the monthly credit usage limit of a workspace member or service account. Limited to workspace administrators and to service accounts with the `usage_limits_manage` workspace permission.
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.workspace().members().getUsageLimit(
+    userId,
+    requestParameters
+);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**userId:** `String` — User ID of the target user.
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestParameters:** `GetUsageLimitMembersRequest` — _optional_ Request Parameters Object
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.workspace.members.updateUsageLimit(userId, updateMemberUsageLimitRequestModel) -> UpdateMemberUsageLimitResponseModel</code></summary>
 <dl>
 <dd>
@@ -30323,7 +30455,7 @@ client.workspace().members().update(updateMemberRequest);
 <dl>
 <dd>
 
-Sets or clears the monthly credit usage limit of a workspace member or service account. This endpoint may only be called by workspace administrators.
+Sets or clears the monthly credit usage limit of a workspace member or service account. Limited to workspace administrators and to service accounts with the `usage_limits_manage` workspace permission.
 
 </dd>
 </dl>
@@ -32223,7 +32355,7 @@ client.customerSupport().tags().list(requestParameters);
 <dl>
 <dd>
 
-**requestParameters:** `com.elevenlabs.api.resources.customersupport.tags.requests.ListTagsRequest` — _optional_ Request Parameters Object
+**requestParameters:** `com.fern.api.resources.customersupport.tags.requests.ListTagsRequest` — _optional_ Request Parameters Object
 
 </dd>
 </dl>
@@ -34714,7 +34846,7 @@ client.assets().list(requestParameters);
 <dl>
 <dd>
 
-**requestParameters:** `com.elevenlabs.api.resources.assets.requests.ListAssetsRequest` — _optional_ Request Parameters Object
+**requestParameters:** `com.fern.api.resources.assets.requests.ListAssetsRequest` — _optional_ Request Parameters Object
 
 </dd>
 </dl>
@@ -34835,7 +34967,7 @@ client.assets().get(
 <dl>
 <dd>
 
-**requestParameters:** `com.elevenlabs.api.resources.assets.requests.GetAssetsRequest` — _optional_ Request Parameters Object
+**requestParameters:** `com.fern.api.resources.assets.requests.GetAssetsRequest` — _optional_ Request Parameters Object
 
 </dd>
 </dl>
@@ -34901,7 +35033,7 @@ client.assets().delete(
 <dl>
 <dd>
 
-**requestParameters:** `com.elevenlabs.api.resources.assets.requests.DeleteAssetsRequest` — _optional_ Request Parameters Object
+**requestParameters:** `com.fern.api.resources.assets.requests.DeleteAssetsRequest` — _optional_ Request Parameters Object
 
 </dd>
 </dl>
