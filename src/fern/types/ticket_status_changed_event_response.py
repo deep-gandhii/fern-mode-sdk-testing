@@ -1,0 +1,84 @@
+from __future__ import annotations
+import typing
+from typing import Union
+from pydantic import Field
+from typing import Optional
+from typing import Any
+from typing import Annotated
+from pydantic import TypeAdapter
+from .utils.base_model import BaseModel
+from .ticket_event_visibility import TicketEventVisibility
+from .ticket_status import TicketStatus
+from .ticket_event_requester_author_response import TicketEventRequesterAuthorResponse
+from .ticket_event_ai_agent_author_response import TicketEventAiAgentAuthorResponse
+from .ticket_event_human_agent_author_response import (
+    TicketEventHumanAgentAuthorResponse,
+)
+
+
+# fernMode variant type for a shared-component member of TicketStatusChangedEventResponseAuthor
+class TicketStatusChangedEventResponseAuthor_Requester(
+    TicketEventRequesterAuthorResponse
+):
+    pass
+
+
+# fernMode variant type for a shared-component member of TicketStatusChangedEventResponseAuthor
+class TicketStatusChangedEventResponseAuthor_AiAgent(TicketEventAiAgentAuthorResponse):
+    pass
+
+
+# fernMode variant type for a shared-component member of TicketStatusChangedEventResponseAuthor
+class TicketStatusChangedEventResponseAuthor_HumanAgent(
+    TicketEventHumanAgentAuthorResponse
+):
+    pass
+
+
+# Union type for TicketStatusChangedEventResponseAuthor
+# Pydantic will attempt to validate against each type in order
+TicketStatusChangedEventResponseAuthor = Union[
+    TicketEventRequesterAuthorResponse,
+    TicketEventAiAgentAuthorResponse,
+    TicketEventHumanAgentAuthorResponse,
+]
+# TypeAdapter for runtime validation of TicketStatusChangedEventResponseAuthor
+# This allows validation of Union types which are not directly instantiable
+from pydantic import TypeAdapter
+
+TicketStatusChangedEventResponseAuthor_adapter = TypeAdapter(
+    TicketStatusChangedEventResponseAuthor
+)
+
+
+TicketStatusChangedEventResponseType = typing.Union[
+    typing.Literal["status_changed"], typing.Any
+]
+
+
+class TicketStatusChangedEventResponse(BaseModel):
+    """TicketStatusChangedEventResponse
+
+    :param id: id
+    :type id: str
+    :param visibility: visibility
+    :type visibility: TicketEventVisibility
+    :param author: author
+    :type author: TicketStatusChangedEventResponseAuthor
+    :param created_at_unix_secs: created_at_unix_secs
+    :type created_at_unix_secs: int
+    :param type: type
+    :type type: TicketStatusChangedEventResponseType
+    :param before: before
+    :type before: TicketStatus
+    :param after: after
+    :type after: TicketStatus
+    """
+
+    id: str
+    visibility: TicketEventVisibility
+    author: TicketStatusChangedEventResponseAuthor
+    created_at_unix_secs: int
+    type: TicketStatusChangedEventResponseType = Field(default="status_changed")
+    before: TicketStatus
+    after: TicketStatus

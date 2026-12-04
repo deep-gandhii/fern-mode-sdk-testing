@@ -1,0 +1,7 @@
+from __future__ import annotations
+import typing
+from typing import Any
+
+AgentConversationTicketSource = typing.Union[
+    typing.Literal["qa", "agent", "manual"], typing.Any
+]
