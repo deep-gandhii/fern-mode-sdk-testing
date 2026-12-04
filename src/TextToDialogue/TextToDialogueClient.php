@@ -93,8 +93,8 @@ class TextToDialogueClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return \Psr\Http\Message\StreamInterface The response body, read as it arrives. getContents() or (string) returns the whole body. Call close() if you stop reading early.
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function convert(
     \ElevenLabs\TextToDialogue\Requests\BodyTextToDialogueMultiVoiceV1TextToDialoguePost $request,
@@ -137,8 +137,8 @@ class TextToDialogueClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return \Psr\Http\Message\StreamInterface The response body, read as it arrives. getContents() or (string) returns the whole body. Call close() if you stop reading early.
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function stream(
     \ElevenLabs\TextToDialogue\Requests\BodyTextToDialogueMultiVoiceStreamingV1TextToDialogueStreamPost $request,
@@ -228,8 +228,8 @@ class TextToDialogueClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\AudioWithTimestampsAndVoiceSegmentsResponseModel
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function convertWithTimestamps(
     \ElevenLabs\TextToDialogue\Requests\BodyTextToDialogueFullWithTimestamps $request,
@@ -262,7 +262,7 @@ class TextToDialogueClient extends BaseService
         \ElevenLabs\Types\AudioWithTimestampsAndVoiceSegmentsResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );

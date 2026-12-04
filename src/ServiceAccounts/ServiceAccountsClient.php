@@ -70,8 +70,8 @@ class ServiceAccountsClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\WorkspaceServiceAccountListResponseModel
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function list(
     ?array $options = null
@@ -93,7 +93,7 @@ class ServiceAccountsClient extends BaseService
         \ElevenLabs\Types\WorkspaceServiceAccountListResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -114,8 +114,8 @@ class ServiceAccountsClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\WorkspaceCreateServiceAccountResponseModel
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function create(
     \ElevenLabs\ServiceAccounts\Requests\BodyCreateServiceAccountV1ServiceAccountsPost $request,
@@ -141,7 +141,7 @@ class ServiceAccountsClient extends BaseService
         \ElevenLabs\Types\WorkspaceCreateServiceAccountResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );

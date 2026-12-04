@@ -75,8 +75,8 @@ class SettingsClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\VoiceSettings
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function getDefault(?array $options = null): ?\ElevenLabs\Types\VoiceSettings
   {
@@ -94,7 +94,7 @@ class SettingsClient extends BaseService
     try {
       $result = Serializer::deserialize($data, \ElevenLabs\Types\VoiceSettings::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -115,8 +115,8 @@ class SettingsClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\VoiceSettings
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function get(string $voiceId, ?array $options = null): ?\ElevenLabs\Types\VoiceSettings
   {
@@ -136,7 +136,7 @@ class SettingsClient extends BaseService
     try {
       $result = Serializer::deserialize($data, \ElevenLabs\Types\VoiceSettings::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -158,8 +158,8 @@ class SettingsClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\EditVoiceSettingsResponseModel
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function update(
     string $voiceId,
@@ -188,7 +188,7 @@ class SettingsClient extends BaseService
         \ElevenLabs\Types\EditVoiceSettingsResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );

@@ -24,6 +24,9 @@ class MembersClient extends BaseService
   /** @var array|null Method-level configuration for update */
   protected ?array $updateConfig = null;
 
+  /** @var array|null Method-level configuration for getUsageLimit */
+  protected ?array $getUsageLimitConfig = null;
+
   /** @var array|null Method-level configuration for updateUsageLimit */
   protected ?array $updateUsageLimitConfig = null;
 
@@ -52,6 +55,18 @@ class MembersClient extends BaseService
   }
 
   /**
+   * Set method-level configuration for getUsageLimit.
+   *
+   * @param array $config Configuration overrides for this method
+   * @return $this
+   */
+  public function setGetUsageLimitConfig(array $config): static
+  {
+    $this->getUsageLimitConfig = $config;
+    return $this;
+  }
+
+  /**
    * Set method-level configuration for updateUsageLimit.
    *
    * @param array $config Configuration overrides for this method
@@ -75,8 +90,8 @@ class MembersClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?array<\ElevenLabs\Types\WorkspaceMemberResponseModel>
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function list(?array $options = null): ?array
   {
@@ -97,7 +112,7 @@ class MembersClient extends BaseService
         \ElevenLabs\Types\WorkspaceMemberResponseModel::class . '[]'
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -118,8 +133,8 @@ class MembersClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\UpdateWorkspaceMemberResponseModel
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function update(
     \ElevenLabs\Workspace\Members\Requests\UpdateMemberRequest $request,
@@ -145,7 +160,7 @@ class MembersClient extends BaseService
         \ElevenLabs\Types\UpdateWorkspaceMemberResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -154,7 +169,54 @@ class MembersClient extends BaseService
   }
 
   /**
-   * Sets or clears the monthly credit usage limit of a workspace member or service account. This endpoint may only be called by workspace administrators.
+   * Returns the monthly credit usage limit of a workspace member or service account. Limited to workspace administrators and to service accounts with the `usage_limits_manage` workspace permission.
+   *
+   * @param string $userId User ID of the target user.
+   * @param ?array{
+   *   baseUrl?: string,
+   *   maxRetries?: int,
+   *   timeout?: float,
+   *   headers?: array<string, string>,
+   *   queryParameters?: array<string, mixed>,
+   *   bodyProperties?: array<string, mixed>,
+   * } $options
+   * @return ?\ElevenLabs\Types\GetMemberUsageLimitResponseModel
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
+   */
+  public function getUsageLimit(
+    string $userId,
+    ?array $options = null
+  ): ?\ElevenLabs\Types\GetMemberUsageLimitResponseModel {
+    $resolvedConfig = $this->getResolvedConfig($this->getUsageLimitConfig, $options);
+    $response = $this->sendJsonRequest(
+      new JsonApiRequest(
+        baseUrl: $this->getBaseUrl($resolvedConfig),
+        path: '/v1/workspace/members/' .
+          \ElevenLabs\Core\Client\RawClient::encodePathParam($userId) .
+          '/usage-limit',
+        method: HttpMethod::GET
+      ),
+      $resolvedConfig
+    );
+    $data = $response->getBody()->getContents();
+
+    try {
+      $result = Serializer::deserialize(
+        $data,
+        \ElevenLabs\Types\GetMemberUsageLimitResponseModel::class
+      );
+    } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
+      throw new \ElevenLabs\Exceptions\FernException(
+        message: "Failed to deserialize the response: {$e->getMessage()}",
+        previous: $e
+      );
+    }
+    return $result;
+  }
+
+  /**
+   * Sets or clears the monthly credit usage limit of a workspace member or service account. Limited to workspace administrators and to service accounts with the `usage_limits_manage` workspace permission.
    *
    * @param string $userId User ID of the target user.
    * @param \ElevenLabs\Workspace\Members\Requests\UpdateMemberUsageLimitRequestModel $request Request body
@@ -167,8 +229,8 @@ class MembersClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\UpdateMemberUsageLimitResponseModel
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function updateUsageLimit(
     string $userId,
@@ -197,7 +259,7 @@ class MembersClient extends BaseService
         \ElevenLabs\Types\UpdateMemberUsageLimitResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );

@@ -46,8 +46,8 @@ class SummariesClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?array<string, \ElevenLabs\Agents\Summaries\Types\GetSummariesResponseValue>
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function get(
     \ElevenLabs\Agents\Summaries\Requests\GetSummariesRequest $request = new \ElevenLabs\Agents\Summaries\Requests\GetSummariesRequest(),
@@ -72,7 +72,7 @@ class SummariesClient extends BaseService
     try {
       $result = $this->decodeJson($data);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );

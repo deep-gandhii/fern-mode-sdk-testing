@@ -62,8 +62,8 @@ class HoldAudioClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\PostAgentHoldAudioResponseModel
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function create(
     string $agentId,
@@ -89,7 +89,7 @@ class HoldAudioClient extends BaseService
         \ElevenLabs\Types\PostAgentHoldAudioResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -110,8 +110,8 @@ class HoldAudioClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\DeleteAgentHoldAudioResponseModel
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function delete(
     string $agentId,
@@ -136,7 +136,7 @@ class HoldAudioClient extends BaseService
         \ElevenLabs\Types\DeleteAgentHoldAudioResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );

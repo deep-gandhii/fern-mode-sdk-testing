@@ -37,8 +37,8 @@ class DraftsWireTest extends TestCase
     );
 
     $positionInput = new \ElevenLabs\Types\PositionInput([
-      'x' => 1.14,
-      'y' => 7
+      'x' => 6.78,
+      'y' => 8.18
     ]);
 
     $workflowEdgeModelInput = new \ElevenLabs\Types\WorkflowEdgeModelInput([

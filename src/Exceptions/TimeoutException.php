@@ -12,7 +12,7 @@ use Throwable;
  * catch this type specifically to distinguish timeouts from other
  * transport failures.
  */
-class TimeoutException extends ElevenlabsApiException
+class TimeoutException extends FernApiException
 {
   public function __construct(string $message, ?Throwable $previous = null)
   {

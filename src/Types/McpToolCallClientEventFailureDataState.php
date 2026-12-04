@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElevenLabs\Types;
 
-enum McpToolCallMcpToolCallFailureState: string
+enum McpToolCallClientEventFailureDataState: string
 {
   case Failure = 'failure';
 }

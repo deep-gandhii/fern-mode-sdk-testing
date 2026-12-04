@@ -64,7 +64,7 @@ class ProductsWireTest extends TestCase
     $sdk->reception->products->list(
       request: new \ElevenLabs\Reception\Products\Requests\ListProductsRequest([
         'group' => 'group',
-        'isActive' => false,
+        'isActive' => true,
         'xiWorkspaceId' => 'xi-workspace-id'
       ])
     );
@@ -131,16 +131,16 @@ class ProductsWireTest extends TestCase
 
     $receptionIntakeQuestion = new \ElevenLabs\Types\ReceptionIntakeQuestion([
       'id' => 'intakeq_4801jx8k3m5n7p9q2r4s6t8v0w2y',
-      'label' => 'irure amet',
+      'label' => 'minim',
       'kind' => $intakeQuestionKind,
       'options' => [],
-      'required' => false,
+      'required' => true,
       'isActive' => true
     ]);
 
     $receptionGroupMembership = new \ElevenLabs\Types\ReceptionGroupMembership([
-      'label' => 'Ut id l',
-      'rank' => 9
+      'label' => 'etdese',
+      'rank' => 8
     ]);
 
     $orderFulfillmentType = \ElevenLabs\Types\OrderFulfillmentType::Pickup->value;
@@ -150,15 +150,15 @@ class ProductsWireTest extends TestCase
       'pricingMode' => $pricingMode,
       'intakeQuestions' => [],
       'groups' => [],
-      'ungroupedRank' => 2,
-      'name' => 'dolor in Duis',
-      'description' => 'Excepteur ',
-      'price' => 4.05,
+      'ungroupedRank' => 6,
+      'name' => 'Excep',
+      'description' => 'dolore exercit',
+      'price' => 5.03,
       'isActive' => true,
       'orderable' => true,
       'allowedFulfillmentTypes' => [],
       'locationIds' => [],
-      'trackQuantity' => true
+      'trackQuantity' => false
     ]);
     $sdk->reception->products->create(request: $request);
 
@@ -289,16 +289,16 @@ class ProductsWireTest extends TestCase
 
     $receptionIntakeQuestion = new \ElevenLabs\Types\ReceptionIntakeQuestion([
       'id' => 'intakeq_4801jx8k3m5n7p9q2r4s6t8v0w2y',
-      'label' => 'irure amet',
+      'label' => 'minim',
       'kind' => $intakeQuestionKind,
       'options' => [],
-      'required' => false,
+      'required' => true,
       'isActive' => true
     ]);
 
     $receptionGroupMembership = new \ElevenLabs\Types\ReceptionGroupMembership([
-      'label' => 'Ut id l',
-      'rank' => 9
+      'label' => 'etdese',
+      'rank' => 8
     ]);
 
     $orderFulfillmentType = \ElevenLabs\Types\OrderFulfillmentType::Pickup->value;
@@ -308,11 +308,11 @@ class ProductsWireTest extends TestCase
       'pricingMode' => $pricingMode,
       'intakeQuestions' => [],
       'groups' => [],
-      'ungroupedRank' => 10,
-      'name' => 'sint ',
-      'description' => 'deserunt veli',
-      'price' => 1.68,
-      'isActive' => true,
+      'ungroupedRank' => 8,
+      'name' => 'quis nulla inci',
+      'description' => 'culpa ',
+      'price' => 2.77,
+      'isActive' => false,
       'orderable' => false,
       'allowedFulfillmentTypes' => [],
       'locationIds' => [],

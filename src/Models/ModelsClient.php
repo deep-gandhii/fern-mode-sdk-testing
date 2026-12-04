@@ -45,8 +45,8 @@ class ModelsClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?array<\ElevenLabs\Types\Model>
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function list(?array $options = null): ?array
   {
@@ -64,7 +64,7 @@ class ModelsClient extends BaseService
     try {
       $result = Serializer::deserialize($data, \ElevenLabs\Types\Model::class . '[]');
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );

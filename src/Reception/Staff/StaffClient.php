@@ -106,8 +106,8 @@ class StaffClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?array<\ElevenLabs\Types\ReceptionStaffResource>
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function list(
     \ElevenLabs\Reception\Staff\Requests\ListStaffRequest $request,
@@ -135,7 +135,7 @@ class StaffClient extends BaseService
         \ElevenLabs\Types\ReceptionStaffResource::class . '[]'
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -156,8 +156,8 @@ class StaffClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\ReceptionStaffResource
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function create(
     \ElevenLabs\Reception\Staff\Requests\ReceptionCreateStaffRequest $request,
@@ -185,7 +185,7 @@ class StaffClient extends BaseService
     try {
       $result = Serializer::deserialize($data, \ElevenLabs\Types\ReceptionStaffResource::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -207,8 +207,8 @@ class StaffClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\ReceptionStaffResource
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function get(
     string $staffId,
@@ -234,7 +234,7 @@ class StaffClient extends BaseService
     try {
       $result = Serializer::deserialize($data, \ElevenLabs\Types\ReceptionStaffResource::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -256,8 +256,8 @@ class StaffClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\ReceptionStaffResource
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function update(
     string $staffId,
@@ -286,7 +286,7 @@ class StaffClient extends BaseService
     try {
       $result = Serializer::deserialize($data, \ElevenLabs\Types\ReceptionStaffResource::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -308,8 +308,8 @@ class StaffClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?array<string, string>
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function delete(
     string $staffId,
@@ -335,7 +335,7 @@ class StaffClient extends BaseService
     try {
       $result = $this->decodeJson($data);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );

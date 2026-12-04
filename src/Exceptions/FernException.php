@@ -12,6 +12,6 @@ use Exception;
  * Catch this type to handle any SDK failure with a single clause — API error
  * responses, transport failures, and timeouts all extend it.
  */
-class ElevenlabsException extends Exception
+class FernException extends Exception
 {
 }

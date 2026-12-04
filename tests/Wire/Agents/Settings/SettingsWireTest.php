@@ -109,14 +109,14 @@ class SettingsWireTest extends TestCase
       'postCallWebhookId' => 'post_call_webhook_id',
       'events' => [],
       'transcriptFormat' => $webhookTranscriptFormat,
-      'excludeTranscript' => true,
-      'sendAudio' => false
+      'excludeTranscript' => false,
+      'sendAudio' => true
     ]);
 
     $livekitStackType = \ElevenLabs\Types\LivekitStackType::Standard->value;
 
     $workspaceUserMemorySettings = new \ElevenLabs\Types\WorkspaceUserMemorySettings([
-      'retentionDays' => 1824
+      'retentionDays' => 2045
     ]);
 
     $request = new \ElevenLabs\Agents\Settings\Requests\PatchConvAiSettingsRequest([
@@ -124,7 +124,7 @@ class SettingsWireTest extends TestCase
       'webhooks' => $convAiWebhooks,
       'canUseMcpServers' => false,
       'ragRetentionPeriodDays' => 10,
-      'conversationEmbeddingRetentionDays' => 197,
+      'conversationEmbeddingRetentionDays' => 78,
       'defaultLivekitStack' => $livekitStackType,
       'userMemory' => $workspaceUserMemorySettings
     ]);

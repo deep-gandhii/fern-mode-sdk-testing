@@ -42,7 +42,7 @@ class RequestsWireTest extends TestCase
 
     $columnFilterOperation = \ElevenLabs\Types\ColumnFilterOperation::In->value;
 
-    $columnFilterValuesItem = 'pariatur cil';
+    $columnFilterValuesItem = 'nulla conseq';
 
     $columnFilter = new \ElevenLabs\Types\ColumnFilter([
       'column' => 'column',
@@ -52,8 +52,8 @@ class RequestsWireTest extends TestCase
 
     $request = new \ElevenLabs\Workspace\Analytics\Requests\Requests\BodyListApiRequestsV1WorkspaceAnalyticsRequestsPost(
       [
-        'startTime' => 837432974198179,
-        'endTime' => 7190918709624198,
+        'startTime' => 5170447972438517,
+        'endTime' => 7824106749143763,
         'limit' => 100,
         'sort' => $bodyListApiRequestsV1WorkspaceAnalyticsRequestsPostSort,
         'filters' => [],

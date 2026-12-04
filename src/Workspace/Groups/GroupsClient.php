@@ -34,6 +34,9 @@ class GroupsClient extends BaseService
   /** @var array|null Method-level configuration for search */
   protected ?array $searchConfig = null;
 
+  /** @var array|null Method-level configuration for updateUsageLimit */
+  protected ?array $updateUsageLimitConfig = null;
+
   /**
    * Set method-level configuration for list.
    *
@@ -59,6 +62,18 @@ class GroupsClient extends BaseService
   }
 
   /**
+   * Set method-level configuration for updateUsageLimit.
+   *
+   * @param array $config Configuration overrides for this method
+   * @return $this
+   */
+  public function setUpdateUsageLimitConfig(array $config): static
+  {
+    $this->updateUsageLimitConfig = $config;
+    return $this;
+  }
+
+  /**
    * Get all groups in the workspace
    *
    * @param ?array{
@@ -70,8 +85,8 @@ class GroupsClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?array<string, \ElevenLabs\Types\WorkspaceGroupResponseModel>
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function list(?array $options = null): ?array
   {
@@ -89,7 +104,7 @@ class GroupsClient extends BaseService
     try {
       $result = $this->decodeJson($data);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -110,8 +125,8 @@ class GroupsClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?array<\ElevenLabs\Types\WorkspaceGroupByNameResponseModel>
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function search(
     \ElevenLabs\Workspace\Groups\Requests\SearchGroupsRequest $request,
@@ -139,7 +154,59 @@ class GroupsClient extends BaseService
         \ElevenLabs\Types\WorkspaceGroupByNameResponseModel::class . '[]'
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
+        message: "Failed to deserialize the response: {$e->getMessage()}",
+        previous: $e
+      );
+    }
+    return $result;
+  }
+
+  /**
+   * Sets the monthly credit usage limit of a billing group, or removes it with `unlimited`. Requires admin access.
+   *
+   * @param string $groupId The ID of the target group.
+   * @param \ElevenLabs\Workspace\Groups\Requests\UpdateWorkspaceGroupUsageLimitRequestModel $request Request body
+   * @param ?array{
+   *   baseUrl?: string,
+   *   maxRetries?: int,
+   *   timeout?: float,
+   *   headers?: array<string, string>,
+   *   queryParameters?: array<string, mixed>,
+   *   bodyProperties?: array<string, mixed>,
+   * } $options
+   * @return ?\ElevenLabs\Types\UpdateWorkspaceGroupUsageLimitResponseModel
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
+   */
+  public function updateUsageLimit(
+    string $groupId,
+    \ElevenLabs\Workspace\Groups\Requests\UpdateWorkspaceGroupUsageLimitRequestModel $request,
+    ?array $options = null
+  ): ?\ElevenLabs\Types\UpdateWorkspaceGroupUsageLimitResponseModel {
+    $request->validate();
+
+    $resolvedConfig = $this->getResolvedConfig($this->updateUsageLimitConfig, $options);
+    $response = $this->sendJsonRequest(
+      new JsonApiRequest(
+        baseUrl: $this->getBaseUrl($resolvedConfig),
+        path: '/v1/workspace/groups/' .
+          \ElevenLabs\Core\Client\RawClient::encodePathParam($groupId) .
+          '/usage-limit',
+        method: HttpMethod::PUT,
+        body: $request
+      ),
+      $resolvedConfig
+    );
+    $data = $response->getBody()->getContents();
+
+    try {
+      $result = Serializer::deserialize(
+        $data,
+        \ElevenLabs\Types\UpdateWorkspaceGroupUsageLimitResponseModel::class
+      );
+    } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );

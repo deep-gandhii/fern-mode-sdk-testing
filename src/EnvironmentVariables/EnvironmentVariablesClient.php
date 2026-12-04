@@ -107,8 +107,8 @@ class EnvironmentVariablesClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\EnvironmentVariablesListResponse
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function list(
     \ElevenLabs\EnvironmentVariables\Requests\ListEnvironmentVariablesRequest $request = new \ElevenLabs\EnvironmentVariables\Requests\ListEnvironmentVariablesRequest(),
@@ -146,7 +146,7 @@ class EnvironmentVariablesClient extends BaseService
         \ElevenLabs\Types\EnvironmentVariablesListResponse::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -167,8 +167,8 @@ class EnvironmentVariablesClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\EnvironmentVariableResponse
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function create(
     \ElevenLabs\Types\CreateStringEnvironmentVariableRequest|\ElevenLabs\Types\CreateSecretEnvironmentVariableRequest|\ElevenLabs\Types\CreateAuthConnectionEnvironmentVariableRequest $request,
@@ -192,7 +192,7 @@ class EnvironmentVariablesClient extends BaseService
         \ElevenLabs\Types\EnvironmentVariableResponse::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -213,8 +213,8 @@ class EnvironmentVariablesClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\EnvironmentVariableResponse
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function get(
     string $envVarId,
@@ -238,7 +238,7 @@ class EnvironmentVariablesClient extends BaseService
         \ElevenLabs\Types\EnvironmentVariableResponse::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -260,8 +260,8 @@ class EnvironmentVariablesClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\EnvironmentVariableResponse
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function update(
     string $envVarId,
@@ -289,7 +289,7 @@ class EnvironmentVariablesClient extends BaseService
         \ElevenLabs\Types\EnvironmentVariableResponse::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -310,8 +310,8 @@ class EnvironmentVariablesClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return void
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function delete(string $envVarId, ?array $options = null): void
   {

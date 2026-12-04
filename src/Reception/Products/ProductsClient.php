@@ -116,8 +116,8 @@ class ProductsClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?array<\ElevenLabs\Types\ReceptionProduct>
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function list(
     \ElevenLabs\Reception\Products\Requests\ListProductsRequest $request,
@@ -148,7 +148,7 @@ class ProductsClient extends BaseService
     try {
       $result = Serializer::deserialize($data, \ElevenLabs\Types\ReceptionProduct::class . '[]');
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -169,8 +169,8 @@ class ProductsClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\ReceptionProduct
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function create(
     \ElevenLabs\Reception\Products\Requests\ReceptionCreateProductRequest $request,
@@ -198,7 +198,7 @@ class ProductsClient extends BaseService
     try {
       $result = Serializer::deserialize($data, \ElevenLabs\Types\ReceptionProduct::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -220,8 +220,8 @@ class ProductsClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\ReceptionProduct
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function get(
     string $productId,
@@ -248,7 +248,7 @@ class ProductsClient extends BaseService
     try {
       $result = Serializer::deserialize($data, \ElevenLabs\Types\ReceptionProduct::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -270,8 +270,8 @@ class ProductsClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\ReceptionProduct
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function update(
     string $productId,
@@ -301,7 +301,7 @@ class ProductsClient extends BaseService
     try {
       $result = Serializer::deserialize($data, \ElevenLabs\Types\ReceptionProduct::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -323,8 +323,8 @@ class ProductsClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?array<string, string>
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function delete(
     string $productId,
@@ -351,7 +351,7 @@ class ProductsClient extends BaseService
     try {
       $result = $this->decodeJson($data);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );

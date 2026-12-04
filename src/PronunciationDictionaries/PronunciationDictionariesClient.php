@@ -132,8 +132,8 @@ class PronunciationDictionariesClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\AddPronunciationDictionaryResponseModel
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function createFromFile(
     \ElevenLabs\PronunciationDictionaries\Requests\BodyAddAPronunciationDictionaryV1PronunciationDictionariesAddFromFilePost $request,
@@ -156,7 +156,7 @@ class PronunciationDictionariesClient extends BaseService
         \ElevenLabs\Types\AddPronunciationDictionaryResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -177,8 +177,8 @@ class PronunciationDictionariesClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\AddPronunciationDictionaryResponseModel
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function createFromRules(
     \ElevenLabs\PronunciationDictionaries\Requests\BodyAddAPronunciationDictionaryV1PronunciationDictionariesAddFromRulesPost $request,
@@ -204,7 +204,7 @@ class PronunciationDictionariesClient extends BaseService
         \ElevenLabs\Types\AddPronunciationDictionaryResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -225,8 +225,8 @@ class PronunciationDictionariesClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\GetPronunciationDictionaryWithRulesResponseModel
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function get(
     string $pronunciationDictionaryId,
@@ -250,7 +250,7 @@ class PronunciationDictionariesClient extends BaseService
         \ElevenLabs\Types\GetPronunciationDictionaryWithRulesResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -272,8 +272,8 @@ class PronunciationDictionariesClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\GetPronunciationDictionaryMetadataResponse
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function update(
     string $pronunciationDictionaryId,
@@ -301,7 +301,7 @@ class PronunciationDictionariesClient extends BaseService
         \ElevenLabs\Types\GetPronunciationDictionaryMetadataResponse::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -323,8 +323,8 @@ class PronunciationDictionariesClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return \Psr\Http\Message\StreamInterface The response body, read as it arrives. getContents() or (string) returns the whole body. Call close() if you stop reading early.
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function download(
     string $dictionaryId,
@@ -362,8 +362,8 @@ class PronunciationDictionariesClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\GetPronunciationDictionariesMetadataResponseModel
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function list(
     \ElevenLabs\PronunciationDictionaries\Requests\ListPronunciationDictionariesRequest $request = new \ElevenLabs\PronunciationDictionaries\Requests\ListPronunciationDictionariesRequest(),
@@ -401,7 +401,7 @@ class PronunciationDictionariesClient extends BaseService
         \ElevenLabs\Types\GetPronunciationDictionariesMetadataResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );

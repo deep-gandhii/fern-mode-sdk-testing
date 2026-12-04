@@ -77,8 +77,8 @@ class BillingClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\ResellerInvoicesResponse
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function listInvoices(
     \ElevenLabs\Reception\Billing\Requests\ListInvoicesBillingRequest $request = new \ElevenLabs\Reception\Billing\Requests\ListInvoicesBillingRequest(),
@@ -107,7 +107,7 @@ class BillingClient extends BaseService
     try {
       $result = Serializer::deserialize($data, \ElevenLabs\Types\ResellerInvoicesResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -128,8 +128,8 @@ class BillingClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\ResellerInvoiceDetail
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function getInvoice(
     string $invoiceId,
@@ -150,7 +150,7 @@ class BillingClient extends BaseService
     try {
       $result = Serializer::deserialize($data, \ElevenLabs\Types\ResellerInvoiceDetail::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -170,8 +170,8 @@ class BillingClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\ResellerUpcomingPaymentsResponse
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function listUpcomingPayments(
     ?array $options = null
@@ -193,7 +193,7 @@ class BillingClient extends BaseService
         \ElevenLabs\Types\ResellerUpcomingPaymentsResponse::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );

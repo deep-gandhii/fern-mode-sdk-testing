@@ -91,8 +91,8 @@ class PhoneNumbersClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?array<\ElevenLabs\Types\ReceptionPhoneAssignment>
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function list(
     \ElevenLabs\Reception\PhoneNumbers\Requests\ListPhoneNumbersRequest $request,
@@ -120,7 +120,7 @@ class PhoneNumbersClient extends BaseService
         \ElevenLabs\Types\ReceptionPhoneAssignment::class . '[]'
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -141,8 +141,8 @@ class PhoneNumbersClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\ReceptionPhoneAssignment
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function create(
     \ElevenLabs\Reception\PhoneNumbers\Requests\CreatePhoneAssignmentRequest $request,
@@ -170,7 +170,7 @@ class PhoneNumbersClient extends BaseService
     try {
       $result = Serializer::deserialize($data, \ElevenLabs\Types\ReceptionPhoneAssignment::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -192,8 +192,8 @@ class PhoneNumbersClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\ReceptionPhoneAssignment
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function update(
     string $phoneAssignmentId,
@@ -223,7 +223,7 @@ class PhoneNumbersClient extends BaseService
     try {
       $result = Serializer::deserialize($data, \ElevenLabs\Types\ReceptionPhoneAssignment::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -245,8 +245,8 @@ class PhoneNumbersClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return void
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function delete(
     string $phoneAssignmentId,

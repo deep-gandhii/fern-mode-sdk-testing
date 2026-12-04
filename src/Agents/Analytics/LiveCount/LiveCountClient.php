@@ -47,8 +47,8 @@ class LiveCountClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\GetLiveCountResponse
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function get(
     \ElevenLabs\Agents\Analytics\LiveCount\Requests\GetLiveCountRequest $request = new \ElevenLabs\Agents\Analytics\LiveCount\Requests\GetLiveCountRequest(),
@@ -77,7 +77,7 @@ class LiveCountClient extends BaseService
     try {
       $result = Serializer::deserialize($data, \ElevenLabs\Types\GetLiveCountResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );

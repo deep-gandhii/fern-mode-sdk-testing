@@ -46,8 +46,8 @@ class CompositionPlanClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return \ElevenLabs\Types\MusicPrompt|\ElevenLabs\Types\CompositionPlan|null
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function create(
     \ElevenLabs\Music\CompositionPlan\Requests\BodyGenerateCompositionPlanV1MusicPlanPost $request,
@@ -81,7 +81,7 @@ class CompositionPlanClient extends BaseService
         )
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );

@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace ElevenLabs\Core\WebSocket;
 
 use ElevenLabs\Core\Client\ErrorResponseHeaders;
-use ElevenLabs\Exceptions\ElevenlabsApiException;
-use ElevenLabs\Exceptions\ElevenlabsException;
+use ElevenLabs\Exceptions\FernApiException;
+use ElevenLabs\Exceptions\FernException;
 use ElevenLabs\Exceptions\TimeoutException;
 use Psr\Http\Message\ResponseInterface;
 use WebSocket\Client;
@@ -54,10 +54,10 @@ final class PhrityWebSocketConnection implements WebSocketConnection
     return new self($client, $timeout);
   }
 
-  private static function connectFailure(ExceptionInterface $e): ElevenlabsException
+  private static function connectFailure(ExceptionInterface $e): FernException
   {
     if (!($e instanceof HandshakeException)) {
-      return new ElevenlabsException($e->getMessage(), 0, $e);
+      return new FernException($e->getMessage(), 0, $e);
     }
     return self::handshakeFailure($e->getResponse(), $e);
   }
@@ -66,10 +66,10 @@ final class PhrityWebSocketConnection implements WebSocketConnection
   private static function handshakeFailure(
     ?ResponseInterface $response,
     HandshakeException $e
-  ): ElevenlabsApiException {
+  ): FernApiException {
     $status = $response === null ? 0 : $response->getStatusCode();
     return ErrorResponseHeaders::attach(
-      new ElevenlabsApiException(
+      new FernApiException(
         message: $status === 401
           ? 'WebSocket handshake rejected: invalid credentials.'
           : "WebSocket handshake failed with status {$status}.",
@@ -86,7 +86,7 @@ final class PhrityWebSocketConnection implements WebSocketConnection
     try {
       $this->client->text($data);
     } catch (ExceptionInterface $e) {
-      throw new ElevenlabsException($e->getMessage(), 0, $e);
+      throw new FernException($e->getMessage(), 0, $e);
     }
   }
 
@@ -95,7 +95,7 @@ final class PhrityWebSocketConnection implements WebSocketConnection
     try {
       $this->client->binary($data);
     } catch (ExceptionInterface $e) {
-      throw new ElevenlabsException($e->getMessage(), 0, $e);
+      throw new FernException($e->getMessage(), 0, $e);
     }
   }
 
@@ -111,7 +111,7 @@ final class PhrityWebSocketConnection implements WebSocketConnection
         }
         throw new TimeoutException($e->getMessage(), $e);
       } catch (ExceptionInterface $e) {
-        throw new ElevenlabsException($e->getMessage(), 0, $e);
+        throw new FernException($e->getMessage(), 0, $e);
       }
 
       if ($message instanceof Text) {
@@ -125,7 +125,7 @@ final class PhrityWebSocketConnection implements WebSocketConnection
         if (in_array($status, self::NORMAL_CLOSE_STATUSES, true)) {
           return null;
         }
-        throw new ElevenlabsException(
+        throw new FernException(
           "WebSocket closed with status {$status}: {$message->getContent()}",
           (int) $status
         );

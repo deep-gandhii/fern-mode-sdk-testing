@@ -152,8 +152,8 @@ class RealtimeClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\RealtimeConversationGroupsResponseModel
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function listConversationGroups(
     \ElevenLabs\Agents\Realtime\Requests\ListConversationGroupsRealtimeRequest $request = new \ElevenLabs\Agents\Realtime\Requests\ListConversationGroupsRealtimeRequest(),
@@ -188,7 +188,7 @@ class RealtimeClient extends BaseService
         \ElevenLabs\Types\RealtimeConversationGroupsResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -209,8 +209,8 @@ class RealtimeClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\RealtimeConversationGroupResponseModel
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function createConversationGroup(
     \ElevenLabs\Agents\Realtime\Requests\CreateRealtimeConversationGroupRequestModel $request,
@@ -236,7 +236,7 @@ class RealtimeClient extends BaseService
         \ElevenLabs\Types\RealtimeConversationGroupResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -257,8 +257,8 @@ class RealtimeClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\RealtimeConversationGroupResponseModel
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function getConversationGroup(
     string $conversationGroupId,
@@ -282,7 +282,7 @@ class RealtimeClient extends BaseService
         \ElevenLabs\Types\RealtimeConversationGroupResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -304,8 +304,8 @@ class RealtimeClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\RealtimeConversationGroupResponseModel
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function updateConversationGroup(
     string $conversationGroupId,
@@ -333,7 +333,7 @@ class RealtimeClient extends BaseService
         \ElevenLabs\Types\RealtimeConversationGroupResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -354,8 +354,8 @@ class RealtimeClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return mixed
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function deleteConversationGroup(
     string $conversationGroupId,
@@ -376,7 +376,7 @@ class RealtimeClient extends BaseService
     try {
       $result = $this->decodeJson($data);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -398,8 +398,8 @@ class RealtimeClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return mixed
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function setConversationGroup(
     string $conversationId,
@@ -425,7 +425,7 @@ class RealtimeClient extends BaseService
     try {
       $result = $this->decodeJson($data);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -446,8 +446,8 @@ class RealtimeClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return mixed
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function clearConversationGroup(string $conversationId, ?array $options = null): mixed
   {
@@ -467,7 +467,7 @@ class RealtimeClient extends BaseService
     try {
       $result = $this->decodeJson($data);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -488,8 +488,8 @@ class RealtimeClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\ClientSecretResponse
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function createClientSecret(
     ?\ElevenLabs\Types\CreateClientSecretRequest $request = null,
@@ -512,7 +512,7 @@ class RealtimeClient extends BaseService
     try {
       $result = Serializer::deserialize($data, \ElevenLabs\Types\ClientSecretResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );

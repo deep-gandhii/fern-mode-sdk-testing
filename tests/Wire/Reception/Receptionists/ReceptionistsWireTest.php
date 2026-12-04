@@ -204,16 +204,16 @@ class ReceptionistsWireTest extends TestCase
     $firstMessageMode = \ElevenLabs\Types\FirstMessageMode::Interruptible->value;
 
     $receptionCustomerFacingConfigPatch = new \ElevenLabs\Types\ReceptionCustomerFacingConfigPatch([
-      'additionalInstructions' => 'quisesse in',
+      'additionalInstructions' => 'velit deseru',
       'toneTraits' => [],
       'detailsToCollect' => [],
       'llm' => $llm,
       'reasoningEffort' => $llmReasoningEffort,
       'disableRag' => false,
-      'backgroundVoiceDetection' => true,
+      'backgroundVoiceDetection' => false,
       'turnEagerness' => $receptionTurnEagerness,
       'voiceId' => '21m00Tcm4TlvDq8ikWAM',
-      'language' => 'amet pariat',
+      'language' => 'nisi m',
       'additionalLanguages' => [],
       'firstMessage' => 'Hi, thanks for calling Bloom Salon! How can I help you today?',
       'firstMessageMode' => $firstMessageMode,
@@ -221,9 +221,9 @@ class ReceptionistsWireTest extends TestCase
       'enableSkipTurnTool' => true,
       'enablePlayKeypadTouchToneTool' => true,
       'hideCallerNumberOnTransfers' => false,
-      'recordAfterTransfers' => false,
+      'recordAfterTransfers' => true,
       'enableSecureMode' => false,
-      'enableSpamProtection' => true
+      'enableSpamProtection' => false
     ]);
 
     $receptionWidgetAppearanceVariant =
@@ -237,7 +237,7 @@ class ReceptionistsWireTest extends TestCase
       'orbColor2' => '#9ce6e6',
       'variant' => $receptionWidgetAppearanceVariant,
       'placement' => $receptionWidgetAppearancePlacement,
-      'dismissible' => false,
+      'dismissible' => true,
       'mainLabel' => 'main_label',
       'startCall' => 'start_call'
     ]);

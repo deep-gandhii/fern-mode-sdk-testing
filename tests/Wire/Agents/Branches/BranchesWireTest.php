@@ -67,7 +67,7 @@ class BranchesWireTest extends TestCase
     $sdk = new ElevenLabs(options: ['client' => $transport]);
     $sdk->agents->branches->list(
       request: new \ElevenLabs\Agents\Branches\Requests\ListBranchesRequest([
-        'includeArchived' => true,
+        'includeArchived' => false,
         'limit' => 100,
         'page' => 1,
         'includeCommitStatus' => false
@@ -112,8 +112,8 @@ class BranchesWireTest extends TestCase
     );
 
     $positionInput = new \ElevenLabs\Types\PositionInput([
-      'x' => 1.14,
-      'y' => 7
+      'x' => 6.78,
+      'y' => 8.18
     ]);
 
     $workflowEdgeModelInput = new \ElevenLabs\Types\WorkflowEdgeModelInput([
@@ -341,7 +341,7 @@ class BranchesWireTest extends TestCase
         'description' => 'description',
         'isArchived' => false,
         'protectionStatus' => $branchProtectionStatus,
-        'autoRebase' => false,
+        'autoRebase' => true,
         'syncBranchId' => 'sync_branch_id'
       ]
     );
@@ -1577,6 +1577,7 @@ class BranchesWireTest extends TestCase
                                   "trigger_action": {
                                       "type": "end_call"
                                   },
+                                  "include_rationale": true,
                                   "evaluate_full_response_only": true
                               }
                           ]
@@ -1809,7 +1810,7 @@ class BranchesWireTest extends TestCase
     $sdk->agents->branches->previewMerge(
       request: new \ElevenLabs\Agents\Branches\Requests\PreviewMergeBranchesRequest([
         'targetBranchId' => 'agtbrch_8901k4t9z5defmb8vh3e9361y7nj',
-        'force' => false,
+        'force' => true,
         'includeProcedureGeneratedWorkflowElements' => true
       ]),
       agentId: 'agent_3701k3ttaq12ewp8b7qv5rfyszkz',
@@ -3088,6 +3089,7 @@ class BranchesWireTest extends TestCase
                                   "trigger_action": {
                                       "type": "end_call"
                                   },
+                                  "include_rationale": true,
                                   "evaluate_full_response_only": true
                               }
                           ]

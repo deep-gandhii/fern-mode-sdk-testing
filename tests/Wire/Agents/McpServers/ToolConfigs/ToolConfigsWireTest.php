@@ -143,13 +143,13 @@ class ToolConfigsWireTest extends TestCase
       'source' => $dynamicVariableAssignmentSource,
       'dynamicVariable' => 'dynamic_variable',
       'valuePath' => 'value_path',
-      'sanitize' => true,
+      'sanitize' => false,
       'preserveNativeType' => true
     ]);
 
     $constantSchemaOverrideSource = \ElevenLabs\Types\ConstantSchemaOverrideSource::Constant->value;
 
-    $constantSchemaOverrideConstantValue = 'ea commodo occa';
+    $constantSchemaOverrideConstantValue = 'minim ali';
 
     $constantSchemaOverride = new \ElevenLabs\Types\ConstantSchemaOverride([
       'source' => $constantSchemaOverrideSource,
@@ -178,20 +178,20 @@ class ToolConfigsWireTest extends TestCase
     $toolResponseMockConfigInput = new \ElevenLabs\Types\ToolResponseMockConfigInput([
       'parameterConditions' => [],
       'mockResult' => 'mock_result',
-      'isError' => false
+      'isError' => true
     ]);
 
     $request = new \ElevenLabs\Agents\McpServers\ToolConfigs\Requests\McpToolConfigOverrideCreateRequestModel(
       [
         'environment' => 'production',
-        'forcePreToolSpeech' => false,
+        'forcePreToolSpeech' => true,
         'preToolSpeech' => $preToolSpeechMode,
         'disableInterruptions' => true,
         'interruptionMode' => $toolInterruptionMode,
         'toolCallSound' => $mcpToolConfigOverrideCreateRequestModelToolCallSound,
         'toolCallSoundBehavior' => $toolCallSoundBehavior,
         'executionMode' => $toolExecutionMode,
-        'responseTimeoutSecs' => 263,
+        'responseTimeoutSecs' => 192,
         'assignments' => [],
         'inputOverrides' => [],
         'responseMocks' => [],
@@ -402,13 +402,13 @@ class ToolConfigsWireTest extends TestCase
       'source' => $dynamicVariableAssignmentSource,
       'dynamicVariable' => 'dynamic_variable',
       'valuePath' => 'value_path',
-      'sanitize' => true,
+      'sanitize' => false,
       'preserveNativeType' => true
     ]);
 
     $constantSchemaOverrideSource = \ElevenLabs\Types\ConstantSchemaOverrideSource::Constant->value;
 
-    $constantSchemaOverrideConstantValue = 'ea commodo occa';
+    $constantSchemaOverrideConstantValue = 'minim ali';
 
     $constantSchemaOverride = new \ElevenLabs\Types\ConstantSchemaOverride([
       'source' => $constantSchemaOverrideSource,
@@ -437,20 +437,20 @@ class ToolConfigsWireTest extends TestCase
     $toolResponseMockConfigInput = new \ElevenLabs\Types\ToolResponseMockConfigInput([
       'parameterConditions' => [],
       'mockResult' => 'mock_result',
-      'isError' => false
+      'isError' => true
     ]);
 
     $request = new \ElevenLabs\Agents\McpServers\ToolConfigs\Requests\McpToolConfigOverrideUpdateRequestModel(
       [
         'environment' => 'production',
-        'forcePreToolSpeech' => false,
+        'forcePreToolSpeech' => true,
         'preToolSpeech' => $preToolSpeechMode,
         'disableInterruptions' => true,
         'interruptionMode' => $toolInterruptionMode,
         'toolCallSound' => $mcpToolConfigOverrideUpdateRequestModelToolCallSound,
         'toolCallSoundBehavior' => $toolCallSoundBehavior,
         'executionMode' => $toolExecutionMode,
-        'responseTimeoutSecs' => 216,
+        'responseTimeoutSecs' => 132,
         'assignments' => [],
         'inputOverrides' => [],
         'responseMocks' => []

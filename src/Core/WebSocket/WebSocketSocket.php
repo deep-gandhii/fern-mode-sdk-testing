@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace ElevenLabs\Core\WebSocket;
 
 use ElevenLabs\Core\Json\JsonSerializableType;
-use ElevenLabs\Exceptions\ElevenlabsException;
+use ElevenLabs\Exceptions\FernException;
 
 /**
  * A connected channel. Iterate it to read messages until the server closes the connection.
@@ -37,7 +37,7 @@ abstract class WebSocketSocket implements \IteratorAggregate
    * Blocks until the next message. Returns null once the server has closed the connection.
    *
    * @return TMessage|null
-   * @throws ElevenlabsException On a binary frame; this channel declares no binary message type.
+   * @throws FernException On a binary frame; this channel declares no binary message type.
    */
   public function receive(): mixed
   {
@@ -50,7 +50,7 @@ abstract class WebSocketSocket implements \IteratorAggregate
       return null;
     }
     if ($frame->isBinary) {
-      throw new ElevenlabsException(
+      throw new FernException(
         'Received an unexpected binary frame; this channel declares no binary message type.'
       );
     }
@@ -61,7 +61,7 @@ abstract class WebSocketSocket implements \IteratorAggregate
    * Sends a message as-is: a model or array as JSON, a string as a text frame.
    *
    * @param JsonSerializableType|array<mixed>|string $message
-   * @throws ElevenlabsException If the server already closed the connection.
+   * @throws FernException If the server already closed the connection.
    */
   public function send(JsonSerializableType|array|string $message): void
   {
@@ -76,7 +76,7 @@ abstract class WebSocketSocket implements \IteratorAggregate
   }
 
   /**
-   * @throws ElevenlabsException If the server already closed the connection.
+   * @throws FernException If the server already closed the connection.
    */
   public function sendBinary(string $data): void
   {
@@ -92,7 +92,7 @@ abstract class WebSocketSocket implements \IteratorAggregate
   private function assertOpen(): void
   {
     if ($this->closed) {
-      throw new ElevenlabsException('Cannot send on a WebSocket connection the server has closed.');
+      throw new FernException('Cannot send on a WebSocket connection the server has closed.');
     }
   }
 

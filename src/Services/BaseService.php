@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace ElevenLabs\Services;
 
 use ElevenLabs\Environments;
-use ElevenLabs\Exceptions\ElevenlabsApiException;
+use ElevenLabs\Exceptions\FernApiException;
 use ElevenLabs\Exceptions\TimeoutException;
-use ElevenLabs\Exceptions\ElevenlabsException;
+use ElevenLabs\Exceptions\FernException;
 use ElevenLabs\Utils\LineDecoder;
 
 /**
@@ -33,7 +33,9 @@ class BaseService
     $this->options['headers'] = array_merge(
       [
         'X-Fern-Language' => 'PHP',
-        'X-Fern-SDK-Name' => 'ElevenLabs'
+        'X-Fern-SDK-Name' => 'ElevenLabs',
+        'X-Fern-SDK-Version' => '0.29940.24722',
+        'User-Agent' => 'deep-gandhii/fern-mode-sdk-testing/0.29940.24722'
       ],
       $this->options['headers'] ?? []
     );
@@ -48,7 +50,7 @@ class BaseService
    *
    * This method merges service-level options with request-specific options,
    * applies configuration overrides, constructs the full URL, and executes the request.
-   * If the request fails with an HTTP error, it wraps the error in ElevenlabsApiException
+   * If the request fails with an HTTP error, it wraps the error in FernApiException
    * containing the status code, response body, and headers.
    *
    * @param string $method HTTP method (GET, POST, PUT, DELETE, etc.)
@@ -56,7 +58,7 @@ class BaseService
    * @param array $options Additional request options (headers, body, query params, etc.)
    * @param array $resolvedConfig Resolved configuration from hierarchy
    * @return \Psr\Http\Message\ResponseInterface The HTTP response
-   * @throws ElevenlabsApiException When the HTTP request returns an error response
+   * @throws FernApiException When the HTTP request returns an error response
    */
   protected function sendRequest(
     string $method,
@@ -72,7 +74,7 @@ class BaseService
     // `toRawRequest` above allowlists every option shape this SDK's own service methods emit,
     // so reaching here means an option combination it cannot translate — there is no Guzzle
     // stack left to fall back to.
-    throw new ElevenlabsApiException(
+    throw new FernApiException(
       message: 'Unsupported request options for the RawClient transport.',
       statusCode: 0,
       body: ''
@@ -119,7 +121,7 @@ class BaseService
     bool $stream = false
   ): \Psr\Http\Message\ResponseInterface {
     if ($this->rawClient === null) {
-      throw new ElevenlabsApiException(
+      throw new FernApiException(
         message: 'A RawClient is required for the JSON transport but none was provided.',
         statusCode: 0,
         body: ''
@@ -139,7 +141,7 @@ class BaseService
       if (strpos($e->getMessage(), 'cURL error 28') !== false) {
         throw new TimeoutException($e->getMessage(), previous: $e);
       }
-      throw new ElevenlabsException(message: $e->getMessage(), previous: $e);
+      throw new FernException(message: $e->getMessage(), previous: $e);
     }
 
     $statusCode = $response->getStatusCode();
@@ -151,7 +153,7 @@ class BaseService
         $errorBody->close();
       }
       throw \ElevenLabs\Core\Client\ErrorResponseHeaders::attach(
-        new ElevenlabsApiException(
+        new FernApiException(
           message: "API error: {$statusCode}",
           statusCode: $statusCode,
           body: $responseBody
@@ -168,7 +170,7 @@ class BaseService
    * `JsonApiRequest`. The same as `sendJsonRequest` except the transport is asked for an
    * UNBUFFERED body, so the returned response's stream is read off the socket on demand.
    *
-   * A non-2xx status is still read in full and thrown as ElevenlabsApiException, never returned.
+   * A non-2xx status is still read in full and thrown as FernApiException, never returned.
    * The body is guarded by `guardBinaryBody`.
    */
   protected function sendBinaryStreamJsonRequest(
@@ -191,7 +193,7 @@ class BaseService
    *
    * @param array<string, mixed> $options
    * @param array<string, mixed> $resolvedConfig
-   * @throws ElevenlabsApiException When the HTTP request returns an error response
+   * @throws FernApiException When the HTTP request returns an error response
    */
   protected function sendBinaryStreamRequest(
     string $method,
@@ -207,7 +209,7 @@ class BaseService
         $method
       );
     }
-    throw new ElevenlabsApiException(
+    throw new FernApiException(
       message: 'Unsupported request options for the RawClient transport.',
       statusCode: 0,
       body: ''
@@ -225,7 +227,7 @@ class BaseService
    *  - a read that returns nothing because the socket timed out raises TimeoutException;
    *  - getContents() and (string) raise TimeoutException after 1000 empty reads in a row from a
    *    body that has neither ended nor timed out (a read() loop of your own is yours to bound);
-   *  - a body that ends with fewer bytes than its Content-Length declared raises ElevenlabsException.
+   *  - a body that ends with fewer bytes than its Content-Length declared raises FernException.
    *
    * The declared length is checked, and ends the body once that many bytes have arrived (a server
    * that ignores `Connection: close` otherwise holds the socket open until the timeout), only
@@ -683,7 +685,7 @@ class BaseService
     $baseUrl = $this->getBaseUrl($resolvedConfig);
     $rawRequest = $this->toRawRequest($method, $baseUrl, $uri, $options);
     if ($rawRequest === null) {
-      throw new ElevenlabsApiException(
+      throw new FernApiException(
         message: 'Unsupported request options for the RawClient transport.',
         statusCode: 0,
         body: ''
@@ -931,7 +933,7 @@ class BaseService
     $baseUrl = $this->getBaseUrl($resolvedConfig);
     $rawRequest = $this->toRawRequest($method, $baseUrl, $uri, $options);
     if ($rawRequest === null) {
-      throw new ElevenlabsApiException(
+      throw new FernApiException(
         message: 'Unsupported request options for the RawClient transport.',
         statusCode: 0,
         body: ''
@@ -1146,6 +1148,9 @@ class BaseService
         $mergedOptions,
         array_intersect_key($resolvedConfig['retryConfig'], array_flip($allowedRetryKeys))
       );
+      if (isset($resolvedConfig['retryConfig']['retryableStatuses'])) {
+        $mergedOptions['retryAllServerErrors'] = false;
+      }
     }
 
     if (isset($mergedOptions['query']) && is_array($mergedOptions['query'])) {

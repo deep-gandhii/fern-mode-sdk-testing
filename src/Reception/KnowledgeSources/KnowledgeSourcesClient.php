@@ -106,8 +106,8 @@ class KnowledgeSourcesClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?array<\ElevenLabs\Types\ReceptionKnowledgeSource>
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function list(
     \ElevenLabs\Reception\KnowledgeSources\Requests\ListKnowledgeSourcesRequest $request,
@@ -135,7 +135,7 @@ class KnowledgeSourcesClient extends BaseService
         \ElevenLabs\Types\ReceptionKnowledgeSource::class . '[]'
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -156,8 +156,8 @@ class KnowledgeSourcesClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\ReceptionKnowledgeSource
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function upload(
     \ElevenLabs\Reception\KnowledgeSources\Requests\BodySmbUploadKnowledgeSource $request,
@@ -184,7 +184,7 @@ class KnowledgeSourcesClient extends BaseService
     try {
       $result = Serializer::deserialize($data, \ElevenLabs\Types\ReceptionKnowledgeSource::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -206,8 +206,8 @@ class KnowledgeSourcesClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\ReceptionKnowledgeSource
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function get(
     string $sourceId,
@@ -234,7 +234,7 @@ class KnowledgeSourcesClient extends BaseService
     try {
       $result = Serializer::deserialize($data, \ElevenLabs\Types\ReceptionKnowledgeSource::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -256,8 +256,8 @@ class KnowledgeSourcesClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?array<string, string>
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function delete(
     string $sourceId,
@@ -284,7 +284,7 @@ class KnowledgeSourcesClient extends BaseService
     try {
       $result = $this->decodeJson($data);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -305,8 +305,8 @@ class KnowledgeSourcesClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\ReceptionKnowledgeSource
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function addUrl(
     \ElevenLabs\Reception\KnowledgeSources\Requests\AddUrlRequest $request,
@@ -334,7 +334,7 @@ class KnowledgeSourcesClient extends BaseService
     try {
       $result = Serializer::deserialize($data, \ElevenLabs\Types\ReceptionKnowledgeSource::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );

@@ -344,10 +344,10 @@ class OutboundCampaignsWireTest extends TestCase
       'language' => 'language',
       'modelFamily' => $ttsModelFamily,
       'optimizeStreamingLatency' => $ttsOptimizeStreamingLatency,
-      'stability' => 0.47,
-      'speed' => 0.95,
-      'similarityBoost' => 0.79,
-      'cloneStrength' => 0.58
+      'stability' => 0.65,
+      'speed' => 0.77,
+      'similarityBoost' => 0.14,
+      'cloneStrength' => 0.5
     ]);
 
     $pydanticPronunciationDictionaryVersionLocator = new \ElevenLabs\Types\PydanticPronunciationDictionaryVersionLocator(
@@ -361,16 +361,16 @@ class OutboundCampaignsWireTest extends TestCase
       'modelId' => $ttsConversationalModel,
       'voiceId' => 'voice_id',
       'supportedVoices' => [],
-      'stability' => 6.75,
-      'speed' => 0.68,
-      'similarityBoost' => 4.59,
-      'cloneStrength' => 6.04,
+      'stability' => 1.37,
+      'speed' => 8.29,
+      'similarityBoost' => 0.41,
+      'cloneStrength' => 1.94,
       'pronunciationDictionaryLocators' => []
     ]);
 
     $conversationConfigOverride = new \ElevenLabs\Types\ConversationConfigOverride([
-      'textOnly' => false,
-      'maxDurationSeconds' => 2
+      'textOnly' => true,
+      'maxDurationSeconds' => 1
     ]);
 
     $llm = \ElevenLabs\Types\Llm::Gpt4OMini->value;
@@ -393,7 +393,7 @@ class OutboundCampaignsWireTest extends TestCase
       'llm' => $llm,
       'reasoningEffort' => $llmReasoningEffort,
       'toolIds' => [],
-      'toolIdsStrict' => false,
+      'toolIdsStrict' => true,
       'nativeMcpServerIds' => [],
       'knowledgeBase' => []
     ]);
@@ -456,16 +456,16 @@ class OutboundCampaignsWireTest extends TestCase
       'maxRedirects' => 2,
       'intervalPlacement' => $intervalPlacement,
       'rotateStepSeconds' => 900,
-      'maxConsecutiveFailuresPerNumber' => 10
+      'maxConsecutiveFailuresPerNumber' => 2
     ]);
 
     $callingIntervalPolicy = new \ElevenLabs\Types\CallingIntervalPolicy([
-      'start' => '20:55',
-      'end' => '21:17'
+      'start' => '22:00',
+      'end' => '04:19'
     ]);
 
     $callingPeriod = new \ElevenLabs\Types\CallingPeriod([
-      'weekdays' => [4],
+      'weekdays' => [5],
       'intervals' => [$callingIntervalPolicy]
     ]);
 
@@ -542,11 +542,11 @@ class OutboundCampaignsWireTest extends TestCase
       'callName' => 'call_name',
       'agentId' => 'agent_id',
       'recipients' => [$submitCampaignRecipient],
-      'scheduledTimeUnix' => 10,
+      'scheduledTimeUnix' => 4,
       'timezone' => 'timezone',
       'branchId' => 'branch_id',
       'environment' => 'environment',
-      'targetConcurrencyLimit' => 6,
+      'targetConcurrencyLimit' => 1,
       'idempotencyKey' => 'idempotency_key',
       'policy' => $policyConfigInput,
       'variant' => $campaignVariant,

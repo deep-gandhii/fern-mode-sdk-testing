@@ -273,7 +273,7 @@ class ToolsWireTest extends TestCase
     $sdk->agents->tools->list(
       request: new \ElevenLabs\Agents\Tools\Requests\ListToolsRequest([
         'search' => 'search',
-        'pageSize' => 91,
+        'pageSize' => 4,
         'showOnlyOwnedDocuments' => false,
         'createdByUserId' => 'created_by_user_id',
         'types' => [],
@@ -556,7 +556,7 @@ class ToolsWireTest extends TestCase
       'source' => $dynamicVariableAssignmentSource,
       'dynamicVariable' => 'dynamic_variable',
       'valuePath' => 'value_path',
-      'sanitize' => true,
+      'sanitize' => false,
       'preserveNativeType' => true
     ]);
 
@@ -587,7 +587,7 @@ class ToolsWireTest extends TestCase
       'dynamicVariable' => 'dynamic_variable'
     ]);
 
-    $literalJsonSchemaPropertyConstantValue = 'cillu';
+    $literalJsonSchemaPropertyConstantValue = 'pariatur inci';
 
     $literalJsonSchemaProperty = new \ElevenLabs\Types\LiteralJsonSchemaProperty([
       'type' => $literalJsonSchemaPropertyType,
@@ -598,7 +598,7 @@ class ToolsWireTest extends TestCase
       'allowedValues' => $allowedValues,
       'allowedValuesDynamicVariable' => 'allowed_values_dynamic_variable',
       'constantValue' => $literalJsonSchemaPropertyConstantValue,
-      'isOmitted' => true
+      'isOmitted' => false
     ]);
 
     $queryParamsJsonSchemaInputPropertiesValue = new \ElevenLabs\Types\LiteralJsonSchemaProperty([
@@ -610,7 +610,7 @@ class ToolsWireTest extends TestCase
       'allowedValues' => $allowedValues,
       'allowedValuesDynamicVariable' => 'allowed_values_dynamic_variable',
       'constantValue' => $literalJsonSchemaPropertyConstantValue,
-      'isOmitted' => true
+      'isOmitted' => false
     ]);
 
     $queryParamsJsonSchemaInput = new \ElevenLabs\Types\QueryParamsJsonSchemaInput([
@@ -634,7 +634,7 @@ class ToolsWireTest extends TestCase
         'allowedValues' => $allowedValues,
         'allowedValuesDynamicVariable' => 'allowed_values_dynamic_variable',
         'constantValue' => $literalJsonSchemaPropertyConstantValue,
-        'isOmitted' => true
+        'isOmitted' => false
       ]
     );
 
@@ -657,7 +657,7 @@ class ToolsWireTest extends TestCase
         'allowedValues' => $allowedValues,
         'allowedValuesDynamicVariable' => 'allowed_values_dynamic_variable',
         'constantValue' => $literalJsonSchemaPropertyConstantValue,
-        'isOmitted' => true
+        'isOmitted' => false
       ]
     );
 
@@ -711,7 +711,7 @@ class ToolsWireTest extends TestCase
       'name' => 'name',
       'description' => 'description',
       'responseTimeoutSecs' => 20,
-      'disableInterruptions' => false,
+      'disableInterruptions' => true,
       'interruptionMode' => $toolInterruptionMode,
       'forcePreToolSpeech' => true,
       'preToolSpeech' => $preToolSpeechMode,
@@ -748,7 +748,7 @@ class ToolsWireTest extends TestCase
     $toolResponseMockConfigInput = new \ElevenLabs\Types\ToolResponseMockConfigInput([
       'parameterConditions' => [],
       'mockResult' => 'mock_result',
-      'isError' => false
+      'isError' => true
     ]);
 
     $request = new \ElevenLabs\Types\ToolRequestModel([
@@ -1297,7 +1297,7 @@ class ToolsWireTest extends TestCase
       'source' => $dynamicVariableAssignmentSource,
       'dynamicVariable' => 'dynamic_variable',
       'valuePath' => 'value_path',
-      'sanitize' => true,
+      'sanitize' => false,
       'preserveNativeType' => true
     ]);
 
@@ -1328,7 +1328,7 @@ class ToolsWireTest extends TestCase
       'dynamicVariable' => 'dynamic_variable'
     ]);
 
-    $literalJsonSchemaPropertyConstantValue = 'cillu';
+    $literalJsonSchemaPropertyConstantValue = 'pariatur inci';
 
     $literalJsonSchemaProperty = new \ElevenLabs\Types\LiteralJsonSchemaProperty([
       'type' => $literalJsonSchemaPropertyType,
@@ -1339,7 +1339,7 @@ class ToolsWireTest extends TestCase
       'allowedValues' => $allowedValues,
       'allowedValuesDynamicVariable' => 'allowed_values_dynamic_variable',
       'constantValue' => $literalJsonSchemaPropertyConstantValue,
-      'isOmitted' => true
+      'isOmitted' => false
     ]);
 
     $queryParamsJsonSchemaInputPropertiesValue = new \ElevenLabs\Types\LiteralJsonSchemaProperty([
@@ -1351,7 +1351,7 @@ class ToolsWireTest extends TestCase
       'allowedValues' => $allowedValues,
       'allowedValuesDynamicVariable' => 'allowed_values_dynamic_variable',
       'constantValue' => $literalJsonSchemaPropertyConstantValue,
-      'isOmitted' => true
+      'isOmitted' => false
     ]);
 
     $queryParamsJsonSchemaInput = new \ElevenLabs\Types\QueryParamsJsonSchemaInput([
@@ -1375,7 +1375,7 @@ class ToolsWireTest extends TestCase
         'allowedValues' => $allowedValues,
         'allowedValuesDynamicVariable' => 'allowed_values_dynamic_variable',
         'constantValue' => $literalJsonSchemaPropertyConstantValue,
-        'isOmitted' => true
+        'isOmitted' => false
       ]
     );
 
@@ -1398,7 +1398,7 @@ class ToolsWireTest extends TestCase
         'allowedValues' => $allowedValues,
         'allowedValuesDynamicVariable' => 'allowed_values_dynamic_variable',
         'constantValue' => $literalJsonSchemaPropertyConstantValue,
-        'isOmitted' => true
+        'isOmitted' => false
       ]
     );
 
@@ -1452,7 +1452,7 @@ class ToolsWireTest extends TestCase
       'name' => 'name',
       'description' => 'description',
       'responseTimeoutSecs' => 20,
-      'disableInterruptions' => false,
+      'disableInterruptions' => true,
       'interruptionMode' => $toolInterruptionMode,
       'forcePreToolSpeech' => true,
       'preToolSpeech' => $preToolSpeechMode,
@@ -1489,7 +1489,7 @@ class ToolsWireTest extends TestCase
     $toolResponseMockConfigInput = new \ElevenLabs\Types\ToolResponseMockConfigInput([
       'parameterConditions' => [],
       'mockResult' => 'mock_result',
-      'isError' => false
+      'isError' => true
     ]);
 
     $request = new \ElevenLabs\Types\ToolRequestModel([
@@ -1520,7 +1520,7 @@ class ToolsWireTest extends TestCase
     $sdk = new ElevenLabs(options: ['client' => $transport]);
     $sdk->agents->tools->delete(
       request: new \ElevenLabs\Agents\Tools\Requests\DeleteToolsRequest([
-        'force' => false
+        'force' => true
       ]),
       toolId: 'tool_id'
     );

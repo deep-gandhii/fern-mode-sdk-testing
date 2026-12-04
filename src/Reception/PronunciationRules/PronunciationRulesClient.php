@@ -61,8 +61,8 @@ class PronunciationRulesClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\ReceptionPronunciationRulesResponse
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function get(
     \ElevenLabs\Reception\PronunciationRules\Requests\GetPronunciationRulesRequest $request,
@@ -90,7 +90,7 @@ class PronunciationRulesClient extends BaseService
         \ElevenLabs\Types\ReceptionPronunciationRulesResponse::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -111,8 +111,8 @@ class PronunciationRulesClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\ReceptionPronunciationRulesResponse
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function set(
     \ElevenLabs\Reception\PronunciationRules\Requests\ReceptionSetPronunciationRulesRequest $request,
@@ -143,7 +143,7 @@ class PronunciationRulesClient extends BaseService
         \ElevenLabs\Types\ReceptionPronunciationRulesResponse::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );

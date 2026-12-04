@@ -86,8 +86,8 @@ class TagsClient extends BaseService
      *   bodyProperties?: array<string, mixed>,
      * } $options
      * @return ?\ElevenLabs\Types\PaginatedResultTicketTagResponse
-     * @throws \ElevenLabs\Exceptions\ElevenlabsException
-     * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+     * @throws \ElevenLabs\Exceptions\FernException
+     * @throws \ElevenLabs\Exceptions\FernApiException
      */
     public function list(\ElevenLabs\CustomerSupport\Tags\Requests\ListTagsRequest $request = new \ElevenLabs\CustomerSupport\Tags\Requests\ListTagsRequest(), ?array $options = null): ?\ElevenLabs\Types\PaginatedResultTicketTagResponse
     {
@@ -119,7 +119,7 @@ class TagsClient extends BaseService
         $result = Serializer::deserialize($data, \ElevenLabs\Types\PaginatedResultTicketTagResponse::class);
         
         } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-            throw new \ElevenLabs\Exceptions\ElevenlabsException(
+            throw new \ElevenLabs\Exceptions\FernException(
                 message: "Failed to deserialize the response: {$e->getMessage()}",
                 previous: $e,
             );
@@ -142,8 +142,8 @@ class TagsClient extends BaseService
      *   bodyProperties?: array<string, mixed>,
      * } $options
      * @return ?\ElevenLabs\Types\TicketTagResponse
-     * @throws \ElevenLabs\Exceptions\ElevenlabsException
-     * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+     * @throws \ElevenLabs\Exceptions\FernException
+     * @throws \ElevenLabs\Exceptions\FernApiException
      */
     public function create(\ElevenLabs\CustomerSupport\Tags\Requests\CreateTicketTagRequest $request, ?array $options = null): ?\ElevenLabs\Types\TicketTagResponse
     {
@@ -165,7 +165,7 @@ class TagsClient extends BaseService
         $result = Serializer::deserialize($data, \ElevenLabs\Types\TicketTagResponse::class);
         
         } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-            throw new \ElevenLabs\Exceptions\ElevenlabsException(
+            throw new \ElevenLabs\Exceptions\FernException(
                 message: "Failed to deserialize the response: {$e->getMessage()}",
                 previous: $e,
             );
@@ -189,8 +189,8 @@ class TagsClient extends BaseService
      *   bodyProperties?: array<string, mixed>,
      * } $options
      * @return ?\ElevenLabs\Types\TicketTagResponse
-     * @throws \ElevenLabs\Exceptions\ElevenlabsException
-     * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+     * @throws \ElevenLabs\Exceptions\FernException
+     * @throws \ElevenLabs\Exceptions\FernApiException
      */
     public function update(string $tagId, \ElevenLabs\CustomerSupport\Tags\Requests\UpdateTicketTagRequest $request = new \ElevenLabs\CustomerSupport\Tags\Requests\UpdateTicketTagRequest(), ?array $options = null): ?\ElevenLabs\Types\TicketTagResponse
     {
@@ -212,7 +212,7 @@ class TagsClient extends BaseService
         $result = Serializer::deserialize($data, \ElevenLabs\Types\TicketTagResponse::class);
         
         } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-            throw new \ElevenLabs\Exceptions\ElevenlabsException(
+            throw new \ElevenLabs\Exceptions\FernException(
                 message: "Failed to deserialize the response: {$e->getMessage()}",
                 previous: $e,
             );

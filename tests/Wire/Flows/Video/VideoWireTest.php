@@ -90,8 +90,8 @@ class VideoWireTest extends TestCase
       'image' => $imageReference,
       'audio' => $audioReference,
       'resolution' => $creatifyAuroraRequestResolution,
-      'guidanceScale' => 3.08,
-      'audioGuidanceScale' => 1.45
+      'guidanceScale' => 3.09,
+      'audioGuidanceScale' => 2.91
     ]);
     $sdk->flows->video->create(request: $request);
 

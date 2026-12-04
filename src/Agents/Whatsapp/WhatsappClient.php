@@ -61,8 +61,8 @@ class WhatsappClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\WhatsAppOutboundCallResponse
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function outboundCall(
     \ElevenLabs\Agents\Whatsapp\Requests\BodyMakeAnOutboundCallViaWhatsAppV1ConvaiWhatsappOutboundCallPost $request,
@@ -88,7 +88,7 @@ class WhatsappClient extends BaseService
         \ElevenLabs\Types\WhatsAppOutboundCallResponse::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -109,8 +109,8 @@ class WhatsappClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\WhatsAppOutboundMessageResponse
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function outboundMessage(
     \ElevenLabs\Agents\Whatsapp\Requests\BodySendAnOutboundMessageViaWhatsAppV1ConvaiWhatsappOutboundMessagePost $request,
@@ -136,7 +136,7 @@ class WhatsappClient extends BaseService
         \ElevenLabs\Types\WhatsAppOutboundMessageResponse::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );

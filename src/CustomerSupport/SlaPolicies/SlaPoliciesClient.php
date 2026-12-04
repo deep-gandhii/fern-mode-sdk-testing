@@ -92,8 +92,8 @@ class SlaPoliciesClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\PaginatedResultTicketSlaPolicyResponse
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function list(
     \ElevenLabs\CustomerSupport\SlaPolicies\Requests\ListSlaPoliciesRequest $request = new \ElevenLabs\CustomerSupport\SlaPolicies\Requests\ListSlaPoliciesRequest(),
@@ -127,7 +127,7 @@ class SlaPoliciesClient extends BaseService
         \ElevenLabs\Types\PaginatedResultTicketSlaPolicyResponse::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -148,8 +148,8 @@ class SlaPoliciesClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\TicketSlaPolicyResponse
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function create(
     \ElevenLabs\CustomerSupport\SlaPolicies\Requests\CreateTicketSlaPolicyRequest $request,
@@ -172,7 +172,7 @@ class SlaPoliciesClient extends BaseService
     try {
       $result = Serializer::deserialize($data, \ElevenLabs\Types\TicketSlaPolicyResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -193,8 +193,8 @@ class SlaPoliciesClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\TicketSlaPolicyResponse
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function get(
     string $policyId,
@@ -215,7 +215,7 @@ class SlaPoliciesClient extends BaseService
     try {
       $result = Serializer::deserialize($data, \ElevenLabs\Types\TicketSlaPolicyResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -237,8 +237,8 @@ class SlaPoliciesClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\TicketSlaPolicyResponse
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function update(
     string $policyId,
@@ -263,7 +263,7 @@ class SlaPoliciesClient extends BaseService
     try {
       $result = Serializer::deserialize($data, \ElevenLabs\Types\TicketSlaPolicyResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );

@@ -151,8 +151,8 @@ class MusicClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return \Psr\Http\Message\StreamInterface The response body, read as it arrives. getContents() or (string) returns the whole body. Call close() if you stop reading early.
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function videoToMusic(
     \ElevenLabs\Music\Requests\BodyVideoToMusicV1MusicVideoToMusicPost $request,
@@ -194,8 +194,8 @@ class MusicClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return \Psr\Http\Message\StreamInterface The response body, read as it arrives. getContents() or (string) returns the whole body. Call close() if you stop reading early.
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function compose(
     \ElevenLabs\Music\Requests\BodyComposeMusicV1MusicPost $request = new \ElevenLabs\Music\Requests\BodyComposeMusicV1MusicPost(),
@@ -238,8 +238,8 @@ class MusicClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return \Psr\Http\Message\StreamInterface The response body, read as it arrives. getContents() or (string) returns the whole body. Call close() if you stop reading early.
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function composeDetailed(
     \ElevenLabs\Music\Requests\BodyComposeMusicWithADetailedResponseV1MusicDetailedPost $request = new \ElevenLabs\Music\Requests\BodyComposeMusicWithADetailedResponseV1MusicDetailedPost(),
@@ -326,8 +326,8 @@ class MusicClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return \Psr\Http\Message\StreamInterface The response body, read as it arrives. getContents() or (string) returns the whole body. Call close() if you stop reading early.
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function stream(
     \ElevenLabs\Music\Requests\BodyStreamComposedMusicV1MusicStreamPost $request = new \ElevenLabs\Music\Requests\BodyStreamComposedMusicV1MusicStreamPost(),
@@ -370,8 +370,8 @@ class MusicClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\MusicUploadResponse
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function upload(
     \ElevenLabs\Music\Requests\BodyUploadMusicV1MusicUploadPost $request,
@@ -391,7 +391,7 @@ class MusicClient extends BaseService
     try {
       $result = Serializer::deserialize($data, \ElevenLabs\Types\MusicUploadResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -412,8 +412,8 @@ class MusicClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return \Psr\Http\Message\StreamInterface The response body, read as it arrives. getContents() or (string) returns the whole body. Call close() if you stop reading early.
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function separateStems(
     \ElevenLabs\Music\Requests\BodyStemSeparationV1MusicStemSeparationPost $request,

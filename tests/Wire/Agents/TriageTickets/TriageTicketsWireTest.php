@@ -287,6 +287,7 @@ class TriageTicketsWireTest extends TestCase
       request: new \ElevenLabs\Agents\TriageTickets\Requests\ListForWorkspaceTriageTicketsRequest([
         'pageSize' => 100,
         'agentId' => 'agent_id',
+        'conversationId' => 'conversation_id',
         'status' => $status->value,
         'sources' => [],
         'priorities' => [],
@@ -380,7 +381,7 @@ class TriageTicketsWireTest extends TestCase
     $sdk = new ElevenLabs(options: ['client' => $transport]);
 
     $turnCommentRequestModel = new \ElevenLabs\Types\TurnCommentRequestModel([
-      'turnIndex' => 4,
+      'turnIndex' => 7,
       'comment' => 'comment'
     ]);
 
@@ -876,7 +877,7 @@ class TriageTicketsWireTest extends TestCase
     $sdk = new ElevenLabs(options: ['client' => $transport]);
 
     $request = new \ElevenLabs\Agents\TriageTickets\Requests\AddTurnCommentRequestModel([
-      'turnIndex' => 7,
+      'turnIndex' => 6,
       'comment' => 'comment'
     ]);
     $sdk->agents->triageTickets->addTurnComment(

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElevenLabs\Types;
 
-enum McpToolCallMcpToolCallSuccessState: string
+enum McpToolCallClientEventSuccessDataState: string
 {
   case Success = 'success';
 }

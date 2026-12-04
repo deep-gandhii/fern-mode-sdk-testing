@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElevenLabs\Types;
 
-enum McpToolCallMcpToolCallLoadingState: string
+enum McpToolCallClientEventLoadingDataState: string
 {
   case Loading = 'loading';
 }

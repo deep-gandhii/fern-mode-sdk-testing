@@ -92,8 +92,8 @@ class AudioIsolationClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return \Psr\Http\Message\StreamInterface The response body, read as it arrives. getContents() or (string) returns the whole body. Call close() if you stop reading early.
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function convert(
     \ElevenLabs\AudioIsolation\Requests\BodyAudioIsolationV1AudioIsolationPost $request,
@@ -126,8 +126,8 @@ class AudioIsolationClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\GetAudioIsolationHistoryResponseModel
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function list(
     \ElevenLabs\AudioIsolation\Requests\ListAudioIsolationRequest $request = new \ElevenLabs\AudioIsolation\Requests\ListAudioIsolationRequest(),
@@ -162,7 +162,7 @@ class AudioIsolationClient extends BaseService
         \ElevenLabs\Types\GetAudioIsolationHistoryResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -183,8 +183,8 @@ class AudioIsolationClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return void
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function delete(string $historyItemId, ?array $options = null): void
   {
@@ -213,8 +213,8 @@ class AudioIsolationClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return \Psr\Http\Message\StreamInterface The response body, read as it arrives. getContents() or (string) returns the whole body. Call close() if you stop reading early.
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function stream(
     \ElevenLabs\AudioIsolation\Requests\BodyAudioIsolationStreamV1AudioIsolationStreamPost $request,

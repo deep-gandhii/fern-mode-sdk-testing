@@ -62,8 +62,8 @@ class MessagesClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\MessagesSearchResponse
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function textSearch(
     \ElevenLabs\Agents\Conversations\Messages\Requests\TextSearchMessagesRequest $request,
@@ -171,7 +171,7 @@ class MessagesClient extends BaseService
     try {
       $result = Serializer::deserialize($data, \ElevenLabs\Types\MessagesSearchResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -192,8 +192,8 @@ class MessagesClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\MessagesSearchResponse
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function search(
     \ElevenLabs\Agents\Conversations\Messages\Requests\SearchMessagesRequest $request,
@@ -228,7 +228,7 @@ class MessagesClient extends BaseService
     try {
       $result = Serializer::deserialize($data, \ElevenLabs\Types\MessagesSearchResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );

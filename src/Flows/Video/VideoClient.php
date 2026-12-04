@@ -77,8 +77,8 @@ class VideoClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\MediaGenerationListResponse
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function list(
     \ElevenLabs\Flows\Video\Requests\ListVideoRequest $request = new \ElevenLabs\Flows\Video\Requests\ListVideoRequest(),
@@ -114,7 +114,7 @@ class VideoClient extends BaseService
         \ElevenLabs\Types\MediaGenerationListResponse::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -135,8 +135,8 @@ class VideoClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\MediaGenerationCreateResponse
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function create(
     \ElevenLabs\Types\CreatifyAuroraRequest|\ElevenLabs\Types\CreatifyAurora2Request|\ElevenLabs\Types\Veo31Request|\ElevenLabs\Types\Veo31FastRequest|\ElevenLabs\Types\BytedanceSeedance2Request|\ElevenLabs\Types\BytedanceSeedance2FastRequest|\ElevenLabs\Types\BytedanceSeedance2MiniRequest|\ElevenLabs\Types\BytedanceSeedance25Request $request,
@@ -160,7 +160,7 @@ class VideoClient extends BaseService
         \ElevenLabs\Types\MediaGenerationCreateResponse::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -181,8 +181,8 @@ class VideoClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\MediaGenerationResponse
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function get(
     string $generationId,
@@ -203,7 +203,7 @@ class VideoClient extends BaseService
     try {
       $result = \ElevenLabs\Types\MediaGenerationResponse::fromArray($this->decodeJson($data));
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );

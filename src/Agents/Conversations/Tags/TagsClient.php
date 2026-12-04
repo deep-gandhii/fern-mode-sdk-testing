@@ -151,8 +151,8 @@ class TagsClient extends BaseService
      *   bodyProperties?: array<string, mixed>,
      * } $options
      * @return void
-     * @throws \ElevenLabs\Exceptions\ElevenlabsException
-     * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+     * @throws \ElevenLabs\Exceptions\FernException
+     * @throws \ElevenLabs\Exceptions\FernApiException
      */
     public function assign(string $conversationId, \ElevenLabs\Agents\Conversations\Tags\Requests\AssignConversationTagsRequestModel $request, ?array $options = null): void
     {
@@ -184,8 +184,8 @@ class TagsClient extends BaseService
      *   bodyProperties?: array<string, mixed>,
      * } $options
      * @return void
-     * @throws \ElevenLabs\Exceptions\ElevenlabsException
-     * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+     * @throws \ElevenLabs\Exceptions\FernException
+     * @throws \ElevenLabs\Exceptions\FernApiException
      */
     public function unassign(string $conversationId, string $tagId, ?array $options = null): void
     {
@@ -213,8 +213,8 @@ class TagsClient extends BaseService
      *   bodyProperties?: array<string, mixed>,
      * } $options
      * @return ?\ElevenLabs\Types\GetConversationTagsPageResponseModel
-     * @throws \ElevenLabs\Exceptions\ElevenlabsException
-     * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+     * @throws \ElevenLabs\Exceptions\FernException
+     * @throws \ElevenLabs\Exceptions\FernApiException
      */
     public function list(\ElevenLabs\Agents\Conversations\Tags\Requests\ListTagsRequest $request = new \ElevenLabs\Agents\Conversations\Tags\Requests\ListTagsRequest(), ?array $options = null): ?\ElevenLabs\Types\GetConversationTagsPageResponseModel
     {
@@ -242,7 +242,7 @@ class TagsClient extends BaseService
         $result = Serializer::deserialize($data, \ElevenLabs\Types\GetConversationTagsPageResponseModel::class);
         
         } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-            throw new \ElevenLabs\Exceptions\ElevenlabsException(
+            throw new \ElevenLabs\Exceptions\FernException(
                 message: "Failed to deserialize the response: {$e->getMessage()}",
                 previous: $e,
             );
@@ -265,8 +265,8 @@ class TagsClient extends BaseService
      *   bodyProperties?: array<string, mixed>,
      * } $options
      * @return ?\ElevenLabs\Types\ConversationTagResponseModel
-     * @throws \ElevenLabs\Exceptions\ElevenlabsException
-     * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+     * @throws \ElevenLabs\Exceptions\FernException
+     * @throws \ElevenLabs\Exceptions\FernApiException
      */
     public function create(\ElevenLabs\Agents\Conversations\Tags\Requests\CreateConversationTagRequestModel $request, ?array $options = null): ?\ElevenLabs\Types\ConversationTagResponseModel
     {
@@ -288,7 +288,7 @@ class TagsClient extends BaseService
         $result = Serializer::deserialize($data, \ElevenLabs\Types\ConversationTagResponseModel::class);
         
         } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-            throw new \ElevenLabs\Exceptions\ElevenlabsException(
+            throw new \ElevenLabs\Exceptions\FernException(
                 message: "Failed to deserialize the response: {$e->getMessage()}",
                 previous: $e,
             );
@@ -311,8 +311,8 @@ class TagsClient extends BaseService
      *   bodyProperties?: array<string, mixed>,
      * } $options
      * @return ?\ElevenLabs\Types\ConversationTagResponseModel
-     * @throws \ElevenLabs\Exceptions\ElevenlabsException
-     * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+     * @throws \ElevenLabs\Exceptions\FernException
+     * @throws \ElevenLabs\Exceptions\FernApiException
      */
     public function get(string $tagId, ?array $options = null): ?\ElevenLabs\Types\ConversationTagResponseModel
     {
@@ -331,7 +331,7 @@ class TagsClient extends BaseService
         $result = Serializer::deserialize($data, \ElevenLabs\Types\ConversationTagResponseModel::class);
         
         } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-            throw new \ElevenLabs\Exceptions\ElevenlabsException(
+            throw new \ElevenLabs\Exceptions\FernException(
                 message: "Failed to deserialize the response: {$e->getMessage()}",
                 previous: $e,
             );
@@ -355,8 +355,8 @@ class TagsClient extends BaseService
      *   bodyProperties?: array<string, mixed>,
      * } $options
      * @return ?\ElevenLabs\Types\ConversationTagResponseModel
-     * @throws \ElevenLabs\Exceptions\ElevenlabsException
-     * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+     * @throws \ElevenLabs\Exceptions\FernException
+     * @throws \ElevenLabs\Exceptions\FernApiException
      */
     public function update(string $tagId, \ElevenLabs\Agents\Conversations\Tags\Requests\PatchConversationTagRequestModel $request = new \ElevenLabs\Agents\Conversations\Tags\Requests\PatchConversationTagRequestModel(), ?array $options = null): ?\ElevenLabs\Types\ConversationTagResponseModel
     {
@@ -378,7 +378,7 @@ class TagsClient extends BaseService
         $result = Serializer::deserialize($data, \ElevenLabs\Types\ConversationTagResponseModel::class);
         
         } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-            throw new \ElevenLabs\Exceptions\ElevenlabsException(
+            throw new \ElevenLabs\Exceptions\FernException(
                 message: "Failed to deserialize the response: {$e->getMessage()}",
                 previous: $e,
             );
@@ -401,8 +401,8 @@ class TagsClient extends BaseService
      *   bodyProperties?: array<string, mixed>,
      * } $options
      * @return void
-     * @throws \ElevenLabs\Exceptions\ElevenlabsException
-     * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+     * @throws \ElevenLabs\Exceptions\FernException
+     * @throws \ElevenLabs\Exceptions\FernApiException
      */
     public function delete(string $tagId, ?array $options = null): void
     {

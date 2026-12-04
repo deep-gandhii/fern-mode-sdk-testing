@@ -381,16 +381,16 @@ class ConfigWireTest extends TestCase
       'maxRedirects' => 2,
       'intervalPlacement' => $intervalPlacement,
       'rotateStepSeconds' => 900,
-      'maxConsecutiveFailuresPerNumber' => 10
+      'maxConsecutiveFailuresPerNumber' => 2
     ]);
 
     $callingIntervalPolicy = new \ElevenLabs\Types\CallingIntervalPolicy([
-      'start' => '20:55',
-      'end' => '21:17'
+      'start' => '22:00',
+      'end' => '04:19'
     ]);
 
     $callingPeriod = new \ElevenLabs\Types\CallingPeriod([
-      'weekdays' => [4],
+      'weekdays' => [5],
       'intervals' => [$callingIntervalPolicy]
     ]);
 
@@ -441,7 +441,7 @@ class ConfigWireTest extends TestCase
 
     $request = new \ElevenLabs\Agents\OutboundCampaigns\Config\Requests\ReplaceWorkspaceConfigRequest(
       [
-        'expectedVersion' => 7,
+        'expectedVersion' => 3,
         'config' => $campaignConfigInput
       ]
     );

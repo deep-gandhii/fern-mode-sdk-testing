@@ -62,8 +62,8 @@ class RequestersClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\PaginatedResultTicketRequesterResponse
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function list(
     \ElevenLabs\CustomerSupport\Requesters\Requests\ListRequestersRequest $request = new \ElevenLabs\CustomerSupport\Requesters\Requests\ListRequestersRequest(),
@@ -97,7 +97,7 @@ class RequestersClient extends BaseService
         \ElevenLabs\Types\PaginatedResultTicketRequesterResponse::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -118,8 +118,8 @@ class RequestersClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\SyncSlackRequestersResponse
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function syncSlack(
     \ElevenLabs\CustomerSupport\Requesters\Requests\SyncSlackRequestersRequest $request,
@@ -145,7 +145,7 @@ class RequestersClient extends BaseService
         \ElevenLabs\Types\SyncSlackRequestersResponse::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );

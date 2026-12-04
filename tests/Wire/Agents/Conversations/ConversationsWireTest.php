@@ -64,7 +64,7 @@ class ConversationsWireTest extends TestCase
         'branchId' => 'branch_id',
         'versionId' => 'version_id',
         'environment' => 'environment',
-        'debugEventsRequest' => true
+        'debugEventsRequest' => false
       ])
     );
 
@@ -155,12 +155,12 @@ class ConversationsWireTest extends TestCase
         'visitedAgentBranchIds' => [],
         'triggeredProcedureIds' => [],
         'callSuccessful' => $callSuccessful->value,
-        'callStartBeforeUnix' => 3,
-        'callStartAfterUnix' => 7,
-        'callDurationMinSecs' => 4,
-        'callDurationMaxSecs' => 1,
-        'ratingMax' => 3,
-        'ratingMin' => 3,
+        'callStartBeforeUnix' => 1,
+        'callStartAfterUnix' => 1,
+        'callDurationMinSecs' => 0,
+        'callDurationMaxSecs' => 5,
+        'ratingMax' => 2,
+        'ratingMin' => 1,
         'hasFeedbackComment' => false,
         'userId' => 'user_id',
         'evaluationParams' => [],
@@ -176,7 +176,7 @@ class ConversationsWireTest extends TestCase
         'toolIds' => [],
         'toolIdsSuccessful' => [],
         'toolIdsErrored' => [],
-        'includeInvalidToolCalls' => true,
+        'includeInvalidToolCalls' => false,
         'mainLanguages' => [],
         'phoneNumberIds' => [],
         'whatsappPhoneNumberIds' => [],
@@ -184,7 +184,7 @@ class ConversationsWireTest extends TestCase
         'summaryMode' => $summaryMode->value,
         'search' => 'search',
         'conversationInitiationSource' => $conversationInitiationSource->value,
-        'textOnly' => true,
+        'textOnly' => false,
         'conversationProductType' => $conversationProductType->value,
         'branchId' => 'branch_id',
         'versionId' => 'version_id',
@@ -1964,7 +1964,7 @@ class ConversationsWireTest extends TestCase
 
     $request = new \ElevenLabs\Agents\Conversations\Requests\SendConversationMessageRequest([
       'input' => [$sendConversationMessageRequestInputItem],
-      'background' => false
+      'background' => true
     ]);
     $sdk->agents->conversations->sendMessage(request: $request, conversationId: 'conversation_id');
 
@@ -2016,7 +2016,7 @@ class ConversationsWireTest extends TestCase
       JSON
     );
     $sdk = new ElevenLabs(options: ['client' => $transport]);
-    $sdk->agents->conversations->getTurn(conversationId: 'conversation_id', turnId: '51317');
+    $sdk->agents->conversations->getTurn(conversationId: 'conversation_id', turnId: '537204406');
 
     $this->assertCount(1, $transport->requests);
     $sent = $transport->requests[0];
@@ -2066,7 +2066,7 @@ class ConversationsWireTest extends TestCase
     $sdk = new ElevenLabs(options: ['client' => $transport]);
 
     $request = new \ElevenLabs\Types\StopConversationTurnRequest([
-      'turnId' => '52191380'
+      'turnId' => '72620'
     ]);
     $sdk->agents->conversations->stopTurn(request: $request, conversationId: 'conversation_id');
 

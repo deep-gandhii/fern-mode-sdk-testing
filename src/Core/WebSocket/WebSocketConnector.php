@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElevenLabs\Core\WebSocket;
 
-use ElevenLabs\Exceptions\ElevenlabsException;
+use ElevenLabs\Exceptions\FernException;
 
 final class WebSocketConnector
 {
@@ -47,7 +47,7 @@ final class WebSocketConnector
 
     $connection = $factory($url, $headers);
     if (!($connection instanceof WebSocketConnection)) {
-      throw new ElevenlabsException(
+      throw new FernException(
         'The websocketClient option must return a ' . WebSocketConnection::class . '.'
       );
     }

@@ -353,9 +353,9 @@ class RealtimeWireTest extends TestCase
       'eagerness' => $eagerness,
       'createResponse' => true,
       'interruptResponse' => true,
-      'threshold' => 0.6,
-      'prefixPaddingMs' => 6,
-      'silenceDurationMs' => 4,
+      'threshold' => 9.16,
+      'prefixPaddingMs' => 10,
+      'silenceDurationMs' => 5,
       'turnTimeout' => -1
     ]);
 
@@ -414,16 +414,16 @@ class RealtimeWireTest extends TestCase
       'eagerness' => $eagerness,
       'createResponse' => true,
       'interruptResponse' => true,
-      'threshold' => 0.6,
-      'prefixPaddingMs' => 6,
-      'silenceDurationMs' => 4,
+      'threshold' => 9.16,
+      'prefixPaddingMs' => 10,
+      'silenceDurationMs' => 5,
       'turnTimeout' => -1
     ]);
 
     $openAiSessionConfigInputTracing =
       \ElevenLabs\Types\OpenAiSessionConfigInputTracing1::Auto->value;
 
-    $openAiSessionConfigInputTruncation = 'Duis au';
+    $openAiSessionConfigInputTruncation = 'incididun';
 
     $openAiSessionConfigInput = new \ElevenLabs\Types\OpenAiSessionConfigInput([
       'type' => $openAiSessionConfigInputType,
@@ -449,7 +449,7 @@ class RealtimeWireTest extends TestCase
 
     $expiresAfter = new \ElevenLabs\Types\ExpiresAfter([
       'anchor' => $expiresAfterAnchor,
-      'seconds' => 2
+      'seconds' => 7
     ]);
 
     $request = new \ElevenLabs\Types\CreateClientSecretRequest([

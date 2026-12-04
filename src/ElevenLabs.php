@@ -101,7 +101,9 @@ class ElevenLabs
     $apiKey ??= getenv('ELEVENLABS_API_KEY') ?: null;
     $defaultHeaders = [
       'X-Fern-Language' => 'PHP',
-      'X-Fern-SDK-Name' => 'ElevenLabs'
+      'X-Fern-SDK-Name' => 'ElevenLabs',
+      'X-Fern-SDK-Version' => '0.29940.24722',
+      'User-Agent' => 'deep-gandhii/fern-mode-sdk-testing/0.29940.24722'
     ];
     if ($apiKey != null) {
       $defaultHeaders['xi-api-key'] = $apiKey;

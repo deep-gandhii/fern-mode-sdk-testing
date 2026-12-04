@@ -46,8 +46,8 @@ class SipTrunkClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\SipTrunkOutboundCallResponse
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function outboundCall(
     \ElevenLabs\Agents\SipTrunk\Requests\BodyHandleAnOutboundCallViaSipTrunkV1ConvaiSipTrunkOutboundCallPost $request,
@@ -73,7 +73,7 @@ class SipTrunkClient extends BaseService
         \ElevenLabs\Types\SipTrunkOutboundCallResponse::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );

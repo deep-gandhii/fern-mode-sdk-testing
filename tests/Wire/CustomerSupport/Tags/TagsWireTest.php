@@ -82,7 +82,7 @@ JSON);
 
 $request = new \ElevenLabs\CustomerSupport\Tags\Requests\UpdateTicketTagRequest([
   'name' => "name",
-  'archived' => false,
+  'archived' => true,
 ]);
         $sdk->customerSupport->tags->update(
   request: $request,

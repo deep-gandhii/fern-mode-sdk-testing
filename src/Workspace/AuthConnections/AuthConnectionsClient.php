@@ -90,8 +90,8 @@ class AuthConnectionsClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\ListAuthConnectionsResponse
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function list(?array $options = null): ?\ElevenLabs\Types\ListAuthConnectionsResponse
   {
@@ -112,7 +112,7 @@ class AuthConnectionsClient extends BaseService
         \ElevenLabs\Types\ListAuthConnectionsResponse::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -133,8 +133,8 @@ class AuthConnectionsClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Workspace\AuthConnections\Types\CreateAuthConnectionsResponse
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function create(
     \ElevenLabs\Types\CreateOAuth2ClientCredsRequest|\ElevenLabs\Types\CreateCustomHeaderAuthRequest|\ElevenLabs\Types\CreateBasicAuthRequest|\ElevenLabs\Types\CreateBearerAuthRequest|\ElevenLabs\Types\CreateOAuth2JwtRequest|\ElevenLabs\Types\CreatePrivateKeyJwtRequest|\ElevenLabs\Types\CreateMtlsAuthRequest $request,
@@ -157,7 +157,7 @@ class AuthConnectionsClient extends BaseService
         $this->decodeJson($data)
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -179,8 +179,8 @@ class AuthConnectionsClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Workspace\AuthConnections\Types\UpdateAuthConnectionsResponse
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function update(
     string $authConnectionId,
@@ -205,7 +205,7 @@ class AuthConnectionsClient extends BaseService
         $this->decodeJson($data)
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -226,8 +226,8 @@ class AuthConnectionsClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return mixed
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function delete(string $authConnectionId, ?array $options = null): mixed
   {
@@ -246,7 +246,7 @@ class AuthConnectionsClient extends BaseService
     try {
       $result = $this->decodeJson($data);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );

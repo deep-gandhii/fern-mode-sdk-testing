@@ -35,9 +35,9 @@ class DocumentsWireTest extends TestCase
         'url' => 'url',
         'name' => 'name',
         'parentFolderId' => 'parent_folder_id',
-        'enableAutoSync' => false,
-        'autoRemove' => false,
-        'minimumFrequencyDays' => 126
+        'enableAutoSync' => true,
+        'autoRemove' => true,
+        'minimumFrequencyDays' => 94
       ]
     );
     $sdk->agents->knowledgeBase->documents->createFromUrl(request: $request);
@@ -114,8 +114,8 @@ class DocumentsWireTest extends TestCase
         'name' => 'name',
         'parentFolderId' => 'parent_folder_id',
         'enableAutoSync' => false,
-        'autoRemove' => true,
-        'minimumFrequencyDays' => 154
+        'autoRemove' => false,
+        'minimumFrequencyDays' => 167
       ]
     );
     $sdk->agents->knowledgeBase->documents->createFolder(request: $request);
@@ -257,9 +257,9 @@ class DocumentsWireTest extends TestCase
         'name' => 'name',
         'content' => 'content',
         'enableAutoSync' => true,
-        'autoRemove' => true,
-        'minimumFrequencyDays' => 104,
-        'tightenOnly' => false
+        'autoRemove' => false,
+        'minimumFrequencyDays' => 146,
+        'tightenOnly' => true
       ]
     );
     $sdk->agents->knowledgeBase->documents->update(
@@ -369,8 +369,8 @@ class DocumentsWireTest extends TestCase
     $sdk = new ElevenLabs(options: ['client' => $transport]);
 
     $chunkingOverrideRequestModel = new \ElevenLabs\Types\ChunkingOverrideRequestModel([
-      'maxChunkSize' => 1091359932907117,
-      'overlapPercentage' => 14,
+      'maxChunkSize' => 4572430318510739,
+      'overlapPercentage' => 16,
       'customSeparators' => []
     ]);
 
@@ -597,7 +597,7 @@ class DocumentsWireTest extends TestCase
     $request = new \ElevenLabs\Agents\KnowledgeBase\Documents\Requests\BodyBulkDeleteKnowledgeBaseDocumentsV1ConvaiKnowledgeBaseBulkDeletePost(
       [
         'documentIds' => ['document_ids'],
-        'force' => true
+        'force' => false
       ]
     );
     $sdk->agents->knowledgeBase->documents->bulkDelete(request: $request);

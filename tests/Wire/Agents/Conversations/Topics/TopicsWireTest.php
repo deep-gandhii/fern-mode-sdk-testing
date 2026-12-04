@@ -71,11 +71,11 @@ class TopicsWireTest extends TestCase
     $sortDirection = \ElevenLabs\Types\SortDirection::Asc;
     $sdk->agents->conversations->topics->get(
       request: new \ElevenLabs\Agents\Conversations\Topics\Requests\GetTopicsRequest([
-        'pageSize' => 29,
+        'pageSize' => 12,
         'sortBy' => $sortBy->value,
         'sortDirection' => $sortDirection->value,
-        'fromUnixSecs' => 10,
-        'toUnixSecs' => 7,
+        'fromUnixSecs' => 8,
+        'toUnixSecs' => 0,
         'includeEvaluationCriteria' => true,
         'cursor' => 'cursor'
       ]),

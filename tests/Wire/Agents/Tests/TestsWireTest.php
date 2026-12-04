@@ -37,7 +37,7 @@ class TestsWireTest extends TestCase
       [
         'text' => 'text',
         'voiceLabel' => 'voice_label',
-        'timeInCallSecs' => 3
+        'timeInCallSecs' => 9
       ]
     );
 
@@ -74,7 +74,7 @@ class TestsWireTest extends TestCase
         'toolName' => 'tool_name',
         'toolId' => 'tool_id',
         'paramsAsJson' => 'params_as_json',
-        'toolHasBeenCalled' => true,
+        'toolHasBeenCalled' => false,
         'toolDetails' => $conversationHistoryTranscriptToolCallCommonModelInputToolDetails
       ]
     );
@@ -83,7 +83,7 @@ class TestsWireTest extends TestCase
       'variableName' => 'variable_name',
       'oldValue' => 'old_value',
       'newValue' => 'new_value',
-      'updatedAt' => 6.67,
+      'updatedAt' => 7.34,
       'toolName' => 'tool_name',
       'toolRequestId' => 'tool_request_id'
     ]);
@@ -97,10 +97,10 @@ class TestsWireTest extends TestCase
         'toolName' => 'tool_name',
         'toolId' => 'tool_id',
         'resultValue' => 'result_value',
-        'isError' => true,
-        'isBlocked' => false,
+        'isError' => false,
+        'isBlocked' => true,
         'toolHasBeenCalled' => true,
-        'toolLatencySecs' => 5.1,
+        'toolLatencySecs' => 1.74,
         'errorType' => 'error_type',
         'rawErrorMessage' => 'raw_error_message',
         'dynamicVariableUpdates' => [],
@@ -112,11 +112,11 @@ class TestsWireTest extends TestCase
 
     $userFeedback = new \ElevenLabs\Types\UserFeedback([
       'score' => $userFeedbackScore,
-      'timeInCallSecs' => 2
+      'timeInCallSecs' => 0
     ]);
 
     $metricRecord = new \ElevenLabs\Types\MetricRecord([
-      'elapsedTime' => 3.67
+      'elapsedTime' => 8.54
     ]);
 
     $conversationTurnMetrics = new \ElevenLabs\Types\ConversationTurnMetrics([
@@ -130,7 +130,7 @@ class TestsWireTest extends TestCase
     $ragChunkMetadata = new \ElevenLabs\Types\RagChunkMetadata([
       'documentId' => 'document_id',
       'chunkId' => 'chunk_id',
-      'vectorDistance' => 6.35
+      'vectorDistance' => 6.31
     ]);
 
     $embeddingModelEnum = \ElevenLabs\Types\EmbeddingModelEnum::E5Mistral7BInstruct->value;
@@ -139,13 +139,13 @@ class TestsWireTest extends TestCase
       'chunks' => [],
       'embeddingModel' => $embeddingModelEnum,
       'retrievalQuery' => 'retrieval_query',
-      'ragLatencySecs' => 2.15,
+      'ragLatencySecs' => 8.52,
       'usedChunkIds' => []
     ]);
 
     $llmTokensCategoryUsage = new \ElevenLabs\Types\LlmTokensCategoryUsage([
-      'tokens' => 8,
-      'price' => 9.32
+      'tokens' => 3,
+      'price' => 2.02
     ]);
 
     $llmInputOutputTokensUsage = new \ElevenLabs\Types\LlmInputOutputTokensUsage([
@@ -201,7 +201,7 @@ class TestsWireTest extends TestCase
         'feedback' => $userFeedback,
         'llmOverride' => 'llm_override',
         'producingLlm' => 'producing_llm',
-        'timeInCallSecs' => 7,
+        'timeInCallSecs' => 2,
         'conversationTurnMetrics' => $conversationTurnMetrics,
         'ragRetrievalInfo' => $ragRetrievalInfo,
         'llmUsage' => $llmUsageInput,
@@ -211,11 +211,11 @@ class TestsWireTest extends TestCase
         'originalMessage' => 'original_message',
         'reasoning' => [],
         'sourceMedium' => $chatSourceMedium,
-        'sourceEventId' => 8,
+        'sourceEventId' => 9,
         'usedStaticKbDocumentIds' => [],
         'userIdentifier' => 'user_identifier',
         'id' => 'id',
-        'createdAtUnixMs' => 10,
+        'createdAtUnixMs' => 2,
         'triggeredGuardrails' => []
       ]
     );
@@ -239,7 +239,7 @@ class TestsWireTest extends TestCase
         'feedback' => $userFeedback,
         'llmOverride' => 'llm_override',
         'producingLlm' => 'producing_llm',
-        'timeInCallSecs' => 7,
+        'timeInCallSecs' => 2,
         'conversationTurnMetrics' => $conversationTurnMetrics,
         'ragRetrievalInfo' => $ragRetrievalInfo,
         'llmUsage' => $llmUsageInput,
@@ -249,11 +249,11 @@ class TestsWireTest extends TestCase
         'originalMessage' => 'original_message',
         'reasoning' => [],
         'sourceMedium' => $chatSourceMedium,
-        'sourceEventId' => 8,
+        'sourceEventId' => 9,
         'usedStaticKbDocumentIds' => [],
         'userIdentifier' => 'user_identifier',
         'id' => 'id',
-        'createdAtUnixMs' => 10,
+        'createdAtUnixMs' => 2,
         'triggeredGuardrails' => []
       ]
     );
@@ -1085,7 +1085,7 @@ class TestsWireTest extends TestCase
       [
         'text' => 'text',
         'voiceLabel' => 'voice_label',
-        'timeInCallSecs' => 3
+        'timeInCallSecs' => 9
       ]
     );
 
@@ -1122,7 +1122,7 @@ class TestsWireTest extends TestCase
         'toolName' => 'tool_name',
         'toolId' => 'tool_id',
         'paramsAsJson' => 'params_as_json',
-        'toolHasBeenCalled' => true,
+        'toolHasBeenCalled' => false,
         'toolDetails' => $conversationHistoryTranscriptToolCallCommonModelInputToolDetails
       ]
     );
@@ -1131,7 +1131,7 @@ class TestsWireTest extends TestCase
       'variableName' => 'variable_name',
       'oldValue' => 'old_value',
       'newValue' => 'new_value',
-      'updatedAt' => 6.67,
+      'updatedAt' => 7.34,
       'toolName' => 'tool_name',
       'toolRequestId' => 'tool_request_id'
     ]);
@@ -1145,10 +1145,10 @@ class TestsWireTest extends TestCase
         'toolName' => 'tool_name',
         'toolId' => 'tool_id',
         'resultValue' => 'result_value',
-        'isError' => true,
-        'isBlocked' => false,
+        'isError' => false,
+        'isBlocked' => true,
         'toolHasBeenCalled' => true,
-        'toolLatencySecs' => 5.1,
+        'toolLatencySecs' => 1.74,
         'errorType' => 'error_type',
         'rawErrorMessage' => 'raw_error_message',
         'dynamicVariableUpdates' => [],
@@ -1160,11 +1160,11 @@ class TestsWireTest extends TestCase
 
     $userFeedback = new \ElevenLabs\Types\UserFeedback([
       'score' => $userFeedbackScore,
-      'timeInCallSecs' => 2
+      'timeInCallSecs' => 0
     ]);
 
     $metricRecord = new \ElevenLabs\Types\MetricRecord([
-      'elapsedTime' => 3.67
+      'elapsedTime' => 8.54
     ]);
 
     $conversationTurnMetrics = new \ElevenLabs\Types\ConversationTurnMetrics([
@@ -1178,7 +1178,7 @@ class TestsWireTest extends TestCase
     $ragChunkMetadata = new \ElevenLabs\Types\RagChunkMetadata([
       'documentId' => 'document_id',
       'chunkId' => 'chunk_id',
-      'vectorDistance' => 6.35
+      'vectorDistance' => 6.31
     ]);
 
     $embeddingModelEnum = \ElevenLabs\Types\EmbeddingModelEnum::E5Mistral7BInstruct->value;
@@ -1187,13 +1187,13 @@ class TestsWireTest extends TestCase
       'chunks' => [],
       'embeddingModel' => $embeddingModelEnum,
       'retrievalQuery' => 'retrieval_query',
-      'ragLatencySecs' => 2.15,
+      'ragLatencySecs' => 8.52,
       'usedChunkIds' => []
     ]);
 
     $llmTokensCategoryUsage = new \ElevenLabs\Types\LlmTokensCategoryUsage([
-      'tokens' => 8,
-      'price' => 9.32
+      'tokens' => 3,
+      'price' => 2.02
     ]);
 
     $llmInputOutputTokensUsage = new \ElevenLabs\Types\LlmInputOutputTokensUsage([
@@ -1249,7 +1249,7 @@ class TestsWireTest extends TestCase
         'feedback' => $userFeedback,
         'llmOverride' => 'llm_override',
         'producingLlm' => 'producing_llm',
-        'timeInCallSecs' => 7,
+        'timeInCallSecs' => 2,
         'conversationTurnMetrics' => $conversationTurnMetrics,
         'ragRetrievalInfo' => $ragRetrievalInfo,
         'llmUsage' => $llmUsageInput,
@@ -1259,11 +1259,11 @@ class TestsWireTest extends TestCase
         'originalMessage' => 'original_message',
         'reasoning' => [],
         'sourceMedium' => $chatSourceMedium,
-        'sourceEventId' => 8,
+        'sourceEventId' => 9,
         'usedStaticKbDocumentIds' => [],
         'userIdentifier' => 'user_identifier',
         'id' => 'id',
-        'createdAtUnixMs' => 10,
+        'createdAtUnixMs' => 2,
         'triggeredGuardrails' => []
       ]
     );
@@ -1287,7 +1287,7 @@ class TestsWireTest extends TestCase
         'feedback' => $userFeedback,
         'llmOverride' => 'llm_override',
         'producingLlm' => 'producing_llm',
-        'timeInCallSecs' => 7,
+        'timeInCallSecs' => 2,
         'conversationTurnMetrics' => $conversationTurnMetrics,
         'ragRetrievalInfo' => $ragRetrievalInfo,
         'llmUsage' => $llmUsageInput,
@@ -1297,11 +1297,11 @@ class TestsWireTest extends TestCase
         'originalMessage' => 'original_message',
         'reasoning' => [],
         'sourceMedium' => $chatSourceMedium,
-        'sourceEventId' => 8,
+        'sourceEventId' => 9,
         'usedStaticKbDocumentIds' => [],
         'userIdentifier' => 'user_identifier',
         'id' => 'id',
-        'createdAtUnixMs' => 10,
+        'createdAtUnixMs' => 2,
         'triggeredGuardrails' => []
       ]
     );
@@ -1475,7 +1475,7 @@ class TestsWireTest extends TestCase
         'search' => 'search',
         'parentFolderId' => 'parent_folder_id',
         'types' => [],
-        'includeFolders' => true,
+        'includeFolders' => false,
         'sortMode' => $sortMode->value,
         'sharingMode' => $sharingMode->value,
         'createdByUserId' => 'created_by_user_id'

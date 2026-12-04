@@ -86,8 +86,8 @@ class TextToVoiceClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\Voice
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function create(
     \ElevenLabs\TextToVoice\Requests\BodyCreateANewVoiceFromVoicePreviewV1TextToVoicePost $request,
@@ -110,7 +110,7 @@ class TextToVoiceClient extends BaseService
     try {
       $result = Serializer::deserialize($data, \ElevenLabs\Types\Voice::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -131,8 +131,8 @@ class TextToVoiceClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\VoiceDesignPreviewResponse
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function design(
     \ElevenLabs\TextToVoice\Requests\VoiceDesignRequestModel $request,
@@ -160,7 +160,7 @@ class TextToVoiceClient extends BaseService
     try {
       $result = Serializer::deserialize($data, \ElevenLabs\Types\VoiceDesignPreviewResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -182,8 +182,8 @@ class TextToVoiceClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\VoiceDesignPreviewResponse
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function remix(
     string $voiceId,
@@ -214,7 +214,7 @@ class TextToVoiceClient extends BaseService
     try {
       $result = Serializer::deserialize($data, \ElevenLabs\Types\VoiceDesignPreviewResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );

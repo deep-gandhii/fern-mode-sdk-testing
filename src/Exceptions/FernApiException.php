@@ -16,7 +16,7 @@ use Throwable;
  *
  * @property-read array<string, string[]> $responseHeaders The response headers
  */
-class ElevenlabsApiException extends ElevenlabsException
+class FernApiException extends FernException
 {
   private mixed $body;
 
@@ -26,7 +26,7 @@ class ElevenlabsApiException extends ElevenlabsException
   public readonly string $responseBody;
 
   /**
-   * Create a new ElevenlabsApiException instance.
+   * Create a new FernApiException instance.
    *
    * The parameters, and their names, are those of a Fern-generated API exception, so a class
    * written against Fern's can replace this one and still be thrown by every service method.

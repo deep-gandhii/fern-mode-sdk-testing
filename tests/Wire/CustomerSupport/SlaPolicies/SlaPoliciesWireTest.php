@@ -43,7 +43,7 @@ class SlaPoliciesWireTest extends TestCase
     $sdk = new ElevenLabs(options: ['client' => $transport]);
     $sdk->customerSupport->slaPolicies->list(
       request: new \ElevenLabs\CustomerSupport\SlaPolicies\Requests\ListSlaPoliciesRequest([
-        'includeArchived' => true,
+        'includeArchived' => false,
         'pageSize' => 100,
         'cursor' => 'cursor'
       ])
@@ -88,7 +88,7 @@ class SlaPoliciesWireTest extends TestCase
     $ticketSlaPolicyTargetInput = new \ElevenLabs\Types\TicketSlaPolicyTargetInput([
       'metric' => $slaMetric,
       'priority' => $ticketPriority,
-      'durationSecs' => 5
+      'durationSecs' => 7
     ]);
 
     $request = new \ElevenLabs\CustomerSupport\SlaPolicies\Requests\CreateTicketSlaPolicyRequest([
@@ -173,7 +173,7 @@ class SlaPoliciesWireTest extends TestCase
     $ticketSlaPolicyTargetInput = new \ElevenLabs\Types\TicketSlaPolicyTargetInput([
       'metric' => $slaMetric,
       'priority' => $ticketPriority,
-      'durationSecs' => 5
+      'durationSecs' => 7
     ]);
 
     $request = new \ElevenLabs\CustomerSupport\SlaPolicies\Requests\UpdateTicketSlaPolicyRequest([

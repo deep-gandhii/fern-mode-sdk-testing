@@ -108,8 +108,8 @@ class KnowledgeBaseClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\GetAgentKnowledgebaseSizeResponseModel
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function size(
     string $agentId,
@@ -134,7 +134,7 @@ class KnowledgeBaseClient extends BaseService
         \ElevenLabs\Types\GetAgentKnowledgebaseSizeResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -155,8 +155,8 @@ class KnowledgeBaseClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\GetKnowledgeBaseListResponseModel
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function list(
     \ElevenLabs\Agents\KnowledgeBase\Requests\ListKnowledgeBaseRequest $request = new \ElevenLabs\Agents\KnowledgeBase\Requests\ListKnowledgeBaseRequest(),
@@ -206,7 +206,7 @@ class KnowledgeBaseClient extends BaseService
         \ElevenLabs\Types\GetKnowledgeBaseListResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -227,8 +227,8 @@ class KnowledgeBaseClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?array<string, \ElevenLabs\Agents\KnowledgeBase\Types\GetOrCreateRagIndexesKnowledgeBaseResponseValue>
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function getOrCreateRagIndexes(
     \ElevenLabs\Agents\KnowledgeBase\Requests\BodyComputeRagIndexesInBatchV1ConvaiKnowledgeBaseRagIndexPost $request,
@@ -251,7 +251,7 @@ class KnowledgeBaseClient extends BaseService
     try {
       $result = $this->decodeJson($data);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -272,8 +272,8 @@ class KnowledgeBaseClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\KnowledgeBaseContentSearchResponseModel
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function search(
     \ElevenLabs\Agents\KnowledgeBase\Requests\SearchKnowledgeBaseRequest $request,
@@ -309,7 +309,7 @@ class KnowledgeBaseClient extends BaseService
         \ElevenLabs\Types\KnowledgeBaseContentSearchResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );

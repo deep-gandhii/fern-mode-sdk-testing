@@ -61,8 +61,8 @@ class TwilioClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\TwilioOutboundCallResponse
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function outboundCall(
     \ElevenLabs\Agents\Twilio\Requests\BodyHandleAnOutboundCallViaTwilioV1ConvaiTwilioOutboundCallPost $request,
@@ -85,7 +85,7 @@ class TwilioClient extends BaseService
     try {
       $result = Serializer::deserialize($data, \ElevenLabs\Types\TwilioOutboundCallResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -106,8 +106,8 @@ class TwilioClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return string
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function registerCall(
     \ElevenLabs\Agents\Twilio\Requests\BodyRegisterATwilioCallAndReturnTwiMlV1ConvaiTwilioRegisterCallPost $request,

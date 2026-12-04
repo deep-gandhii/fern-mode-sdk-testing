@@ -1,13 +1,13 @@
 {
-  "name": "elevenlabs/elevenlabs-php",
+  "name": "deep-gandhii/fern-mode-sdk-testing",
   "description": "The official PHP SDK for ElevenLabs.",
   "keywords": [
-    "elevenlabs",
+    "fern",
     "api",
     "sdk"
   ],
   "support": {
-    "source": "https://github.com/elevenlabs/elevenlabs-php"
+    "source": "https://github.com/deep-gandhii/fern-mode-sdk-testing"
   },
   "type": "library",
   "license": "MIT",

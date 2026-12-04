@@ -92,8 +92,8 @@ class TranscriptClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\DubbingTargetTranscriptResponse
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function get(
     string $projectId,
@@ -121,7 +121,7 @@ class TranscriptClient extends BaseService
         \ElevenLabs\Types\DubbingTargetTranscriptResponse::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -145,8 +145,8 @@ class TranscriptClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\DubbingTargetSegmentUpdateResponse
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function updateSegment(
     string $projectId,
@@ -180,7 +180,7 @@ class TranscriptClient extends BaseService
         \ElevenLabs\Types\DubbingTargetSegmentUpdateResponse::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -203,8 +203,8 @@ class TranscriptClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\DubbingBulkTargetSegmentUpdateResponse
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function updateSegments(
     string $projectId,
@@ -236,7 +236,7 @@ class TranscriptClient extends BaseService
         \ElevenLabs\Types\DubbingBulkTargetSegmentUpdateResponse::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -249,6 +249,7 @@ class TranscriptClient extends BaseService
    *
    * @param string $projectId Identifier of the dubbing project.
    * @param string $languageId Identifier of the language target.
+   * @param \ElevenLabs\Dubbing\Project\Language\Transcript\Requests\BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost $request Request body
    * @param ?array{
    *   baseUrl?: string,
    *   maxRetries?: int,
@@ -258,14 +259,17 @@ class TranscriptClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\DubbingRegenerateResponse
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function regenerate(
     string $projectId,
     string $languageId,
+    \ElevenLabs\Dubbing\Project\Language\Transcript\Requests\BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost $request = new \ElevenLabs\Dubbing\Project\Language\Transcript\Requests\BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost(),
     ?array $options = null
   ): ?\ElevenLabs\Types\DubbingRegenerateResponse {
+    $request->validate();
+
     $resolvedConfig = $this->getResolvedConfig($this->regenerateConfig, $options);
     $response = $this->sendJsonRequest(
       new JsonApiRequest(
@@ -275,7 +279,8 @@ class TranscriptClient extends BaseService
           '/language/' .
           \ElevenLabs\Core\Client\RawClient::encodePathParam($languageId) .
           '/transcript/regenerate',
-        method: HttpMethod::POST
+        method: HttpMethod::POST,
+        body: $request
       ),
       $resolvedConfig
     );
@@ -284,7 +289,7 @@ class TranscriptClient extends BaseService
     try {
       $result = Serializer::deserialize($data, \ElevenLabs\Types\DubbingRegenerateResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );

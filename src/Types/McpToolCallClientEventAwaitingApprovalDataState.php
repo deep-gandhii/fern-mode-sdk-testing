@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElevenLabs\Types;
 
-enum McpToolCallMcpToolCallAwaitingApprovalState: string
+enum McpToolCallClientEventAwaitingApprovalDataState: string
 {
   case AwaitingApproval = 'awaiting_approval';
 }

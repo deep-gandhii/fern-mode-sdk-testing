@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElevenLabs\Utils;
 
-use ElevenLabs\Exceptions\ElevenlabsException;
+use ElevenLabs\Exceptions\FernException;
 
 /**
  * Lightweight JSON serialization utility.
@@ -36,7 +36,7 @@ class Serializer
       // JSON is not: decoding it silently to null left the caller unable to tell a server
       // that sent nothing from one that sent HTML against a JSON-typed operation. Fern
       // raises its base exception here with this message, so the two agree.
-      throw new ElevenlabsException(
+      throw new FernException(
         message: "Failed to deserialize response: {$e->getMessage()}",
         previous: $e
       );
@@ -83,7 +83,7 @@ class Serializer
       }
       // Handing a scalar back for a model class left the caller's `->validate()` to fail as a
       // PHP Error. Fern raises its base exception here, with this message.
-      throw new ElevenlabsException(
+      throw new FernException(
         message: 'Failed to deserialize response: Unexpected non-array decoded type: ' .
           gettype($value)
       );

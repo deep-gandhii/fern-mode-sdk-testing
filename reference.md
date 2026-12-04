@@ -5275,7 +5275,7 @@ $client->dubbing->project->language->transcript->updateSegments(
 </dl>
 </details>
 
-<details><summary><code>$client-&gt;dubbing-&gt;project-&gt;language-&gt;transcript-&gt;regenerate($projectId, $languageId) -> ?DubbingRegenerateResponse</code></summary>
+<details><summary><code>$client-&gt;dubbing-&gt;project-&gt;language-&gt;transcript-&gt;regenerate($projectId, $languageId, $request) -> ?DubbingRegenerateResponse</code></summary>
 <dl>
 <dd>
 
@@ -5305,6 +5305,7 @@ Enterprise only. Re-dub a target from its edited transcript, re-synthesizing onl
 $client->dubbing->project->language->transcript->regenerate(
     'proj_1601kwkyxp0hfzvtmyxwqxx6mcy3',
     'lang_1001kwkyxp0je6ktn4knsfrasx5s',
+    new BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost([]),
 );
 ```
 </dd>
@@ -15037,6 +15038,7 @@ $client->agents->triageTickets->listForWorkspace(
     new ListForWorkspaceTriageTicketsRequest([
         'pageSize' => 1,
         'agentId' => 'agent_id',
+        'conversationId' => 'conversation_id',
         'status' => AgentConversationTicketStatus::Open->value,
         'sources' => [
             AgentConversationTicketSource::Qa->value,
@@ -15076,6 +15078,14 @@ $client->agents->triageTickets->listForWorkspace(
 <dd>
 
 **$agentId:** `?string` — Only issues for this agent.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$conversationId:** `?string` — Filter agent issues by conversation id.
     
 </dd>
 </dl>
@@ -40622,6 +40632,73 @@ $client->workspace->groups->search(
 </dl>
 </details>
 
+<details><summary><code>$client-&gt;workspace-&gt;groups-&gt;updateUsageLimit($groupId, $request) -> ?UpdateWorkspaceGroupUsageLimitResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Sets the monthly credit usage limit of a billing group, or removes it with `unlimited`. Requires admin access.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->workspace->groups->updateUsageLimit(
+    'group_id',
+    new UpdateWorkspaceGroupUsageLimitRequestModel([
+        'usageLimit' => UsageLimit2::Unlimited->value,
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$groupId:** `string` — The ID of the target group.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$usageLimit:** `UpdateWorkspaceGroupUsageLimitRequestModelUsageLimit` — Monthly credit usage limit shared by the billing group. Use `unlimited` to remove the limit.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Members
 <details><summary><code>$client-&gt;workspace-&gt;groups-&gt;members-&gt;remove($groupId, $request) -> ?DeleteWorkspaceGroupMemberResponseModel</code></summary>
 <dl>
@@ -40887,6 +40964,62 @@ $client->workspace->members->update(
 </dl>
 </details>
 
+<details><summary><code>$client-&gt;workspace-&gt;members-&gt;getUsageLimit($userId) -> ?GetMemberUsageLimitResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns the monthly credit usage limit of a workspace member or service account. Limited to workspace administrators and to service accounts with the `usage_limits_manage` workspace permission.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->workspace->members->getUsageLimit(
+    'user_id',
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$userId:** `string` — User ID of the target user.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>$client-&gt;workspace-&gt;members-&gt;updateUsageLimit($userId, $request) -> ?UpdateMemberUsageLimitResponseModel</code></summary>
 <dl>
 <dd>
@@ -40899,7 +41032,7 @@ $client->workspace->members->update(
 <dl>
 <dd>
 
-Sets or clears the monthly credit usage limit of a workspace member or service account. This endpoint may only be called by workspace administrators.
+Sets or clears the monthly credit usage limit of a workspace member or service account. Limited to workspace administrators and to service accounts with the `usage_limits_manage` workspace permission.
 </dd>
 </dl>
 </dd>

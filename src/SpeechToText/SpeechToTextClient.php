@@ -54,8 +54,8 @@ class SpeechToTextClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return \ElevenLabs\Types\SpeechToTextChunkResponseModel|\ElevenLabs\Types\MultichannelSpeechToTextResponseModel|\ElevenLabs\Types\SpeechToTextWebhookResponseModel|null
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function convert(
     \ElevenLabs\SpeechToText\Requests\BodySpeechToTextV1SpeechToTextPost $request,
@@ -91,7 +91,7 @@ class SpeechToTextClient extends BaseService
         )
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );

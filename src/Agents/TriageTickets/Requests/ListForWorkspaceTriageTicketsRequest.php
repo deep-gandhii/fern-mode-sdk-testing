@@ -21,6 +21,11 @@ class ListForWorkspaceTriageTicketsRequest extends JsonSerializableType
   public ?string $agentId;
 
   /**
+   * @var ?string $conversationId Filter agent issues by conversation id.
+   */
+  public ?string $conversationId;
+
+  /**
    * @var ?value-of<AgentConversationTicketStatus> $status Filter agent issues by status.
    */
   public ?string $status;
@@ -74,6 +79,7 @@ class ListForWorkspaceTriageTicketsRequest extends JsonSerializableType
    * @param array{
    *   pageSize?: ?int,
    *   agentId?: ?string,
+   *   conversationId?: ?string,
    *   status?: ?value-of<AgentConversationTicketStatus>,
    *   sources?: ?array,
    *   priorities?: ?array,
@@ -90,6 +96,7 @@ class ListForWorkspaceTriageTicketsRequest extends JsonSerializableType
   {
     $this->pageSize = $values['pageSize'] ?? null;
     $this->agentId = $values['agentId'] ?? null;
+    $this->conversationId = $values['conversationId'] ?? null;
     $this->status = $values['status'] ?? null;
     $this->sources = $values['sources'] ?? null;
     $this->priorities = $values['priorities'] ?? null;
@@ -111,6 +118,7 @@ class ListForWorkspaceTriageTicketsRequest extends JsonSerializableType
     return new self([
       'pageSize' => $data['page_size'] ?? null,
       'agentId' => $data['agent_id'] ?? null,
+      'conversationId' => $data['conversation_id'] ?? null,
       'status' => $data['status'] ?? null,
       'sources' => $data['sources'] ?? null,
       'priorities' => $data['priorities'] ?? null,
@@ -135,6 +143,9 @@ class ListForWorkspaceTriageTicketsRequest extends JsonSerializableType
     }
     if ($this->agentId !== null) {
       $result['agent_id'] = $this->agentId;
+    }
+    if ($this->conversationId !== null) {
+      $result['conversation_id'] = $this->conversationId;
     }
     if ($this->status !== null) {
       $result['status'] = $this->status;

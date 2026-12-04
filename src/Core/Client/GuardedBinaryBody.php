@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElevenLabs\Core\Client;
 
-use ElevenLabs\Exceptions\ElevenlabsException;
+use ElevenLabs\Exceptions\FernException;
 use ElevenLabs\Exceptions\TimeoutException;
 use Psr\Http\Message\StreamInterface;
 
@@ -118,7 +118,7 @@ final class GuardedBinaryBody implements StreamInterface
       throw new TimeoutException('Timed out waiting for more of the response body.');
     }
     if ($ended && $this->expectedLength !== null) {
-      throw new ElevenlabsException(
+      throw new FernException(
         message: "The response body ended after {$this->received} of {$this->expectedLength} bytes."
       );
     }
@@ -174,7 +174,7 @@ final class GuardedBinaryBody implements StreamInterface
       );
     }
 
-    return new ElevenlabsException(
+    return new FernException(
       message: 'The response body could not be read: ' . $e->getMessage(),
       previous: $e
     );

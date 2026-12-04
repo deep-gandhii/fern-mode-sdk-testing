@@ -61,8 +61,8 @@ class PronunciationRulesWireTest extends TestCase
     $sdk = new ElevenLabs(options: ['client' => $transport]);
 
     $receptionPronunciationRule = new \ElevenLabs\Types\ReceptionPronunciationRule([
-      'word' => 'nisi sed',
-      'pronunciation' => 'cillum velit'
+      'word' => 'in nisi ',
+      'pronunciation' => 'voluptate se'
     ]);
 
     $request = new \ElevenLabs\Reception\PronunciationRules\Requests\ReceptionSetPronunciationRulesRequest(

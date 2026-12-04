@@ -46,8 +46,8 @@ class AccentsClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\GetVoiceAccentsResponseModel
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function get(
     \ElevenLabs\Voices\Accents\Requests\GetAccentsRequest $request = new \ElevenLabs\Voices\Accents\Requests\GetAccentsRequest(),
@@ -77,7 +77,7 @@ class AccentsClient extends BaseService
         \ElevenLabs\Types\GetVoiceAccentsResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );

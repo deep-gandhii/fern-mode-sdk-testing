@@ -89,10 +89,10 @@ class BatchCallsWireTest extends TestCase
       'language' => 'language',
       'modelFamily' => $ttsModelFamily,
       'optimizeStreamingLatency' => $ttsOptimizeStreamingLatency,
-      'stability' => 0.47,
-      'speed' => 0.95,
-      'similarityBoost' => 0.79,
-      'cloneStrength' => 0.58
+      'stability' => 0.65,
+      'speed' => 0.77,
+      'similarityBoost' => 0.14,
+      'cloneStrength' => 0.5
     ]);
 
     $pydanticPronunciationDictionaryVersionLocator = new \ElevenLabs\Types\PydanticPronunciationDictionaryVersionLocator(
@@ -106,16 +106,16 @@ class BatchCallsWireTest extends TestCase
       'modelId' => $ttsConversationalModel,
       'voiceId' => 'voice_id',
       'supportedVoices' => [],
-      'stability' => 6.75,
-      'speed' => 0.68,
-      'similarityBoost' => 4.59,
-      'cloneStrength' => 6.04,
+      'stability' => 1.37,
+      'speed' => 8.29,
+      'similarityBoost' => 0.41,
+      'cloneStrength' => 1.94,
       'pronunciationDictionaryLocators' => []
     ]);
 
     $conversationConfigOverride = new \ElevenLabs\Types\ConversationConfigOverride([
-      'textOnly' => false,
-      'maxDurationSeconds' => 2
+      'textOnly' => true,
+      'maxDurationSeconds' => 1
     ]);
 
     $llm = \ElevenLabs\Types\Llm::Gpt4OMini->value;
@@ -138,7 +138,7 @@ class BatchCallsWireTest extends TestCase
       'llm' => $llm,
       'reasoningEffort' => $llmReasoningEffort,
       'toolIds' => [],
-      'toolIdsStrict' => false,
+      'toolIdsStrict' => true,
       'nativeMcpServerIds' => [],
       'knowledgeBase' => []
     ]);
@@ -215,7 +215,7 @@ class BatchCallsWireTest extends TestCase
 
     $telephonyCallConfigInput = new \ElevenLabs\Types\TelephonyCallConfigInput([
       'ringingTimeoutSecs' => 60,
-      'twilioCallRecordingEnabled' => true,
+      'twilioCallRecordingEnabled' => false,
       'twilioMachineDetection' => $twilioMachineDetectionConfig
     ]);
 
@@ -224,14 +224,14 @@ class BatchCallsWireTest extends TestCase
         'callName' => 'call_name',
         'agentId' => 'agent_id',
         'recipients' => [],
-        'scheduledTimeUnix' => 7,
+        'scheduledTimeUnix' => 6,
         'agentPhoneNumberId' => 'agent_phone_number_id',
         'whatsappParams' => $batchCallWhatsAppParams,
         'timezone' => 'timezone',
         'branchId' => 'branch_id',
         'environment' => 'environment',
         'telephonyCallConfig' => $telephonyCallConfigInput,
-        'targetConcurrencyLimit' => 7
+        'targetConcurrencyLimit' => 4
       ]
     );
     $sdk->agents->batchCalls->create(request: $request);

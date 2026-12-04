@@ -77,8 +77,8 @@ class ImageClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\MediaGenerationListResponse
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function list(
     \ElevenLabs\Flows\Image\Requests\ListImageRequest $request = new \ElevenLabs\Flows\Image\Requests\ListImageRequest(),
@@ -114,7 +114,7 @@ class ImageClient extends BaseService
         \ElevenLabs\Types\MediaGenerationListResponse::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -125,7 +125,7 @@ class ImageClient extends BaseService
   /**
    * Start an image generation with the selected model.
    *
-   * @param \ElevenLabs\Types\GptImage1Request|\ElevenLabs\Types\GptImage15Request|\ElevenLabs\Types\GptImage2Request|\ElevenLabs\Types\GptImage25SunburstRequest|\ElevenLabs\Types\GptImage25FlareRequest|\ElevenLabs\Types\Gemini25FlashImageRequest|\ElevenLabs\Types\Gemini3ProImageRequest|\ElevenLabs\Types\Gemini31FlashImageRequest|\ElevenLabs\Types\Gemini31FlashLiteImageRequest|\ElevenLabs\Types\BytedanceSeedream5LiteRequest|\ElevenLabs\Types\BytedanceSeedream5ProRequest $request Request body
+   * @param \ElevenLabs\Types\GptImage1Request|\ElevenLabs\Types\GptImage15Request|\ElevenLabs\Types\GptImage2Request|\ElevenLabs\Types\GptImage25SunburstRequest|\ElevenLabs\Types\GptImage25FlareRequest|\ElevenLabs\Types\GptImage26SunburstRequest|\ElevenLabs\Types\GptImage26FlareRequest|\ElevenLabs\Types\Gemini25FlashImageRequest|\ElevenLabs\Types\Gemini3ProImageRequest|\ElevenLabs\Types\Gemini31FlashImageRequest|\ElevenLabs\Types\Gemini31FlashLiteImageRequest|\ElevenLabs\Types\BytedanceSeedream5LiteRequest|\ElevenLabs\Types\BytedanceSeedream5ProRequest $request Request body
    * @param ?array{
    *   baseUrl?: string,
    *   maxRetries?: int,
@@ -135,11 +135,11 @@ class ImageClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\MediaGenerationCreateResponse
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function create(
-    \ElevenLabs\Types\GptImage1Request|\ElevenLabs\Types\GptImage15Request|\ElevenLabs\Types\GptImage2Request|\ElevenLabs\Types\GptImage25SunburstRequest|\ElevenLabs\Types\GptImage25FlareRequest|\ElevenLabs\Types\Gemini25FlashImageRequest|\ElevenLabs\Types\Gemini3ProImageRequest|\ElevenLabs\Types\Gemini31FlashImageRequest|\ElevenLabs\Types\Gemini31FlashLiteImageRequest|\ElevenLabs\Types\BytedanceSeedream5LiteRequest|\ElevenLabs\Types\BytedanceSeedream5ProRequest $request,
+    \ElevenLabs\Types\GptImage1Request|\ElevenLabs\Types\GptImage15Request|\ElevenLabs\Types\GptImage2Request|\ElevenLabs\Types\GptImage25SunburstRequest|\ElevenLabs\Types\GptImage25FlareRequest|\ElevenLabs\Types\GptImage26SunburstRequest|\ElevenLabs\Types\GptImage26FlareRequest|\ElevenLabs\Types\Gemini25FlashImageRequest|\ElevenLabs\Types\Gemini3ProImageRequest|\ElevenLabs\Types\Gemini31FlashImageRequest|\ElevenLabs\Types\Gemini31FlashLiteImageRequest|\ElevenLabs\Types\BytedanceSeedream5LiteRequest|\ElevenLabs\Types\BytedanceSeedream5ProRequest $request,
     ?array $options = null
   ): ?\ElevenLabs\Types\MediaGenerationCreateResponse {
     $resolvedConfig = $this->getResolvedConfig($this->createConfig, $options);
@@ -160,7 +160,7 @@ class ImageClient extends BaseService
         \ElevenLabs\Types\MediaGenerationCreateResponse::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
@@ -181,8 +181,8 @@ class ImageClient extends BaseService
    *   bodyProperties?: array<string, mixed>,
    * } $options
    * @return ?\ElevenLabs\Types\MediaGenerationResponse
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   * @throws \ElevenLabs\Exceptions\FernException
+   * @throws \ElevenLabs\Exceptions\FernApiException
    */
   public function get(
     string $generationId,
@@ -203,7 +203,7 @@ class ImageClient extends BaseService
     try {
       $result = \ElevenLabs\Types\MediaGenerationResponse::fromArray($this->decodeJson($data));
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+      throw new \ElevenLabs\Exceptions\FernException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
         previous: $e
       );
