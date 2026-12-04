@@ -21,7 +21,7 @@ public class TtsVoiceSettingsTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"stability\":0.9,\"similarity_boost\":0.54,\"style\":0.33,\"use_speaker_boost\":true,\"speed\":0.72}";
+            "{\"stability\":1,\"similarity_boost\":0.68,\"style\":0.62,\"use_speaker_boost\":true,\"speed\":0.98}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.TtsVoiceSettings>(wire);
         var serialized = TestJson.Serialize(instance);

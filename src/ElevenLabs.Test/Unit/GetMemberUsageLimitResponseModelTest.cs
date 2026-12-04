@@ -3,7 +3,7 @@ using NUnit.Framework;
 namespace ElevenLabs.Tests;
 
 /// <summary>
-/// Round-trip coverage for <c>global::ElevenLabs.StreamEnvelope</c>.
+/// Round-trip coverage for <c>global::ElevenLabs.GetMemberUsageLimitResponseModel</c>.
 /// </summary>
 /// <remarks>
 /// Asserts the wire document the model was built from comes back out of it unchanged — not merely
@@ -15,21 +15,22 @@ namespace ElevenLabs.Tests;
 /// compared an instance to itself.
 /// </remarks>
 [TestFixture]
-public class StreamEnvelopeTest
+public class GetMemberUsageLimitResponseModelTest
 {
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire =
-            "{\"conversation_id\":\"conversation_id\",\"turn_id\":\"turn_id\",\"created_at_unix_ms\":6,\"event\":{\"type\":\"stream_ended\",\"stream_ended_event\":{\"status\":\"in_progress\",\"error\":{\"type\":\"type\",\"code\":\"code\",\"message\":\"message\"},\"required_actions\":[{\"type\":\"client_tool_call\",\"tool_call_id\":\"tool_call_id\",\"tool_name\":\"tool_name\",\"parameters\":{\"key\":{}}}]}}}";
+        const string wire = "{\"usage_limit\":7}";
 
-        var instance = TestJson.Deserialize<global::ElevenLabs.StreamEnvelope>(wire);
+        var instance = TestJson.Deserialize<global::ElevenLabs.GetMemberUsageLimitResponseModel>(
+            wire
+        );
         var serialized = TestJson.Serialize(instance);
 
         JsonAssert.AreEquivalent(
             wire,
             serialized,
-            "global::ElevenLabs.StreamEnvelope did not round-trip."
+            "global::ElevenLabs.GetMemberUsageLimitResponseModel did not round-trip."
         );
     }
 }

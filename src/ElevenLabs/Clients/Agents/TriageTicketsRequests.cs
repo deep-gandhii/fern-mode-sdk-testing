@@ -119,6 +119,9 @@ public record ListForWorkspaceTriageTicketsRequest
     public string? AgentId { get; set; }
 
     [JsonIgnore]
+    public string? ConversationId { get; set; }
+
+    [JsonIgnore]
     public AgentConversationTicketStatus? Status { get; set; }
 
     [JsonIgnore]

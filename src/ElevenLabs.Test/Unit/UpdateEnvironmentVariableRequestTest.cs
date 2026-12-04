@@ -20,7 +20,7 @@ public class UpdateEnvironmentVariableRequestTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"values\":{\"key\":\"ex\"}}";
+        const string wire = "{\"values\":{\"key\":\"esse adipisi\"}}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.UpdateEnvironmentVariableRequest>(
             wire

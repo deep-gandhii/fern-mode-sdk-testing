@@ -4,13 +4,15 @@ using global::System.Text.Json.Serialization;
 
 namespace ElevenLabs;
 
-[JsonConverter(typeof(LoadingState.LoadingStateSerializer))]
+[JsonConverter(
+    typeof(McpToolCallClientEventLoadingDataState.McpToolCallClientEventLoadingDataStateSerializer)
+)]
 [Serializable]
-public readonly record struct LoadingState : IStringEnum
+public readonly record struct McpToolCallClientEventLoadingDataState : IStringEnum
 {
-    public static readonly LoadingState Loading = new(Values.Loading);
+    public static readonly McpToolCallClientEventLoadingDataState Loading = new(Values.Loading);
 
-    public LoadingState(string value)
+    public McpToolCallClientEventLoadingDataState(string value)
     {
         Value = value;
     }
@@ -23,9 +25,9 @@ public readonly record struct LoadingState : IStringEnum
     /// <summary>
     /// Create a string enum with the given value.
     /// </summary>
-    public static LoadingState FromCustom(string value)
+    public static McpToolCallClientEventLoadingDataState FromCustom(string value)
     {
-        return new LoadingState(value);
+        return new McpToolCallClientEventLoadingDataState(value);
     }
 
     public bool Equals(string? other)
@@ -41,19 +43,22 @@ public readonly record struct LoadingState : IStringEnum
         return Value;
     }
 
-    public static bool operator ==(LoadingState value1, string value2) =>
+    public static bool operator ==(McpToolCallClientEventLoadingDataState value1, string value2) =>
         value1.Value.Equals(value2);
 
-    public static bool operator !=(LoadingState value1, string value2) =>
+    public static bool operator !=(McpToolCallClientEventLoadingDataState value1, string value2) =>
         !value1.Value.Equals(value2);
 
-    public static explicit operator string(LoadingState value) => value.Value;
+    public static explicit operator string(McpToolCallClientEventLoadingDataState value) =>
+        value.Value;
 
-    public static explicit operator LoadingState(string value) => new(value);
+    public static explicit operator McpToolCallClientEventLoadingDataState(string value) =>
+        new(value);
 
-    internal class LoadingStateSerializer : JsonConverter<LoadingState>
+    internal class McpToolCallClientEventLoadingDataStateSerializer
+        : JsonConverter<McpToolCallClientEventLoadingDataState>
     {
-        public override LoadingState Read(
+        public override McpToolCallClientEventLoadingDataState Read(
             ref Utf8JsonReader reader,
             global::System.Type typeToConvert,
             JsonSerializerOptions options
@@ -64,19 +69,19 @@ public readonly record struct LoadingState : IStringEnum
                 ?? throw new global::System.Exception(
                     "The JSON value could not be read as a string."
                 );
-            return new LoadingState(stringValue);
+            return new McpToolCallClientEventLoadingDataState(stringValue);
         }
 
         public override void Write(
             Utf8JsonWriter writer,
-            LoadingState value,
+            McpToolCallClientEventLoadingDataState value,
             JsonSerializerOptions options
         )
         {
             writer.WriteStringValue(value.Value);
         }
 
-        public override LoadingState ReadAsPropertyName(
+        public override McpToolCallClientEventLoadingDataState ReadAsPropertyName(
             ref Utf8JsonReader reader,
             global::System.Type typeToConvert,
             JsonSerializerOptions options
@@ -87,12 +92,12 @@ public readonly record struct LoadingState : IStringEnum
                 ?? throw new global::System.Exception(
                     "The JSON property name could not be read as a string."
                 );
-            return new LoadingState(stringValue);
+            return new McpToolCallClientEventLoadingDataState(stringValue);
         }
 
         public override void WriteAsPropertyName(
             Utf8JsonWriter writer,
-            LoadingState value,
+            McpToolCallClientEventLoadingDataState value,
             JsonSerializerOptions options
         )
         {

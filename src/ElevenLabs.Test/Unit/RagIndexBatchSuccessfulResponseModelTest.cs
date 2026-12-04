@@ -21,7 +21,7 @@ public class RagIndexBatchSuccessfulResponseModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"status\":\"success\",\"data\":{\"id\":\"id\",\"model\":\"e5_mistral_7b_instruct\",\"status\":\"new\",\"progress_percentage\":8.94,\"document_model_index_usage\":{\"used_bytes\":9}}}";
+            "{\"status\":\"success\",\"data\":{\"id\":\"id\",\"model\":\"e5_mistral_7b_instruct\",\"status\":\"new\",\"progress_percentage\":8.3,\"document_model_index_usage\":{\"used_bytes\":6}}}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.RagIndexBatchSuccessfulResponseModel>(wire);

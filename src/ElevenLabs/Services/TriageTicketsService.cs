@@ -338,6 +338,7 @@ internal class TriageTicketsService : BaseService
     /// <summary>List agent issues across every agent in the workspace, ordered by most recently created first. Use this to build a workspace-wide view (for example, issues assigned to the caller). Supports the same filters, sorting and search as the per-agent endpoint. Issues for agents the caller cannot access are omitted.</summary>
     /// <param name="pageSize">How many agent issues to return. Can not exceed 100.</param>
     /// <param name="agentId">Only issues for this agent.</param>
+    /// <param name="conversationId">Filter agent issues by conversation id.</param>
     /// <param name="status">Filter agent issues by status.</param>
     /// <param name="sources">Filter agent issues by how they were raised (qa, agent, manual). Repeat the parameter to filter by multiple sources.</param>
     /// <param name="priorities">Filter agent issues by priority. Repeat the parameter to filter by multiple priorities.</param>
@@ -352,6 +353,7 @@ internal class TriageTicketsService : BaseService
     public async global::System.Threading.Tasks.Task<global::ElevenLabs.GetAgentConversationTicketsPageResponseModel> ListForWorkspaceAsync(
         long? pageSize = 100,
         string? agentId = null,
+        string? conversationId = null,
         global::ElevenLabs.AgentConversationTicketStatus? status = null,
         List<global::ElevenLabs.AgentConversationTicketSource>? sources = null,
         List<global::ElevenLabs.AgentConversationTicketPriority>? priorities = null,
@@ -372,6 +374,7 @@ internal class TriageTicketsService : BaseService
         var request = new RequestBuilder(HttpMethod.Get, "v1/convai/triage-tickets")
             .SetOptionalQueryParameter("page_size", pageSize)
             .SetOptionalQueryParameter("agent_id", agentId)
+            .SetOptionalQueryParameter("conversation_id", conversationId)
             .SetOptionalQueryParameter("status", status?.Value)
             .SetOptionalQueryParameter("sources", sources)
             .SetOptionalQueryParameter("priorities", priorities)

@@ -2,15 +2,15 @@ using ElevenLabs.Core;
 using global::System.Text.Json;
 using global::System.Text.Json.Serialization;
 
-namespace ElevenLabs;
+namespace ElevenLabs.Workspace;
 
-[JsonConverter(typeof(AwaitingApprovalState.AwaitingApprovalStateSerializer))]
+[JsonConverter(typeof(UsageLimit2.UsageLimit2Serializer))]
 [Serializable]
-public readonly record struct AwaitingApprovalState : IStringEnum
+public readonly record struct UsageLimit2 : IStringEnum
 {
-    public static readonly AwaitingApprovalState AwaitingApproval = new(Values.AwaitingApproval);
+    public static readonly UsageLimit2 Unlimited = new(Values.Unlimited);
 
-    public AwaitingApprovalState(string value)
+    public UsageLimit2(string value)
     {
         Value = value;
     }
@@ -23,9 +23,9 @@ public readonly record struct AwaitingApprovalState : IStringEnum
     /// <summary>
     /// Create a string enum with the given value.
     /// </summary>
-    public static AwaitingApprovalState FromCustom(string value)
+    public static UsageLimit2 FromCustom(string value)
     {
-        return new AwaitingApprovalState(value);
+        return new UsageLimit2(value);
     }
 
     public bool Equals(string? other)
@@ -41,19 +41,19 @@ public readonly record struct AwaitingApprovalState : IStringEnum
         return Value;
     }
 
-    public static bool operator ==(AwaitingApprovalState value1, string value2) =>
+    public static bool operator ==(UsageLimit2 value1, string value2) =>
         value1.Value.Equals(value2);
 
-    public static bool operator !=(AwaitingApprovalState value1, string value2) =>
+    public static bool operator !=(UsageLimit2 value1, string value2) =>
         !value1.Value.Equals(value2);
 
-    public static explicit operator string(AwaitingApprovalState value) => value.Value;
+    public static explicit operator string(UsageLimit2 value) => value.Value;
 
-    public static explicit operator AwaitingApprovalState(string value) => new(value);
+    public static explicit operator UsageLimit2(string value) => new(value);
 
-    internal class AwaitingApprovalStateSerializer : JsonConverter<AwaitingApprovalState>
+    internal class UsageLimit2Serializer : JsonConverter<UsageLimit2>
     {
-        public override AwaitingApprovalState Read(
+        public override UsageLimit2 Read(
             ref Utf8JsonReader reader,
             global::System.Type typeToConvert,
             JsonSerializerOptions options
@@ -64,19 +64,19 @@ public readonly record struct AwaitingApprovalState : IStringEnum
                 ?? throw new global::System.Exception(
                     "The JSON value could not be read as a string."
                 );
-            return new AwaitingApprovalState(stringValue);
+            return new UsageLimit2(stringValue);
         }
 
         public override void Write(
             Utf8JsonWriter writer,
-            AwaitingApprovalState value,
+            UsageLimit2 value,
             JsonSerializerOptions options
         )
         {
             writer.WriteStringValue(value.Value);
         }
 
-        public override AwaitingApprovalState ReadAsPropertyName(
+        public override UsageLimit2 ReadAsPropertyName(
             ref Utf8JsonReader reader,
             global::System.Type typeToConvert,
             JsonSerializerOptions options
@@ -87,12 +87,12 @@ public readonly record struct AwaitingApprovalState : IStringEnum
                 ?? throw new global::System.Exception(
                     "The JSON property name could not be read as a string."
                 );
-            return new AwaitingApprovalState(stringValue);
+            return new UsageLimit2(stringValue);
         }
 
         public override void WriteAsPropertyName(
             Utf8JsonWriter writer,
-            AwaitingApprovalState value,
+            UsageLimit2 value,
             JsonSerializerOptions options
         )
         {
@@ -106,6 +106,6 @@ public readonly record struct AwaitingApprovalState : IStringEnum
     [Serializable]
     public static class Values
     {
-        public const string AwaitingApproval = "awaiting_approval";
+        public const string Unlimited = "unlimited";
     }
 }

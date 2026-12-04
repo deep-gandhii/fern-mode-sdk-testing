@@ -5,7 +5,7 @@ namespace ElevenLabs.Config;
 /// <summary>
 /// Configuration options for the ElevenLabsClient.
 /// </summary>
-internal record ElevenlabsApiConfig(
+internal record FernApiConfig(
     /// <value>The environment to use for the SDK.</value>
     Environment? Environment = null
 );

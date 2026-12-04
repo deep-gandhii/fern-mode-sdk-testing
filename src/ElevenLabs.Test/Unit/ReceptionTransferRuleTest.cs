@@ -21,7 +21,7 @@ public class ReceptionTransferRuleTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"label\":\"proident in\",\"phone_number\":\"inUt in\",\"condition\":\"essecommodo\",\"post_dial_digits\":\"7W5211715\",\"id\":\"transferrule_4801jx8k3m5n7p9q2r4s6t8v0w2y\",\"created_at_unix\":8}";
+            "{\"label\":\"magna non\",\"phone_number\":\"aliquip consect\",\"condition\":\"dolor l\",\"post_dial_digits\":\"*9\",\"id\":\"transferrule_4801jx8k3m5n7p9q2r4s6t8v0w2y\",\"created_at_unix\":6}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ReceptionTransferRule>(wire);
         var serialized = TestJson.Serialize(instance);

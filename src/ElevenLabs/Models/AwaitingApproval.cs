@@ -68,7 +68,7 @@ public record AwaitingApproval : IJsonOnDeserialized
     public string? Timestamp { get; set; }
 
     [JsonPropertyName("state")]
-    public required AwaitingApprovalState State { get; set; }
+    public required McpToolCallClientEventAwaitingApprovalDataState State { get; set; }
 
     /// <value>Timeout in seconds for user approval</value>
     [JsonPropertyName("approval_timeout_secs")]

@@ -21,7 +21,7 @@ public class OrderMediaResponseTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"media_id\":\"prodmedia_ng4xt3egvw2g8mbcluxwmxxkxp\",\"name\":\"name\",\"content_type\":\"content_type\",\"language\":\"language\",\"signed_url\":\"signed_url\"}";
+            "{\"media_id\":\"prodmedia_q6wvf21lwlhim1dh7g4qha3j4s\",\"name\":\"name\",\"content_type\":\"content_type\",\"language\":\"language\",\"signed_url\":\"signed_url\"}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.OrderMediaResponse>(wire);
         var serialized = TestJson.Serialize(instance);

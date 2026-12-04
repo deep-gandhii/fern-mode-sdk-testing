@@ -20,7 +20,7 @@ public class PlatformCategoryUsageTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"credits\":8,\"price\":2.41,\"quantity\":6.2}";
+        const string wire = "{\"credits\":2,\"price\":3.7,\"quantity\":2.77}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.PlatformCategoryUsage>(wire);
         var serialized = TestJson.Serialize(instance);

@@ -68,7 +68,7 @@ public record Failure : IJsonOnDeserialized
     public string? Timestamp { get; set; }
 
     [JsonPropertyName("state")]
-    public required FailureState State { get; set; }
+    public required McpToolCallClientEventFailureDataState State { get; set; }
 
     [JsonPropertyName("error_message")]
     public required string ErrorMessage { get; set; }

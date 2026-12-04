@@ -20,7 +20,7 @@ public class SegmentSubtitleFrameTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"start_time\":9.73,\"end_time\":8.18,\"lines\":[\"lines\"]}";
+        const string wire = "{\"start_time\":9.23,\"end_time\":3.64,\"lines\":[\"lines\"]}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.SegmentSubtitleFrame>(wire);
         var serialized = TestJson.Serialize(instance);

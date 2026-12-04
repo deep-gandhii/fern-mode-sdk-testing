@@ -72,6 +72,19 @@ public record UpdateMembersRequest
 }
 
 [Serializable]
+public record GetUsageLimitMembersRequest
+{
+    [JsonIgnore]
+    public string? XiApiKey { get; set; }
+
+    /// <inheritdoc />
+    public override string ToString()
+    {
+        return JsonUtils.Serialize(this);
+    }
+}
+
+[Serializable]
 public record UpdateUsageLimitMembersRequest
 {
     [JsonIgnore]

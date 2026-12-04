@@ -21,7 +21,7 @@ public class SegmentedJsonExportOptionsTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"include_speakers\":true,\"include_timestamps\":true,\"format\":\"segmented_json\",\"segment_on_silence_longer_than_s\":9.68,\"max_segment_duration_s\":7.11,\"max_segment_chars\":10}";
+            "{\"include_speakers\":true,\"include_timestamps\":true,\"format\":\"segmented_json\",\"segment_on_silence_longer_than_s\":9.79,\"max_segment_duration_s\":0.71,\"max_segment_chars\":4}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.SegmentedJsonExportOptions>(wire);
         var serialized = TestJson.Serialize(instance);

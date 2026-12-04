@@ -20,7 +20,7 @@ public class ListResponseMetaTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"total\":1,\"page\":8,\"page_size\":3}";
+        const string wire = "{\"total\":8,\"page\":1,\"page_size\":10}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ListResponseMeta>(wire);
         var serialized = TestJson.Serialize(instance);

@@ -4,13 +4,22 @@ using global::System.Text.Json.Serialization;
 
 namespace ElevenLabs;
 
-[JsonConverter(typeof(FailureState.FailureStateSerializer))]
+/// <summary>The background of the output image. With `auto`, the model picks the background that suits the image.</summary>
+[JsonConverter(
+    typeof(GptImage26SunburstRequestBackground.GptImage26SunburstRequestBackgroundSerializer)
+)]
 [Serializable]
-public readonly record struct FailureState : IStringEnum
+public readonly record struct GptImage26SunburstRequestBackground : IStringEnum
 {
-    public static readonly FailureState Failure = new(Values.Failure);
+    public static readonly GptImage26SunburstRequestBackground Transparent = new(
+        Values.Transparent
+    );
 
-    public FailureState(string value)
+    public static readonly GptImage26SunburstRequestBackground Opaque = new(Values.Opaque);
+
+    public static readonly GptImage26SunburstRequestBackground Auto = new(Values.Auto);
+
+    public GptImage26SunburstRequestBackground(string value)
     {
         Value = value;
     }
@@ -23,9 +32,9 @@ public readonly record struct FailureState : IStringEnum
     /// <summary>
     /// Create a string enum with the given value.
     /// </summary>
-    public static FailureState FromCustom(string value)
+    public static GptImage26SunburstRequestBackground FromCustom(string value)
     {
-        return new FailureState(value);
+        return new GptImage26SunburstRequestBackground(value);
     }
 
     public bool Equals(string? other)
@@ -41,19 +50,21 @@ public readonly record struct FailureState : IStringEnum
         return Value;
     }
 
-    public static bool operator ==(FailureState value1, string value2) =>
+    public static bool operator ==(GptImage26SunburstRequestBackground value1, string value2) =>
         value1.Value.Equals(value2);
 
-    public static bool operator !=(FailureState value1, string value2) =>
+    public static bool operator !=(GptImage26SunburstRequestBackground value1, string value2) =>
         !value1.Value.Equals(value2);
 
-    public static explicit operator string(FailureState value) => value.Value;
+    public static explicit operator string(GptImage26SunburstRequestBackground value) =>
+        value.Value;
 
-    public static explicit operator FailureState(string value) => new(value);
+    public static explicit operator GptImage26SunburstRequestBackground(string value) => new(value);
 
-    internal class FailureStateSerializer : JsonConverter<FailureState>
+    internal class GptImage26SunburstRequestBackgroundSerializer
+        : JsonConverter<GptImage26SunburstRequestBackground>
     {
-        public override FailureState Read(
+        public override GptImage26SunburstRequestBackground Read(
             ref Utf8JsonReader reader,
             global::System.Type typeToConvert,
             JsonSerializerOptions options
@@ -64,19 +75,19 @@ public readonly record struct FailureState : IStringEnum
                 ?? throw new global::System.Exception(
                     "The JSON value could not be read as a string."
                 );
-            return new FailureState(stringValue);
+            return new GptImage26SunburstRequestBackground(stringValue);
         }
 
         public override void Write(
             Utf8JsonWriter writer,
-            FailureState value,
+            GptImage26SunburstRequestBackground value,
             JsonSerializerOptions options
         )
         {
             writer.WriteStringValue(value.Value);
         }
 
-        public override FailureState ReadAsPropertyName(
+        public override GptImage26SunburstRequestBackground ReadAsPropertyName(
             ref Utf8JsonReader reader,
             global::System.Type typeToConvert,
             JsonSerializerOptions options
@@ -87,12 +98,12 @@ public readonly record struct FailureState : IStringEnum
                 ?? throw new global::System.Exception(
                     "The JSON property name could not be read as a string."
                 );
-            return new FailureState(stringValue);
+            return new GptImage26SunburstRequestBackground(stringValue);
         }
 
         public override void WriteAsPropertyName(
             Utf8JsonWriter writer,
-            FailureState value,
+            GptImage26SunburstRequestBackground value,
             JsonSerializerOptions options
         )
         {
@@ -106,6 +117,10 @@ public readonly record struct FailureState : IStringEnum
     [Serializable]
     public static class Values
     {
-        public const string Failure = "failure";
+        public const string Transparent = "transparent";
+
+        public const string Opaque = "opaque";
+
+        public const string Auto = "auto";
     }
 }

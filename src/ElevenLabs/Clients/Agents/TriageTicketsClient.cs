@@ -252,6 +252,7 @@ public partial class TriageTicketsClient
                     _service.ListForWorkspaceAsync(
                         request.PageSize,
                         request.AgentId,
+                        request.ConversationId,
                         request.Status,
                         request.Sources?.ToList(),
                         request.Priorities?.ToList(),

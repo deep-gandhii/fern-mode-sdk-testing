@@ -21,7 +21,7 @@ public class LlmCategoryUsageTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"irreversible_generation\":{\"model_usage\":{\"key\":{\"input\":{\"tokens\":3,\"price\":8.43},\"input_cache_read\":{\"tokens\":3,\"price\":8.43},\"input_cache_write\":{\"tokens\":3,\"price\":8.43},\"output_total\":{\"tokens\":3,\"price\":8.43},\"output_total_reasoning_portion\":{\"tokens\":3,\"price\":8.43}}}},\"initiated_generation\":{\"model_usage\":{\"key\":{\"input\":{\"tokens\":3,\"price\":8.43},\"input_cache_read\":{\"tokens\":3,\"price\":8.43},\"input_cache_write\":{\"tokens\":3,\"price\":8.43},\"output_total\":{\"tokens\":3,\"price\":8.43},\"output_total_reasoning_portion\":{\"tokens\":3,\"price\":8.43}}}}}";
+            "{\"irreversible_generation\":{\"model_usage\":{\"key\":{\"input\":{\"tokens\":6,\"price\":4.06},\"input_cache_read\":{\"tokens\":6,\"price\":4.06},\"input_cache_write\":{\"tokens\":6,\"price\":4.06},\"output_total\":{\"tokens\":6,\"price\":4.06},\"output_total_reasoning_portion\":{\"tokens\":6,\"price\":4.06}}}},\"initiated_generation\":{\"model_usage\":{\"key\":{\"input\":{\"tokens\":6,\"price\":4.06},\"input_cache_read\":{\"tokens\":6,\"price\":4.06},\"input_cache_write\":{\"tokens\":6,\"price\":4.06},\"output_total\":{\"tokens\":6,\"price\":4.06},\"output_total_reasoning_portion\":{\"tokens\":6,\"price\":4.06}}}}}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.LlmCategoryUsage>(wire);
         var serialized = TestJson.Serialize(instance);

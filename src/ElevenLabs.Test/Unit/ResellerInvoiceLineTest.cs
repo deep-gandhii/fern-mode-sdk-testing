@@ -21,7 +21,7 @@ public class ResellerInvoiceLineTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"kind\":\"plan\",\"description\":\"description\",\"quantity\":0,\"amount_cents\":5,\"period_start_unix\":10,\"period_end_unix\":7}";
+            "{\"kind\":\"plan\",\"description\":\"description\",\"quantity\":8,\"amount_cents\":1,\"period_start_unix\":10,\"period_end_unix\":0}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ResellerInvoiceLine>(wire);
         var serialized = TestJson.Serialize(instance);

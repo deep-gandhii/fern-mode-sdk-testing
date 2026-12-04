@@ -51,6 +51,7 @@ namespace ElevenLabs;
 /// - Audio chunks are sent as `input_audio_chunk` messages
 /// - Transcription results are streamed back as `partial_transcript` (interim) and `committed_transcript` (stable/final for that segment)
 /// - Supports manual commit (the default), VAD-based automatic commit, or turn prediction for models that predict turns
+/// - The keyterm list can be replaced during the session with an `update_keyterms` message, answered with `keyterms_updated` or `keyterms_update_rejected`
 ///
 /// Authentication is done either by providing a valid API key in the `xi-api-key` header or by providing a valid token in the `token` query parameter. Tokens can be generated from the [single use token endpoint](/docs/api-reference/tokens/create). Use tokens if you want to transcribe audio from the client side.
 /// </summary>
@@ -88,7 +89,12 @@ public partial class SpeechToTextApi
     public SpeechToTextApi(SpeechToTextApi.Options options)
         : this(
             options,
-            new List<KeyValuePair<string, string?>>(),
+            new List<KeyValuePair<string, string?>>
+            {
+                new KeyValuePair<string, string?>("X-Fern-Language", "C#"),
+                new KeyValuePair<string, string?>("X-Fern-SDK-Name", "ElevenLabs"),
+                new KeyValuePair<string, string?>("X-Fern-SDK-Version", "0.29940.24721"),
+            },
             (_, _, _) =>
                 Task.FromResult<IReadOnlyDictionary<string, string>>(
                     new Dictionary<string, string>()
@@ -362,9 +368,9 @@ public partial class SpeechToTextApi
     }
 
     /// <summary>
-    /// Sends a InputAudioChunk message to the server
+    /// Sends a SendAudioChunk message to the server
     /// </summary>
-    public async Task Send(InputAudioChunk message, CancellationToken cancellationToken = default)
+    public async Task Send(SendAudioChunk message, CancellationToken cancellationToken = default)
     {
         await SendJsonAsync(message, cancellationToken).ConfigureAwait(false);
     }

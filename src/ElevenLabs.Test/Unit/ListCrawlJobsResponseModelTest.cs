@@ -21,7 +21,7 @@ public class ListCrawlJobsResponseModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"crawl_jobs\":[{\"type\":\"discovery\",\"seed_url\":\"seed_url\",\"pattern\":\"pattern\",\"exclude_patterns\":[\"exclude_patterns\"],\"max_pages\":0,\"auto_discover\":true,\"status\":\"queued\",\"pages_identified\":5,\"pages_scraped\":3,\"pages_skipped\":2,\"pages_failed\":1,\"root_folder_id\":\"root_folder_id\",\"updated_at\":3,\"id\":\"id\",\"created_at\":6}],\"next_cursor\":\"next_cursor\"}";
+            "{\"crawl_jobs\":[{\"type\":\"discovery\",\"seed_url\":\"seed_url\",\"pattern\":\"pattern\",\"exclude_patterns\":[\"exclude_patterns\"],\"max_pages\":9,\"auto_discover\":false,\"status\":\"queued\",\"pages_identified\":8,\"pages_scraped\":1,\"pages_skipped\":1,\"pages_failed\":0,\"root_folder_id\":\"root_folder_id\",\"updated_at\":5,\"id\":\"id\",\"created_at\":2}],\"next_cursor\":\"next_cursor\"}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ListCrawlJobsResponseModel>(wire);
         var serialized = TestJson.Serialize(instance);

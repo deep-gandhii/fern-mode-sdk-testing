@@ -21,7 +21,7 @@ public class SegmentCreatePayloadTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"start_time\":2.13,\"end_time\":4.78,\"text\":\"text\",\"translations\":{\"key\":\"translations\"}}";
+            "{\"start_time\":3.34,\"end_time\":8.2,\"text\":\"text\",\"translations\":{\"key\":\"translations\"}}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.SegmentCreatePayload>(wire);
         var serialized = TestJson.Serialize(instance);

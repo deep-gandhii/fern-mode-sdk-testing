@@ -53,7 +53,7 @@ public partial interface ISpeechToTextApi : IAsyncDisposable, IDisposable
     public Event<string> RawMessage { get; }
     public ConnectionStatus Status { get; }
     Task ConnectAsync(CancellationToken cancellationToken = default);
-    Task Send(InputAudioChunk message, CancellationToken cancellationToken = default);
+    Task Send(SendAudioChunk message, CancellationToken cancellationToken = default);
     Task Send(string message, CancellationToken cancellationToken = default);
     Task Send(byte[] message, CancellationToken cancellationToken = default);
     Task CloseAsync(CancellationToken cancellationToken = default);

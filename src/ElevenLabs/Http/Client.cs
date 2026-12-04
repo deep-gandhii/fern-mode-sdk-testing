@@ -71,7 +71,7 @@ public class Client
     }
 
     internal Client(
-        ElevenlabsApiConfig config,
+        FernApiConfig config,
         HttpMessageHandler? handler = null,
         bool disposeHandler = true,
         global::System.Collections.Generic.IEnumerable<global::System.Collections.Generic.KeyValuePair<

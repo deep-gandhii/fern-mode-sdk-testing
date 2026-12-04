@@ -79,7 +79,12 @@ public partial class TranslationApi
     public TranslationApi(TranslationApi.Options options)
         : this(
             options,
-            new List<KeyValuePair<string, string?>>(),
+            new List<KeyValuePair<string, string?>>
+            {
+                new KeyValuePair<string, string?>("X-Fern-Language", "C#"),
+                new KeyValuePair<string, string?>("X-Fern-SDK-Name", "ElevenLabs"),
+                new KeyValuePair<string, string?>("X-Fern-SDK-Version", "0.29940.24721"),
+            },
             (_, _, _) =>
                 Task.FromResult<IReadOnlyDictionary<string, string>>(
                     new Dictionary<string, string>()
@@ -103,7 +108,7 @@ public partial class TranslationApi
             );
         }
         var uri = new UriBuilder(_options.BaseUrl);
-        var query = new ElevenLabs.Core.QueryStringBuilder.Builder(capacity: 11)
+        var query = new ElevenLabs.Core.QueryStringBuilder.Builder(capacity: 12)
             .Add("authorization", _options.Authorization)
             .Add("target_language", _options.TargetLanguage)
             .Add("source_language", _options.SourceLanguage)
@@ -111,6 +116,7 @@ public partial class TranslationApi
             .AddDeepObject("input_format", _options.InputFormat)
             .AddDeepObject("output_format", _options.OutputFormat)
             .AddDeepObject("tts_model_id", _options.TtsModelId)
+            .AddDeepObject("stt_model_id", _options.SttModelId)
             .AddDeepObject("apply_text_normalization", _options.ApplyTextNormalization)
             .AddDeepObject("eagerness", _options.Eagerness)
             .Add("client_session_id", _options.ClientSessionId)
@@ -400,6 +406,8 @@ public partial class TranslationApi
         public TranslationRealtimeOutputFormat? OutputFormat { get; set; }
 
         public TranslationRealtimeTtsModelId? TtsModelId { get; set; }
+
+        public TranslationRealtimeSttModelId? SttModelId { get; set; }
 
         public TranslationRealtimeApplyTextNormalization? ApplyTextNormalization { get; set; }
 

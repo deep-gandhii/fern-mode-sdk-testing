@@ -21,7 +21,7 @@ public class CampaignProgressResponseTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"leads\":{\"total\":1,\"uncalled\":5,\"leads_needing_attention\":8,\"active\":0,\"finished\":6,\"finished_by_disposition\":{\"key\":10}},\"conversations\":{\"scheduled\":4,\"scheduled_by_type\":{\"key\":0},\"awaiting_permission\":2,\"in_progress\":2,\"awaiting_analysis\":10},\"next_call_time_unix\":8}";
+            "{\"leads\":{\"total\":9,\"uncalled\":7,\"leads_needing_attention\":7,\"active\":0,\"finished\":4,\"finished_by_disposition\":{\"key\":8}},\"conversations\":{\"scheduled\":3,\"scheduled_by_type\":{\"key\":4},\"awaiting_permission\":1,\"in_progress\":5,\"awaiting_analysis\":4},\"next_call_time_unix\":9}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.CampaignProgressResponse>(wire);
         var serialized = TestJson.Serialize(instance);

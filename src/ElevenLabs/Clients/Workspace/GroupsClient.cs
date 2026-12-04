@@ -91,6 +91,18 @@ public partial class GroupsClient
         return this;
     }
 
+    /// <summary>
+    /// Sets method-level configuration for <c>UpdateUsageLimitAsync</c>.
+    /// Overrides service-level configuration; overridden by per-call <c>RequestOptions</c>.
+    /// </summary>
+    public IGroupsClient SetUpdateUsageLimitAsyncConfig(
+        global::ElevenLabs.Config.RequestConfig config
+    )
+    {
+        _service.SetUpdateUsageLimitAsyncConfig(config);
+        return this;
+    }
+
     /// <summary>Get all groups in the workspace</summary>
     public WithRawResponseTask<Dictionary<string, WorkspaceGroupResponseModel>> ListAsync(
         ListGroupsRequest request,
@@ -116,6 +128,26 @@ public partial class GroupsClient
                 () =>
                     _service.SearchAsync(
                         request.Name,
+                        request.XiApiKey,
+                        cancellationToken: cancellationToken
+                    )
+            )
+        );
+
+    /// <summary>Sets the monthly credit usage limit of a billing group, or removes it with `unlimited`. Requires admin access.</summary>
+    public WithRawResponseTask<UpdateWorkspaceGroupUsageLimitResponseModel> UpdateUsageLimitAsync(
+        string groupId,
+        UpdateUsageLimitGroupsRequest request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    ) =>
+        new WithRawResponseTask<UpdateWorkspaceGroupUsageLimitResponseModel>(
+            WithRawResponseAdapter.Wrap(
+                options,
+                () =>
+                    _service.UpdateUsageLimitAsync(
+                        request.Body,
+                        groupId,
                         request.XiApiKey,
                         cancellationToken: cancellationToken
                     )

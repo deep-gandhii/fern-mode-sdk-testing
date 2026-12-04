@@ -93,6 +93,9 @@ public record RegenerateTranscriptRequest
     [JsonIgnore]
     public string? XiApiKey { get; set; }
 
+    [JsonIgnore]
+    public required global::ElevenLabs.Dubbing.Project.Language.BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost Body { get; set; }
+
     /// <inheritdoc />
     public override string ToString()
     {

@@ -196,6 +196,18 @@ public partial class ImageClient
                                 request.XiApiKey,
                                 cancellationToken: cancellationToken
                             ),
+                        value =>
+                            _service.CreateAsync(
+                                value,
+                                request.XiApiKey,
+                                cancellationToken: cancellationToken
+                            ),
+                        value =>
+                            _service.CreateAsync(
+                                value,
+                                request.XiApiKey,
+                                cancellationToken: cancellationToken
+                            ),
                         (discriminant, _) =>
                             throw new global::System.ArgumentException(
                                 $"Unknown discriminant '{discriminant}'"

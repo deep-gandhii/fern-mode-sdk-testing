@@ -107,7 +107,7 @@ public partial class ElevenLabsClient : IElevenLabsClient
             defaultHeaders.Add(
                 new global::System.Collections.Generic.KeyValuePair<string, string?>(
                     "X-Fern-SDK-Version",
-                    "1.1.0"
+                    "0.29940.24721"
                 )
             );
         }
@@ -130,7 +130,7 @@ public partial class ElevenLabsClient : IElevenLabsClient
                 )
             );
         }
-        ElevenlabsApiConfig? config = null;
+        FernApiConfig? config = null;
         HttpMessageHandler handler = new ClientOptionsTransport(clientOptions.HttpClient);
 
         var retryHandler = new RetryHandler(handler, clientOptions.MaxRetries);

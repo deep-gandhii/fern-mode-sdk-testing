@@ -20,7 +20,7 @@ public class ConversationConfigOverrideTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"text_only\":true,\"max_duration_seconds\":8}";
+        const string wire = "{\"text_only\":true,\"max_duration_seconds\":10}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ConversationConfigOverride>(wire);
         var serialized = TestJson.Serialize(instance);

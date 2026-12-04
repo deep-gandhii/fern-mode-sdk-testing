@@ -21,7 +21,7 @@ public class AlertingMonitorConfigTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"enabled\":true,\"threshold\":0.27,\"relative_increase_threshold\":1.18,\"min_failure_count\":7,\"min_history_bucket_count\":4,\"min_sample_count\":1,\"suspect_trigger_threshold\":3,\"auto_resolve_after_inactive_minutes\":7}";
+            "{\"enabled\":false,\"threshold\":0.69,\"relative_increase_threshold\":0.28,\"min_failure_count\":4,\"min_history_bucket_count\":7,\"min_sample_count\":6,\"suspect_trigger_threshold\":1,\"auto_resolve_after_inactive_minutes\":2}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.AlertingMonitorConfig>(wire);
         var serialized = TestJson.Serialize(instance);

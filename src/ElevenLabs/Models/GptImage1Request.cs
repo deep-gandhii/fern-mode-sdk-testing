@@ -42,7 +42,11 @@ using global::System.Text.Json.Serialization;
 
 namespace ElevenLabs;
 
-/// <summary>Request body for the OpenAI GPT Image 1 model.</summary>
+/// <summary>
+/// Request body for the OpenAI GPT Image 1 model. This model was retired on
+/// October 23, 2026, and requests that name it are refused. Use
+/// `gpt-image-2.5-sunburst` instead.
+/// </summary>
 [Serializable]
 public record GptImage1Request : IJsonOnDeserialized
 {

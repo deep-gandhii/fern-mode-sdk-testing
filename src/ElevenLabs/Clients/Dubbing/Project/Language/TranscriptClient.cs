@@ -194,6 +194,7 @@ public partial class TranscriptClient
                 options,
                 () =>
                     _service.RegenerateAsync(
+                        request.Body,
                         projectId,
                         languageId,
                         request.XiApiKey,

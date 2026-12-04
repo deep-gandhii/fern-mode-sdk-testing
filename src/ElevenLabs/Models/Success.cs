@@ -68,7 +68,7 @@ public record Success : IJsonOnDeserialized
     public string? Timestamp { get; set; }
 
     [JsonPropertyName("state")]
-    public required SuccessState State { get; set; }
+    public required McpToolCallClientEventSuccessDataState State { get; set; }
 
     [JsonPropertyName("result")]
     public IEnumerable<object> Result { get; set; } = new List<object>();

@@ -70,3 +70,19 @@ public record SearchGroupsRequest
         return JsonUtils.Serialize(this);
     }
 }
+
+[Serializable]
+public record UpdateUsageLimitGroupsRequest
+{
+    [JsonIgnore]
+    public string? XiApiKey { get; set; }
+
+    [JsonIgnore]
+    public required global::ElevenLabs.Workspace.UpdateWorkspaceGroupUsageLimitRequestModel Body { get; set; }
+
+    /// <inheritdoc />
+    public override string ToString()
+    {
+        return JsonUtils.Serialize(this);
+    }
+}

@@ -21,7 +21,7 @@ public class TicketSearchMatchResponseModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"field\":\"title\",\"snippet\":\"snippet\",\"highlight_start\":8,\"highlight_end\":9,\"turn_index\":9}";
+            "{\"field\":\"title\",\"snippet\":\"snippet\",\"highlight_start\":8,\"highlight_end\":2,\"turn_index\":2}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.TicketSearchMatchResponseModel>(
             wire

@@ -21,7 +21,7 @@ public class FileInputConfigWorkflowOverrideTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"enabled\":true,\"max_files_in_memory\":0,\"max_files_per_conversation\":8}";
+            "{\"enabled\":false,\"max_files_in_memory\":5,\"max_files_per_conversation\":2}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.FileInputConfigWorkflowOverride>(
             wire

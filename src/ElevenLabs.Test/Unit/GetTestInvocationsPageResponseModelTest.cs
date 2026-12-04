@@ -21,7 +21,7 @@ public class GetTestInvocationsPageResponseModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"meta\":{\"total\":1,\"page\":8,\"page_size\":3},\"results\":[{\"id\":\"id\",\"name\":\"name\",\"agent_id\":\"agent_id\",\"branch_id\":\"branch_id\",\"version_id\":\"version_id\",\"ran_against_draft\":true,\"runs_diverged_from_version\":false,\"created_at_unix_secs\":7,\"test_run_count\":3,\"passed_count\":8,\"failed_count\":8,\"pending_count\":6,\"cancelled_count\":10,\"title\":\"title\",\"access_info\":{\"is_creator\":false,\"creator_name\":\"creator_name\",\"creator_email\":\"creator_email\",\"role\":\"admin\",\"anonymous_access_level_override\":\"admin\",\"access_source\":\"creator\"},\"repeat_count\":1,\"cancelled\":true,\"credits_used\":0,\"total_price\":2.54}],\"next_cursor\":\"next_cursor\",\"has_more\":false}";
+            "{\"meta\":{\"total\":8,\"page\":1,\"page_size\":10},\"results\":[{\"id\":\"id\",\"name\":\"name\",\"agent_id\":\"agent_id\",\"branch_id\":\"branch_id\",\"version_id\":\"version_id\",\"ran_against_draft\":true,\"runs_diverged_from_version\":false,\"created_at_unix_secs\":0,\"test_run_count\":0,\"passed_count\":7,\"failed_count\":1,\"pending_count\":0,\"cancelled_count\":8,\"title\":\"title\",\"access_info\":{\"is_creator\":true,\"creator_name\":\"creator_name\",\"creator_email\":\"creator_email\",\"role\":\"admin\",\"anonymous_access_level_override\":\"admin\",\"access_source\":\"creator\"},\"repeat_count\":1,\"cancelled\":true,\"credits_used\":10,\"total_price\":0.38}],\"next_cursor\":\"next_cursor\",\"has_more\":false}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.GetTestInvocationsPageResponseModel>(
             wire

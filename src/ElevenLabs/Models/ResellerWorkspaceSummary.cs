@@ -75,6 +75,10 @@ public record ResellerWorkspaceSummary : IJsonOnDeserialized
     [JsonPropertyName("charge_customer")]
     public bool? ChargeCustomer { get; set; }
 
+    /// <value>Whether this workspace can be soft-deleted. Standard billing requires it to have no paid plan or ongoing Stripe subscription.</value>
+    [JsonPropertyName("can_delete")]
+    public bool? CanDelete { get; set; }
+
     /// <value>A charge for this workspace is unpaid. Assigning or changing a tier is refused until it clears, so surface it rather than letting it fail.</value>
     [JsonPropertyName("has_payment_issue")]
     public bool? HasPaymentIssue { get; set; }
@@ -136,6 +140,7 @@ public record ResellerWorkspaceSummary : IJsonOnDeserialized
             && ValueEquality.AreEqual(CreatedAtUnix, other.CreatedAtUnix)
             && ValueEquality.AreEqual(Subscription, other.Subscription)
             && ValueEquality.AreEqual(ChargeCustomer, other.ChargeCustomer)
+            && ValueEquality.AreEqual(CanDelete, other.CanDelete)
             && ValueEquality.AreEqual(HasPaymentIssue, other.HasPaymentIssue)
             && ValueEquality.AreEqual(OwnerEmail, other.OwnerEmail)
             && ValueEquality.AreEqual(OnboardingCompletedAtUnix, other.OnboardingCompletedAtUnix)
@@ -157,6 +162,7 @@ public record ResellerWorkspaceSummary : IJsonOnDeserialized
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(CreatedAtUnix);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Subscription);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(ChargeCustomer);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(CanDelete);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(HasPaymentIssue);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(OwnerEmail);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(OnboardingCompletedAtUnix);
