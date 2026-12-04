@@ -2,7 +2,7 @@ package types
 
 import (
 	"encoding/json"
-	"github.com/elevenlabs/elevenlabs-go/internal"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/internal"
 )
 
 // Whether an agent remembers its end users, and how much of it it carries.

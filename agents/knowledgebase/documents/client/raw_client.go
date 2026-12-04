@@ -3,11 +3,11 @@ package client
 import (
 	"bytes"
 	context "context"
-	knowledgebase "github.com/elevenlabs/elevenlabs-go/agents/knowledgebase"
-	core "github.com/elevenlabs/elevenlabs-go/core"
-	internal "github.com/elevenlabs/elevenlabs-go/internal"
-	option "github.com/elevenlabs/elevenlabs-go/option"
-	types "github.com/elevenlabs/elevenlabs-go/types"
+	knowledgebase "github.com/deep-gandhii/fern-mode-sdk-testing/agents/knowledgebase"
+	core "github.com/deep-gandhii/fern-mode-sdk-testing/core"
+	internal "github.com/deep-gandhii/fern-mode-sdk-testing/internal"
+	option "github.com/deep-gandhii/fern-mode-sdk-testing/option"
+	types "github.com/deep-gandhii/fern-mode-sdk-testing/types"
 	http "net/http"
 )
 

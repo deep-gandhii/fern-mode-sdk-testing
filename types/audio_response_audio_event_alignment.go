@@ -2,7 +2,7 @@ package types
 
 import (
 	"encoding/json"
-	"github.com/elevenlabs/elevenlabs-go/internal"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/internal"
 )
 
 // Character-level timing data for the audio chunk, useful for synchronized text display or lip-syncing.

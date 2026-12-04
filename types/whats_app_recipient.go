@@ -2,8 +2,8 @@ package types
 
 import (
 	"encoding/json"
-	"github.com/elevenlabs/elevenlabs-go/internal"
-	"github.com/elevenlabs/elevenlabs-go/internal/unmarshal"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/internal"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/internal/unmarshal"
 )
 
 // A WhatsApp user by phone number and/or BSUID; the phone wins where one is needed.

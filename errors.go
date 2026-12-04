@@ -2,8 +2,8 @@ package elevenlabs
 
 import (
 	json "encoding/json"
-	core "github.com/elevenlabs/elevenlabs-go/core"
-	types "github.com/elevenlabs/elevenlabs-go/types"
+	core "github.com/deep-gandhii/fern-mode-sdk-testing/core"
+	types "github.com/deep-gandhii/fern-mode-sdk-testing/types"
 )
 
 // Invalid request

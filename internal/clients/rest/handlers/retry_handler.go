@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/elevenlabs/elevenlabs-go/internal/clients/rest/httptransport"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/internal/clients/rest/httptransport"
 )
 
 // rng is seeded at package init to ensure non-deterministic jitter across Go versions.

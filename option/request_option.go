@@ -1,7 +1,7 @@
 package option
 
 import (
-	core "github.com/elevenlabs/elevenlabs-go/core"
+	core "github.com/deep-gandhii/fern-mode-sdk-testing/core"
 	http "net/http"
 	url "net/url"
 )

@@ -3,8 +3,8 @@ package handlers
 import (
 	"errors"
 
-	"github.com/elevenlabs/elevenlabs-go/internal/clients/rest/hooks"
-	"github.com/elevenlabs/elevenlabs-go/internal/clients/rest/httptransport"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/internal/clients/rest/hooks"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/internal/clients/rest/httptransport"
 )
 
 // HookHandler executes custom hook callbacks before and after request processing.

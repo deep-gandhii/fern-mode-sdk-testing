@@ -1,9 +1,9 @@
 package client
 
 import (
-	livecount "github.com/elevenlabs/elevenlabs-go/agents/analytics/livecount"
-	core "github.com/elevenlabs/elevenlabs-go/core"
-	internal "github.com/elevenlabs/elevenlabs-go/internal"
+	livecount "github.com/deep-gandhii/fern-mode-sdk-testing/agents/analytics/livecount"
+	core "github.com/deep-gandhii/fern-mode-sdk-testing/core"
+	internal "github.com/deep-gandhii/fern-mode-sdk-testing/internal"
 )
 
 type Client struct {

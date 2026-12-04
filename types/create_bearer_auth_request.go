@@ -2,8 +2,8 @@ package types
 
 import (
 	"encoding/json"
-	"github.com/elevenlabs/elevenlabs-go/internal"
-	"github.com/elevenlabs/elevenlabs-go/internal/unmarshal"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/internal"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/internal/unmarshal"
 )
 
 // Request model for creating Bearer Auth connections - inherits common settings and includes sensitive fields

@@ -2,9 +2,9 @@ package facts
 
 import (
 	context "context"
-	core "github.com/elevenlabs/elevenlabs-go/core"
-	internal "github.com/elevenlabs/elevenlabs-go/internal"
-	option "github.com/elevenlabs/elevenlabs-go/option"
+	core "github.com/deep-gandhii/fern-mode-sdk-testing/core"
+	internal "github.com/deep-gandhii/fern-mode-sdk-testing/internal"
+	option "github.com/deep-gandhii/fern-mode-sdk-testing/option"
 	http "net/http"
 )
 

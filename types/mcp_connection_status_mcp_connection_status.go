@@ -2,7 +2,7 @@ package types
 
 import (
 	"encoding/json"
-	"github.com/elevenlabs/elevenlabs-go/internal"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/internal"
 )
 
 // MCP connection status with array of integration statuses.

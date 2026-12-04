@@ -5,7 +5,7 @@ import (
 	"errors"
 	"reflect"
 
-	"github.com/elevenlabs/elevenlabs-go/internal/utils"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/internal/utils"
 )
 
 // FromComplexObject marshals a discriminated union (oneOf) struct to JSON.

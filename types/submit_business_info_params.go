@@ -2,7 +2,7 @@ package types
 
 import (
 	"encoding/json"
-	"github.com/elevenlabs/elevenlabs-go/internal"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/internal"
 )
 
 // Finalize the onboarding interview: create a text knowledge source and mark done.

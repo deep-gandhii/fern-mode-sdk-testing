@@ -2,8 +2,8 @@ package types
 
 import (
 	"encoding/json"
-	"github.com/elevenlabs/elevenlabs-go/internal"
-	"github.com/elevenlabs/elevenlabs-go/internal/unmarshal"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/internal"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/internal/unmarshal"
 )
 
 // Response model for integration-managed OAuth2 Auth Code auth connections

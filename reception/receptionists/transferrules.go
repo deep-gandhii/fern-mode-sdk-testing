@@ -2,7 +2,7 @@ package receptionists
 
 import (
 	"encoding/json"
-	"github.com/elevenlabs/elevenlabs-go/internal/unmarshal"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/internal/unmarshal"
 	big "math/big"
 )
 

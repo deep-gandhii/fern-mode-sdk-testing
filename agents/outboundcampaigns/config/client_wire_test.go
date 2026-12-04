@@ -11,9 +11,9 @@ import (
 	"reflect"
 	"testing"
 
-	outboundcampaigns "github.com/elevenlabs/elevenlabs-go/agents/outboundcampaigns"
-	core "github.com/elevenlabs/elevenlabs-go/core"
-	option "github.com/elevenlabs/elevenlabs-go/option"
+	outboundcampaigns "github.com/deep-gandhii/fern-mode-sdk-testing/agents/outboundcampaigns"
+	core "github.com/deep-gandhii/fern-mode-sdk-testing/core"
+	option "github.com/deep-gandhii/fern-mode-sdk-testing/option"
 )
 
 func TestGetWire(t *testing.T) {

@@ -11,7 +11,7 @@ import (
 	"strings"
 
 	"github.com/coder/websocket"
-	"github.com/elevenlabs/elevenlabs-go/core"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/core"
 )
 
 // WebSocketURL joins a base URL and a channel path, then merges the query parameters onto it.

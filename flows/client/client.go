@@ -1,12 +1,12 @@
 package client
 
 import (
-	core "github.com/elevenlabs/elevenlabs-go/core"
-	image "github.com/elevenlabs/elevenlabs-go/flows/image"
-	templatesclient "github.com/elevenlabs/elevenlabs-go/flows/templates/client"
-	texttospeech "github.com/elevenlabs/elevenlabs-go/flows/texttospeech"
-	video "github.com/elevenlabs/elevenlabs-go/flows/video"
-	internal "github.com/elevenlabs/elevenlabs-go/internal"
+	core "github.com/deep-gandhii/fern-mode-sdk-testing/core"
+	image "github.com/deep-gandhii/fern-mode-sdk-testing/flows/image"
+	templatesclient "github.com/deep-gandhii/fern-mode-sdk-testing/flows/templates/client"
+	texttospeech "github.com/deep-gandhii/fern-mode-sdk-testing/flows/texttospeech"
+	video "github.com/deep-gandhii/fern-mode-sdk-testing/flows/video"
+	internal "github.com/deep-gandhii/fern-mode-sdk-testing/internal"
 )
 
 type Client struct {

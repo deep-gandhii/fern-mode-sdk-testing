@@ -2,12 +2,12 @@ package client
 
 import (
 	context "context"
-	core "github.com/elevenlabs/elevenlabs-go/core"
-	internal "github.com/elevenlabs/elevenlabs-go/internal"
-	option "github.com/elevenlabs/elevenlabs-go/option"
-	projects "github.com/elevenlabs/elevenlabs-go/studio/projects"
-	snapshots "github.com/elevenlabs/elevenlabs-go/studio/projects/chapters/snapshots"
-	types "github.com/elevenlabs/elevenlabs-go/types"
+	core "github.com/deep-gandhii/fern-mode-sdk-testing/core"
+	internal "github.com/deep-gandhii/fern-mode-sdk-testing/internal"
+	option "github.com/deep-gandhii/fern-mode-sdk-testing/option"
+	projects "github.com/deep-gandhii/fern-mode-sdk-testing/studio/projects"
+	snapshots "github.com/deep-gandhii/fern-mode-sdk-testing/studio/projects/chapters/snapshots"
+	types "github.com/deep-gandhii/fern-mode-sdk-testing/types"
 )
 
 type Client struct {

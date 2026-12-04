@@ -2,7 +2,7 @@ package types
 
 import (
 	"encoding/json"
-	"github.com/elevenlabs/elevenlabs-go/internal"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/internal"
 )
 
 // Simulation/preview-side config: tools are identified by IDs, resolved to names at runtime.

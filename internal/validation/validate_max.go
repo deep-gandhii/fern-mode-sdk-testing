@@ -5,7 +5,7 @@ import (
 	"reflect"
 	"strconv"
 
-	"github.com/elevenlabs/elevenlabs-go/internal/utils"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/internal/utils"
 )
 
 // validateMax validates that a numeric field value is less than or equal to the 'max' tag value.

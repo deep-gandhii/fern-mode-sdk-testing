@@ -1,10 +1,10 @@
 package rest
 
 import (
-	"github.com/elevenlabs/elevenlabs-go/apiconfig"
-	"github.com/elevenlabs/elevenlabs-go/internal/clients/rest/handlers"
-	"github.com/elevenlabs/elevenlabs-go/internal/clients/rest/hooks"
-	"github.com/elevenlabs/elevenlabs-go/internal/clients/rest/httptransport"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/apiconfig"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/internal/clients/rest/handlers"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/internal/clients/rest/hooks"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/internal/clients/rest/httptransport"
 )
 
 // RestClient is a generic HTTP client that handles API requests through a chain of handlers.

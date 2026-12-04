@@ -9,11 +9,11 @@ import (
 	"reflect"
 	"strings"
 
-	"github.com/elevenlabs/elevenlabs-go/apiconfig"
-	internal "github.com/elevenlabs/elevenlabs-go/internal"
-	"github.com/elevenlabs/elevenlabs-go/internal/contenttypes"
-	"github.com/elevenlabs/elevenlabs-go/internal/serialization"
-	"github.com/elevenlabs/elevenlabs-go/internal/utils"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/apiconfig"
+	internal "github.com/deep-gandhii/fern-mode-sdk-testing/internal"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/internal/contenttypes"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/internal/serialization"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/internal/utils"
 )
 
 type paramMap struct {

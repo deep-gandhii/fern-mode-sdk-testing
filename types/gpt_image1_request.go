@@ -3,11 +3,13 @@ package types
 import (
 	"encoding/json"
 	"fmt"
-	"github.com/elevenlabs/elevenlabs-go/internal"
-	"github.com/elevenlabs/elevenlabs-go/internal/unmarshal"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/internal"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/internal/unmarshal"
 )
 
-// Request body for the OpenAI GPT Image 1 model.
+// Request body for the OpenAI GPT Image 1 model. This model was retired on
+// October 23, 2026, and requests that name it are refused. Use
+// `gpt-image-2.5-sunburst` instead.
 type GptImage1Request struct {
 	// Include to send the generation's result to the workspace's configured flows webhooks once it completes or fails. The webhook payload matches the terminal response of the corresponding GET endpoint.
 	Webhook *WebhookTarget `json:"webhook,omitempty" xml:"webhook,omitempty"`

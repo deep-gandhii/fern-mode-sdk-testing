@@ -2,12 +2,12 @@ package client
 
 import (
 	context "context"
-	core "github.com/elevenlabs/elevenlabs-go/core"
-	internal "github.com/elevenlabs/elevenlabs-go/internal"
-	option "github.com/elevenlabs/elevenlabs-go/option"
-	types "github.com/elevenlabs/elevenlabs-go/types"
-	workspace "github.com/elevenlabs/elevenlabs-go/workspace"
-	members "github.com/elevenlabs/elevenlabs-go/workspace/groups/members"
+	core "github.com/deep-gandhii/fern-mode-sdk-testing/core"
+	internal "github.com/deep-gandhii/fern-mode-sdk-testing/internal"
+	option "github.com/deep-gandhii/fern-mode-sdk-testing/option"
+	types "github.com/deep-gandhii/fern-mode-sdk-testing/types"
+	workspace "github.com/deep-gandhii/fern-mode-sdk-testing/workspace"
+	members "github.com/deep-gandhii/fern-mode-sdk-testing/workspace/groups/members"
 )
 
 type Client struct {
@@ -48,6 +48,15 @@ func (c *Client) List(ctx context.Context, opts ...option.RequestOption) (map[st
 // Searches for user groups in the workspace. Multiple or no groups may be returned.
 func (c *Client) Search(ctx context.Context, request *workspace.SearchGroupsRequest, opts ...option.RequestOption) ([]*types.WorkspaceGroupByNameResponseModel, error) {
 	response, err := c.WithRawResponse.Search(ctx, request, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
+// Sets the monthly credit usage limit of a billing group, or removes it with `unlimited`. Requires admin access.
+func (c *Client) UpdateUsageLimit(ctx context.Context, groupId string, request *workspace.UpdateWorkspaceGroupUsageLimitRequestModel, opts ...option.RequestOption) (*types.UpdateWorkspaceGroupUsageLimitResponseModel, error) {
+	response, err := c.WithRawResponse.UpdateUsageLimit(ctx, groupId, request, opts...)
 	if err != nil {
 		return nil, err
 	}

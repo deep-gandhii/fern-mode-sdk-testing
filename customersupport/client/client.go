@@ -1,12 +1,12 @@
 package client
 
 import (
-	core "github.com/elevenlabs/elevenlabs-go/core"
-	requesters "github.com/elevenlabs/elevenlabs-go/customersupport/requesters"
-	slapolicies "github.com/elevenlabs/elevenlabs-go/customersupport/slapolicies"
-	tags "github.com/elevenlabs/elevenlabs-go/customersupport/tags"
-	tickets "github.com/elevenlabs/elevenlabs-go/customersupport/tickets"
-	internal "github.com/elevenlabs/elevenlabs-go/internal"
+	core "github.com/deep-gandhii/fern-mode-sdk-testing/core"
+	requesters "github.com/deep-gandhii/fern-mode-sdk-testing/customersupport/requesters"
+	slapolicies "github.com/deep-gandhii/fern-mode-sdk-testing/customersupport/slapolicies"
+	tags "github.com/deep-gandhii/fern-mode-sdk-testing/customersupport/tags"
+	tickets "github.com/deep-gandhii/fern-mode-sdk-testing/customersupport/tickets"
+	internal "github.com/deep-gandhii/fern-mode-sdk-testing/internal"
 )
 
 type Client struct {

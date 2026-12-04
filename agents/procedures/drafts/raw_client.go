@@ -2,11 +2,11 @@ package drafts
 
 import (
 	context "context"
-	procedures "github.com/elevenlabs/elevenlabs-go/agents/procedures"
-	core "github.com/elevenlabs/elevenlabs-go/core"
-	internal "github.com/elevenlabs/elevenlabs-go/internal"
-	option "github.com/elevenlabs/elevenlabs-go/option"
-	types "github.com/elevenlabs/elevenlabs-go/types"
+	procedures "github.com/deep-gandhii/fern-mode-sdk-testing/agents/procedures"
+	core "github.com/deep-gandhii/fern-mode-sdk-testing/core"
+	internal "github.com/deep-gandhii/fern-mode-sdk-testing/internal"
+	option "github.com/deep-gandhii/fern-mode-sdk-testing/option"
+	types "github.com/deep-gandhii/fern-mode-sdk-testing/types"
 	http "net/http"
 )
 

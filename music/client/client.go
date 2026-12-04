@@ -2,12 +2,12 @@ package client
 
 import (
 	context "context"
-	core "github.com/elevenlabs/elevenlabs-go/core"
-	internal "github.com/elevenlabs/elevenlabs-go/internal"
-	compositionplan "github.com/elevenlabs/elevenlabs-go/music/compositionplan"
-	finetunes "github.com/elevenlabs/elevenlabs-go/music/finetunes"
-	option "github.com/elevenlabs/elevenlabs-go/option"
-	types "github.com/elevenlabs/elevenlabs-go/types"
+	core "github.com/deep-gandhii/fern-mode-sdk-testing/core"
+	internal "github.com/deep-gandhii/fern-mode-sdk-testing/internal"
+	compositionplan "github.com/deep-gandhii/fern-mode-sdk-testing/music/compositionplan"
+	finetunes "github.com/deep-gandhii/fern-mode-sdk-testing/music/finetunes"
+	option "github.com/deep-gandhii/fern-mode-sdk-testing/option"
+	types "github.com/deep-gandhii/fern-mode-sdk-testing/types"
 	"io"
 )
 

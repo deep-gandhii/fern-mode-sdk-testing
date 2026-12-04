@@ -3,7 +3,7 @@ package contenttypes
 import (
 	"encoding/json"
 	"fmt"
-	"github.com/elevenlabs/elevenlabs-go/internal/unmarshal"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/internal/unmarshal"
 	"reflect"
 	"unicode/utf8"
 )

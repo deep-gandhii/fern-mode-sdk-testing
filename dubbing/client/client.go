@@ -2,13 +2,13 @@ package client
 
 import (
 	context "context"
-	core "github.com/elevenlabs/elevenlabs-go/core"
-	audio "github.com/elevenlabs/elevenlabs-go/dubbing/audio"
-	projectclient "github.com/elevenlabs/elevenlabs-go/dubbing/project/client"
-	transcripts "github.com/elevenlabs/elevenlabs-go/dubbing/transcripts"
-	internal "github.com/elevenlabs/elevenlabs-go/internal"
-	option "github.com/elevenlabs/elevenlabs-go/option"
-	types "github.com/elevenlabs/elevenlabs-go/types"
+	core "github.com/deep-gandhii/fern-mode-sdk-testing/core"
+	audio "github.com/deep-gandhii/fern-mode-sdk-testing/dubbing/audio"
+	projectclient "github.com/deep-gandhii/fern-mode-sdk-testing/dubbing/project/client"
+	transcripts "github.com/deep-gandhii/fern-mode-sdk-testing/dubbing/transcripts"
+	internal "github.com/deep-gandhii/fern-mode-sdk-testing/internal"
+	option "github.com/deep-gandhii/fern-mode-sdk-testing/option"
+	types "github.com/deep-gandhii/fern-mode-sdk-testing/types"
 )
 
 type Client struct {

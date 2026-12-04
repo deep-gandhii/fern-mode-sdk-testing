@@ -3,10 +3,10 @@ package speechengine
 import (
 	context "context"
 	json "encoding/json"
-	core "github.com/elevenlabs/elevenlabs-go/core"
-	internal "github.com/elevenlabs/elevenlabs-go/internal"
-	option "github.com/elevenlabs/elevenlabs-go/option"
-	types "github.com/elevenlabs/elevenlabs-go/types"
+	core "github.com/deep-gandhii/fern-mode-sdk-testing/core"
+	internal "github.com/deep-gandhii/fern-mode-sdk-testing/internal"
+	option "github.com/deep-gandhii/fern-mode-sdk-testing/option"
+	types "github.com/deep-gandhii/fern-mode-sdk-testing/types"
 	http "net/http"
 	url "net/url"
 	sync "sync"
@@ -41,7 +41,21 @@ func (c *Client) Upstream(ctx context.Context, request *SpeechEngineConnectReque
 		Header: func() (http.Header, error) {
 			declared := http.Header{}
 			internal.SetWebSocketHeader(declared, "X-ElevenLabs-Speech-Engine-Authorization", request.XElevenLabsSpeechEngineAuthorization)
-			return c.options.HandshakeHeader(declared, options)
+			header, err := c.options.HandshakeHeader(declared, options)
+			if err != nil {
+				return nil, err
+			}
+			for _, platformHeader := range [][2]string{
+				{"X-Fern-Language", "Go"},
+				{"X-Fern-SDK-Name", "github.com/deep-gandhii/fern-mode-sdk-testing"},
+				{"X-Fern-SDK-Version", "v0.29940.24721"},
+				{"User-Agent", "github.com/deep-gandhii/fern-mode-sdk-testing/0.29940.24721"},
+			} {
+				if header.Get(platformHeader[0]) == "" {
+					header.Set(platformHeader[0], platformHeader[1])
+				}
+			}
+			return header, nil
 		},
 		HTTPClient: internal.WebSocketHTTPClient(options, c.options),
 		Reconnect:  internal.WebSocketReconnect(c.options, options),

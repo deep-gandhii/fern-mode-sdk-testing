@@ -3,7 +3,7 @@ package agents
 import (
 	"encoding/json"
 	"fmt"
-	"github.com/elevenlabs/elevenlabs-go/types"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/types"
 )
 
 // Optional workspace auth connection for authentication. Only auth connections that produce an Authorization Bearer token are supported; Basic auth, mTLS, custom header, and URL secret auth connections are not supported.

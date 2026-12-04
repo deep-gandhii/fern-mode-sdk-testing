@@ -3,9 +3,9 @@ package agents
 import (
 	"encoding/json"
 	"fmt"
-	"github.com/elevenlabs/elevenlabs-go/internal"
-	"github.com/elevenlabs/elevenlabs-go/internal/unmarshal"
-	"github.com/elevenlabs/elevenlabs-go/types"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/internal"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/internal/unmarshal"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/types"
 )
 
 type BodyMakeAnOutboundCallViaWhatsAppV1ConvaiWhatsappOutboundCallPost struct {

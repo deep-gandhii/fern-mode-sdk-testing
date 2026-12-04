@@ -2,10 +2,10 @@ package summaries
 
 import (
 	context "context"
-	documents "github.com/elevenlabs/elevenlabs-go/agents/knowledgebase/documents"
-	core "github.com/elevenlabs/elevenlabs-go/core"
-	internal "github.com/elevenlabs/elevenlabs-go/internal"
-	option "github.com/elevenlabs/elevenlabs-go/option"
+	documents "github.com/deep-gandhii/fern-mode-sdk-testing/agents/knowledgebase/documents"
+	core "github.com/deep-gandhii/fern-mode-sdk-testing/core"
+	internal "github.com/deep-gandhii/fern-mode-sdk-testing/internal"
+	option "github.com/deep-gandhii/fern-mode-sdk-testing/option"
 )
 
 type Client struct {

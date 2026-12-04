@@ -1,10 +1,10 @@
 package client
 
 import (
-	core "github.com/elevenlabs/elevenlabs-go/core"
-	internal "github.com/elevenlabs/elevenlabs-go/internal"
-	invites "github.com/elevenlabs/elevenlabs-go/reception/team/invites"
-	members "github.com/elevenlabs/elevenlabs-go/reception/team/members"
+	core "github.com/deep-gandhii/fern-mode-sdk-testing/core"
+	internal "github.com/deep-gandhii/fern-mode-sdk-testing/internal"
+	invites "github.com/deep-gandhii/fern-mode-sdk-testing/reception/team/invites"
+	members "github.com/deep-gandhii/fern-mode-sdk-testing/reception/team/members"
 )
 
 type Client struct {

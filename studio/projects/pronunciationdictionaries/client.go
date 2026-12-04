@@ -2,11 +2,11 @@ package pronunciationdictionaries
 
 import (
 	context "context"
-	core "github.com/elevenlabs/elevenlabs-go/core"
-	internal "github.com/elevenlabs/elevenlabs-go/internal"
-	option "github.com/elevenlabs/elevenlabs-go/option"
-	projects "github.com/elevenlabs/elevenlabs-go/studio/projects"
-	types "github.com/elevenlabs/elevenlabs-go/types"
+	core "github.com/deep-gandhii/fern-mode-sdk-testing/core"
+	internal "github.com/deep-gandhii/fern-mode-sdk-testing/internal"
+	option "github.com/deep-gandhii/fern-mode-sdk-testing/option"
+	projects "github.com/deep-gandhii/fern-mode-sdk-testing/studio/projects"
+	types "github.com/deep-gandhii/fern-mode-sdk-testing/types"
 )
 
 type Client struct {

@@ -2,16 +2,16 @@ package client
 
 import (
 	context "context"
-	core "github.com/elevenlabs/elevenlabs-go/core"
-	internal "github.com/elevenlabs/elevenlabs-go/internal"
-	option "github.com/elevenlabs/elevenlabs-go/option"
-	types "github.com/elevenlabs/elevenlabs-go/types"
-	accents "github.com/elevenlabs/elevenlabs-go/voices/accents"
-	collections "github.com/elevenlabs/elevenlabs-go/voices/collections"
-	ivc "github.com/elevenlabs/elevenlabs-go/voices/ivc"
-	pvcclient "github.com/elevenlabs/elevenlabs-go/voices/pvc/client"
-	samplesclient "github.com/elevenlabs/elevenlabs-go/voices/samples/client"
-	settings "github.com/elevenlabs/elevenlabs-go/voices/settings"
+	core "github.com/deep-gandhii/fern-mode-sdk-testing/core"
+	internal "github.com/deep-gandhii/fern-mode-sdk-testing/internal"
+	option "github.com/deep-gandhii/fern-mode-sdk-testing/option"
+	types "github.com/deep-gandhii/fern-mode-sdk-testing/types"
+	accents "github.com/deep-gandhii/fern-mode-sdk-testing/voices/accents"
+	collections "github.com/deep-gandhii/fern-mode-sdk-testing/voices/collections"
+	ivc "github.com/deep-gandhii/fern-mode-sdk-testing/voices/ivc"
+	pvcclient "github.com/deep-gandhii/fern-mode-sdk-testing/voices/pvc/client"
+	samplesclient "github.com/deep-gandhii/fern-mode-sdk-testing/voices/samples/client"
+	settings "github.com/deep-gandhii/fern-mode-sdk-testing/voices/settings"
 )
 
 type Client struct {

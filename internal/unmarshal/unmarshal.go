@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"reflect"
 
-	"github.com/elevenlabs/elevenlabs-go/internal/utils"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/internal/utils"
 )
 
 // Unmarshal deserializes JSON bytes into the target based on its type.

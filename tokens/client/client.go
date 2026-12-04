@@ -1,9 +1,9 @@
 package client
 
 import (
-	core "github.com/elevenlabs/elevenlabs-go/core"
-	internal "github.com/elevenlabs/elevenlabs-go/internal"
-	singleuse "github.com/elevenlabs/elevenlabs-go/tokens/singleuse"
+	core "github.com/deep-gandhii/fern-mode-sdk-testing/core"
+	internal "github.com/deep-gandhii/fern-mode-sdk-testing/internal"
+	singleuse "github.com/deep-gandhii/fern-mode-sdk-testing/tokens/singleuse"
 )
 
 type Client struct {

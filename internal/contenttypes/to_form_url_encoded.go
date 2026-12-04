@@ -3,7 +3,7 @@ package contenttypes
 import (
 	"bytes"
 	"fmt"
-	"github.com/elevenlabs/elevenlabs-go/internal/utils"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/internal/utils"
 	"net/url"
 	"reflect"
 )

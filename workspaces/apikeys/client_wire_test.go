@@ -11,9 +11,9 @@ import (
 	"reflect"
 	"testing"
 
-	core "github.com/elevenlabs/elevenlabs-go/core"
-	option "github.com/elevenlabs/elevenlabs-go/option"
-	workspaces "github.com/elevenlabs/elevenlabs-go/workspaces"
+	core "github.com/deep-gandhii/fern-mode-sdk-testing/core"
+	option "github.com/deep-gandhii/fern-mode-sdk-testing/option"
+	workspaces "github.com/deep-gandhii/fern-mode-sdk-testing/workspaces"
 )
 
 func TestDisableWire(t *testing.T) {

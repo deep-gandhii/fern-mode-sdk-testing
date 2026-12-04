@@ -1536,6 +1536,16 @@ Search user group
 
 - `name` (required)
 
+### `UpdateUsageLimit`
+
+`PUT /v1/workspace/groups/{group_id}/usage-limit`
+
+Update Billing Group Usage Limit
+
+**Parameters:**
+
+- `groupId` (required)
+
 ## Members
 
 ### `Remove`
@@ -1569,6 +1579,16 @@ Get Workspace Members
 `POST /v1/workspace/members`
 
 Update member
+
+### `GetUsageLimit`
+
+`GET /v1/workspace/members/{user_id}/usage-limit`
+
+Get Member Usage Limit
+
+**Parameters:**
+
+- `userId` (required)
 
 ### `UpdateUsageLimit`
 
@@ -2801,6 +2821,7 @@ List Workspace Conversation Tickets
 
 - `pageSize`
 - `agentId`
+- `conversationId`
 - `status`
 - `sources`
 - `priorities`

@@ -3,10 +3,10 @@ package client
 import (
 	context "context"
 	json "encoding/json"
-	core "github.com/elevenlabs/elevenlabs-go/core"
-	internal "github.com/elevenlabs/elevenlabs-go/internal"
-	option "github.com/elevenlabs/elevenlabs-go/option"
-	types "github.com/elevenlabs/elevenlabs-go/types"
+	core "github.com/deep-gandhii/fern-mode-sdk-testing/core"
+	internal "github.com/deep-gandhii/fern-mode-sdk-testing/internal"
+	option "github.com/deep-gandhii/fern-mode-sdk-testing/option"
+	types "github.com/deep-gandhii/fern-mode-sdk-testing/types"
 	http "net/http"
 	url "net/url"
 	sync "sync"
@@ -86,7 +86,21 @@ func (c *Client) Realtime(ctx context.Context, request *SpeechToTextConnectReque
 	connection, err := internal.ConnectWebSocket(ctx, internal.WebSocketConnectionParams{
 		URL: address,
 		Header: func() (http.Header, error) {
-			return c.options.HandshakeHeader(nil, options)
+			header, err := c.options.HandshakeHeader(nil, options)
+			if err != nil {
+				return nil, err
+			}
+			for _, platformHeader := range [][2]string{
+				{"X-Fern-Language", "Go"},
+				{"X-Fern-SDK-Name", "github.com/deep-gandhii/fern-mode-sdk-testing"},
+				{"X-Fern-SDK-Version", "v0.29940.24721"},
+				{"User-Agent", "github.com/deep-gandhii/fern-mode-sdk-testing/0.29940.24721"},
+			} {
+				if header.Get(platformHeader[0]) == "" {
+					header.Set(platformHeader[0], platformHeader[1])
+				}
+			}
+			return header, nil
 		},
 		HTTPClient: internal.WebSocketHTTPClient(options, c.options),
 		Reconnect:  internal.WebSocketReconnect(c.options, options),
@@ -107,6 +121,7 @@ func (c *Client) Realtime(ctx context.Context, request *SpeechToTextConnectReque
 // - Audio chunks are sent as `input_audio_chunk` messages
 // - Transcription results are streamed back as `partial_transcript` (interim) and `committed_transcript` (stable/final for that segment)
 // - Supports manual commit (the default), VAD-based automatic commit, or turn prediction for models that predict turns
+// - The keyterm list can be replaced during the session with an `update_keyterms` message, answered with `keyterms_updated` or `keyterms_update_rejected`
 //
 // Authentication is done either by providing a valid API key in the `xi-api-key` header or by providing a valid token in the `token` query parameter. Tokens can be generated from the [single use token endpoint](/docs/api-reference/tokens/create). Use tokens if you want to transcribe audio from the client side.
 type SpeechToTextSocket struct {
@@ -167,9 +182,9 @@ func (s *SpeechToTextSocket) OnDisconnected(handler func(core.DisconnectReason))
 	s.handlers.onDisconnected = handler
 }
 
-// SendInputAudioChunk sends InputAudioChunk as a JSON text frame. While the connection is
+// SendSendAudioChunk sends SendAudioChunk as a JSON text frame. While the connection is
 // reconnecting, it waits for the connection to come back.
-func (s *SpeechToTextSocket) SendInputAudioChunk(ctx context.Context, message *types.InputAudioChunk) error {
+func (s *SpeechToTextSocket) SendSendAudioChunk(ctx context.Context, message *types.SendAudioChunk) error {
 	data, err := json.Marshal(message)
 	if err != nil {
 		return err

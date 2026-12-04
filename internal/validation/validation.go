@@ -3,7 +3,7 @@ package validation
 import (
 	"reflect"
 
-	"github.com/elevenlabs/elevenlabs-go/internal/utils"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/internal/utils"
 )
 
 // validatorFunc defines the signature for field validation functions.

@@ -7,8 +7,8 @@ import (
 	"reflect"
 	"strconv"
 
-	"github.com/elevenlabs/elevenlabs-go/internal/utils"
-	"github.com/elevenlabs/elevenlabs-go/internal/validation"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/internal/utils"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/internal/validation"
 )
 
 // candidate represents a potential type match when deserializing a oneOf discriminated union.

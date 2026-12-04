@@ -2,10 +2,10 @@ package compositionplan
 
 import (
 	context "context"
-	core "github.com/elevenlabs/elevenlabs-go/core"
-	internal "github.com/elevenlabs/elevenlabs-go/internal"
-	music "github.com/elevenlabs/elevenlabs-go/music"
-	option "github.com/elevenlabs/elevenlabs-go/option"
+	core "github.com/deep-gandhii/fern-mode-sdk-testing/core"
+	internal "github.com/deep-gandhii/fern-mode-sdk-testing/internal"
+	music "github.com/deep-gandhii/fern-mode-sdk-testing/music"
+	option "github.com/deep-gandhii/fern-mode-sdk-testing/option"
 )
 
 type Client struct {

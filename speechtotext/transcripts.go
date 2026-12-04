@@ -3,7 +3,7 @@ package speechtotext
 import (
 	"encoding/json"
 	"fmt"
-	"github.com/elevenlabs/elevenlabs-go/types"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/types"
 )
 
 type GetTranscriptsResponse struct {

@@ -11,9 +11,9 @@ import (
 	"reflect"
 	"testing"
 
-	core "github.com/elevenlabs/elevenlabs-go/core"
-	option "github.com/elevenlabs/elevenlabs-go/option"
-	projects "github.com/elevenlabs/elevenlabs-go/studio/projects"
+	core "github.com/deep-gandhii/fern-mode-sdk-testing/core"
+	option "github.com/deep-gandhii/fern-mode-sdk-testing/option"
+	projects "github.com/deep-gandhii/fern-mode-sdk-testing/studio/projects"
 )
 
 func TestCreateWire(t *testing.T) {

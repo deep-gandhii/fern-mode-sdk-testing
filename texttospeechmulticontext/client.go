@@ -1,7 +1,7 @@
 package texttospeechmulticontext
 
 import (
-	core "github.com/elevenlabs/elevenlabs-go/core"
+	core "github.com/deep-gandhii/fern-mode-sdk-testing/core"
 )
 
 // Client opens connections to the text_to_speech_multi_context channel.

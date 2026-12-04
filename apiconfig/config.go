@@ -3,8 +3,8 @@ package apiconfig
 import (
 	"time"
 
-	core "github.com/elevenlabs/elevenlabs-go/core"
-	"github.com/elevenlabs/elevenlabs-go/internal/clients/rest/hooks"
+	core "github.com/deep-gandhii/fern-mode-sdk-testing/core"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/internal/clients/rest/hooks"
 	"net/http"
 )
 

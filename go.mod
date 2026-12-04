@@ -1,4 +1,4 @@
-module github.com/elevenlabs/elevenlabs-go
+module github.com/deep-gandhii/fern-mode-sdk-testing
 
 
 require (

@@ -2,11 +2,11 @@ package rules
 
 import (
 	context "context"
-	core "github.com/elevenlabs/elevenlabs-go/core"
-	internal "github.com/elevenlabs/elevenlabs-go/internal"
-	option "github.com/elevenlabs/elevenlabs-go/option"
-	receptionists "github.com/elevenlabs/elevenlabs-go/reception/receptionists"
-	types "github.com/elevenlabs/elevenlabs-go/types"
+	core "github.com/deep-gandhii/fern-mode-sdk-testing/core"
+	internal "github.com/deep-gandhii/fern-mode-sdk-testing/internal"
+	option "github.com/deep-gandhii/fern-mode-sdk-testing/option"
+	receptionists "github.com/deep-gandhii/fern-mode-sdk-testing/reception/receptionists"
+	types "github.com/deep-gandhii/fern-mode-sdk-testing/types"
 	http "net/http"
 )
 

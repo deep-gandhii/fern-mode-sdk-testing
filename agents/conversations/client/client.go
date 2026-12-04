@@ -2,18 +2,18 @@ package client
 
 import (
 	context "context"
-	agents "github.com/elevenlabs/elevenlabs-go/agents"
-	analysis "github.com/elevenlabs/elevenlabs-go/agents/conversations/analysis"
-	audio "github.com/elevenlabs/elevenlabs-go/agents/conversations/audio"
-	feedback "github.com/elevenlabs/elevenlabs-go/agents/conversations/feedback"
-	files "github.com/elevenlabs/elevenlabs-go/agents/conversations/files"
-	messages "github.com/elevenlabs/elevenlabs-go/agents/conversations/messages"
-	tags "github.com/elevenlabs/elevenlabs-go/agents/conversations/tags"
-	topics "github.com/elevenlabs/elevenlabs-go/agents/conversations/topics"
-	core "github.com/elevenlabs/elevenlabs-go/core"
-	internal "github.com/elevenlabs/elevenlabs-go/internal"
-	option "github.com/elevenlabs/elevenlabs-go/option"
-	types "github.com/elevenlabs/elevenlabs-go/types"
+	agents "github.com/deep-gandhii/fern-mode-sdk-testing/agents"
+	analysis "github.com/deep-gandhii/fern-mode-sdk-testing/agents/conversations/analysis"
+	audio "github.com/deep-gandhii/fern-mode-sdk-testing/agents/conversations/audio"
+	feedback "github.com/deep-gandhii/fern-mode-sdk-testing/agents/conversations/feedback"
+	files "github.com/deep-gandhii/fern-mode-sdk-testing/agents/conversations/files"
+	messages "github.com/deep-gandhii/fern-mode-sdk-testing/agents/conversations/messages"
+	tags "github.com/deep-gandhii/fern-mode-sdk-testing/agents/conversations/tags"
+	topics "github.com/deep-gandhii/fern-mode-sdk-testing/agents/conversations/topics"
+	core "github.com/deep-gandhii/fern-mode-sdk-testing/core"
+	internal "github.com/deep-gandhii/fern-mode-sdk-testing/internal"
+	option "github.com/deep-gandhii/fern-mode-sdk-testing/option"
+	types "github.com/deep-gandhii/fern-mode-sdk-testing/types"
 )
 
 type Client struct {

@@ -4,7 +4,7 @@ import (
 	"errors"
 	"testing"
 
-	core "github.com/elevenlabs/elevenlabs-go/core"
+	core "github.com/deep-gandhii/fern-mode-sdk-testing/core"
 )
 
 func TestBadRequestErrorErrorCode(t *testing.T) {

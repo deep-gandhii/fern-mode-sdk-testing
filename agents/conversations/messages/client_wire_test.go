@@ -11,9 +11,9 @@ import (
 	"reflect"
 	"testing"
 
-	conversations "github.com/elevenlabs/elevenlabs-go/agents/conversations"
-	core "github.com/elevenlabs/elevenlabs-go/core"
-	option "github.com/elevenlabs/elevenlabs-go/option"
+	conversations "github.com/deep-gandhii/fern-mode-sdk-testing/agents/conversations"
+	core "github.com/deep-gandhii/fern-mode-sdk-testing/core"
+	option "github.com/deep-gandhii/fern-mode-sdk-testing/option"
 )
 
 func TestTextSearchWire(t *testing.T) {

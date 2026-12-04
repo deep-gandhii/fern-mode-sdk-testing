@@ -2,8 +2,8 @@ package tests
 
 import (
 	"encoding/json"
-	"github.com/elevenlabs/elevenlabs-go/internal/unmarshal"
-	"github.com/elevenlabs/elevenlabs-go/types"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/internal/unmarshal"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/types"
 	big "math/big"
 )
 

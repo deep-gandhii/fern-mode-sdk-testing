@@ -11,9 +11,9 @@ import (
 	"reflect"
 	"testing"
 
-	core "github.com/elevenlabs/elevenlabs-go/core"
-	option "github.com/elevenlabs/elevenlabs-go/option"
-	groups "github.com/elevenlabs/elevenlabs-go/workspace/groups"
+	core "github.com/deep-gandhii/fern-mode-sdk-testing/core"
+	option "github.com/deep-gandhii/fern-mode-sdk-testing/option"
+	groups "github.com/deep-gandhii/fern-mode-sdk-testing/workspace/groups"
 )
 
 func TestRemoveWire(t *testing.T) {

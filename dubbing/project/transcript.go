@@ -2,8 +2,8 @@ package project
 
 import (
 	"encoding/json"
-	"github.com/elevenlabs/elevenlabs-go/internal/unmarshal"
-	"github.com/elevenlabs/elevenlabs-go/types"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/internal/unmarshal"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/types"
 )
 
 // Edit several source segments at once, applied atomically (all succeed or none do).

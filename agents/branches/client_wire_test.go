@@ -11,9 +11,9 @@ import (
 	"reflect"
 	"testing"
 
-	agents "github.com/elevenlabs/elevenlabs-go/agents"
-	core "github.com/elevenlabs/elevenlabs-go/core"
-	option "github.com/elevenlabs/elevenlabs-go/option"
+	agents "github.com/deep-gandhii/fern-mode-sdk-testing/agents"
+	core "github.com/deep-gandhii/fern-mode-sdk-testing/core"
+	option "github.com/deep-gandhii/fern-mode-sdk-testing/option"
 )
 
 func TestListWire(t *testing.T) {
@@ -2196,6 +2196,7 @@ func TestPreviewMergeWire(t *testing.T) {
               "trigger_action": {
                 "type": "end_call"
               },
+              "include_rationale": true,
               "evaluate_full_response_only": true
             }
           ]
@@ -3658,6 +3659,7 @@ func TestPreviewMergeWire(t *testing.T) {
               "trigger_action": {
                 "type": "end_call"
               },
+              "include_rationale": true,
               "evaluate_full_response_only": true
             }
           ]
@@ -5100,6 +5102,7 @@ func TestPreviewMergeWire(t *testing.T) {
               "trigger_action": {
                 "type": "end_call"
               },
+              "include_rationale": true,
               "evaluate_full_response_only": true
             }
           ]
@@ -6718,6 +6721,7 @@ func TestPreviewRebaseWire(t *testing.T) {
               "trigger_action": {
                 "type": "end_call"
               },
+              "include_rationale": true,
               "evaluate_full_response_only": true
             }
           ]
@@ -8179,6 +8183,7 @@ func TestPreviewRebaseWire(t *testing.T) {
               "trigger_action": {
                 "type": "end_call"
               },
+              "include_rationale": true,
               "evaluate_full_response_only": true
             }
           ]
@@ -9621,6 +9626,7 @@ func TestPreviewRebaseWire(t *testing.T) {
               "trigger_action": {
                 "type": "end_call"
               },
+              "include_rationale": true,
               "evaluate_full_response_only": true
             }
           ]

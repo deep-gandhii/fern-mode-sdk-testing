@@ -2,11 +2,11 @@ package snapshots
 
 import (
 	context "context"
-	core "github.com/elevenlabs/elevenlabs-go/core"
-	internal "github.com/elevenlabs/elevenlabs-go/internal"
-	option "github.com/elevenlabs/elevenlabs-go/option"
-	chapters "github.com/elevenlabs/elevenlabs-go/studio/projects/chapters"
-	types "github.com/elevenlabs/elevenlabs-go/types"
+	core "github.com/deep-gandhii/fern-mode-sdk-testing/core"
+	internal "github.com/deep-gandhii/fern-mode-sdk-testing/internal"
+	option "github.com/deep-gandhii/fern-mode-sdk-testing/option"
+	chapters "github.com/deep-gandhii/fern-mode-sdk-testing/studio/projects/chapters"
+	types "github.com/deep-gandhii/fern-mode-sdk-testing/types"
 	"io"
 	http "net/http"
 )

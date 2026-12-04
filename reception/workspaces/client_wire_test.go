@@ -11,9 +11,9 @@ import (
 	"reflect"
 	"testing"
 
-	core "github.com/elevenlabs/elevenlabs-go/core"
-	option "github.com/elevenlabs/elevenlabs-go/option"
-	reception "github.com/elevenlabs/elevenlabs-go/reception"
+	core "github.com/deep-gandhii/fern-mode-sdk-testing/core"
+	option "github.com/deep-gandhii/fern-mode-sdk-testing/option"
+	reception "github.com/deep-gandhii/fern-mode-sdk-testing/reception"
 )
 
 func TestListWire(t *testing.T) {
@@ -38,6 +38,7 @@ func TestListWire(t *testing.T) {
         "pending_downgrade_at_unix": 123
       },
       "charge_customer": true,
+      "can_delete": true,
       "has_payment_issue": true,
       "owner_email": "value",
       "onboarding_completed_at_unix": 123,
@@ -90,6 +91,7 @@ func TestListWire(t *testing.T) {
         "pending_downgrade_at_unix": 123
       },
       "charge_customer": true,
+      "can_delete": true,
       "has_payment_issue": true,
       "owner_email": "value",
       "onboarding_completed_at_unix": 123,
@@ -121,6 +123,7 @@ func TestListWire(t *testing.T) {
         "pending_downgrade_at_unix": 123
       },
       "charge_customer": true,
+      "can_delete": true,
       "has_payment_issue": true,
       "owner_email": "value",
       "onboarding_completed_at_unix": 123,
@@ -214,6 +217,7 @@ func TestCreateWire(t *testing.T) {
     "pending_downgrade_at_unix": 123
   },
   "charge_customer": true,
+  "can_delete": true,
   "has_payment_issue": true,
   "owner_email": "value",
   "onboarding_completed_at_unix": 123,
@@ -282,6 +286,7 @@ func TestCreateWire(t *testing.T) {
     "pending_downgrade_at_unix": 123
   },
   "charge_customer": true,
+  "can_delete": true,
   "has_payment_issue": true,
   "owner_email": "value",
   "onboarding_completed_at_unix": 123,
@@ -313,6 +318,7 @@ func TestCreateWire(t *testing.T) {
     "pending_downgrade_at_unix": 123
   },
   "charge_customer": true,
+  "can_delete": true,
   "has_payment_issue": true,
   "owner_email": "value",
   "onboarding_completed_at_unix": 123,
@@ -422,6 +428,7 @@ func TestUpdateWire(t *testing.T) {
     "pending_downgrade_at_unix": 123
   },
   "charge_customer": true,
+  "can_delete": true,
   "has_payment_issue": true,
   "owner_email": "value",
   "onboarding_completed_at_unix": 123,
@@ -468,6 +475,7 @@ func TestUpdateWire(t *testing.T) {
     "pending_downgrade_at_unix": 123
   },
   "charge_customer": true,
+  "can_delete": true,
   "has_payment_issue": true,
   "owner_email": "value",
   "onboarding_completed_at_unix": 123,
@@ -492,6 +500,7 @@ func TestUpdateWire(t *testing.T) {
     "pending_downgrade_at_unix": 123
   },
   "charge_customer": true,
+  "can_delete": true,
   "has_payment_issue": true,
   "owner_email": "value",
   "onboarding_completed_at_unix": 123,

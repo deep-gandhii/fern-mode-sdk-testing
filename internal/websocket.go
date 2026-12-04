@@ -9,7 +9,7 @@ import (
 	"time"
 
 	"github.com/coder/websocket"
-	"github.com/elevenlabs/elevenlabs-go/core"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/core"
 )
 
 // ErrWebSocketClosed is returned by a send on a WebSocket connection that was closed by the caller.

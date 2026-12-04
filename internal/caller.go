@@ -14,7 +14,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/elevenlabs/elevenlabs-go/core"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/core"
 )
 
 const (
@@ -215,6 +215,16 @@ func newRequest(
 	req.Header.Set(contentTypeHeader, reqContentType)
 	for name, values := range endpointHeaders {
 		req.Header[name] = values
+	}
+	for _, platformHeader := range [][2]string{
+		{"X-Fern-Language", "Go"},
+		{"X-Fern-SDK-Name", "github.com/deep-gandhii/fern-mode-sdk-testing"},
+		{"X-Fern-SDK-Version", "v0.29940.24721"},
+		{"User-Agent", "github.com/deep-gandhii/fern-mode-sdk-testing/0.29940.24721"},
+	} {
+		if req.Header.Get(platformHeader[0]) == "" {
+			req.Header.Set(platformHeader[0], platformHeader[1])
+		}
 	}
 	return req, nil
 }

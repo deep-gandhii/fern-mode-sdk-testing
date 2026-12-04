@@ -1,7 +1,7 @@
 package handlers
 
 import (
-	"github.com/elevenlabs/elevenlabs-go/internal/clients/rest/httptransport"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/internal/clients/rest/httptransport"
 )
 
 // Handler defines the interface for request processing in the handler chain.

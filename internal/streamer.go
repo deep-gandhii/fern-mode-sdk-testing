@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/elevenlabs/elevenlabs-go/core"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/core"
 )
 
 const (

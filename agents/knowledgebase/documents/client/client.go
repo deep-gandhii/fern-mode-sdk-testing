@@ -2,14 +2,14 @@ package client
 
 import (
 	context "context"
-	knowledgebase "github.com/elevenlabs/elevenlabs-go/agents/knowledgebase"
-	chunk "github.com/elevenlabs/elevenlabs-go/agents/knowledgebase/documents/chunk"
-	chunks "github.com/elevenlabs/elevenlabs-go/agents/knowledgebase/documents/chunks"
-	summaries "github.com/elevenlabs/elevenlabs-go/agents/knowledgebase/documents/summaries"
-	core "github.com/elevenlabs/elevenlabs-go/core"
-	internal "github.com/elevenlabs/elevenlabs-go/internal"
-	option "github.com/elevenlabs/elevenlabs-go/option"
-	types "github.com/elevenlabs/elevenlabs-go/types"
+	knowledgebase "github.com/deep-gandhii/fern-mode-sdk-testing/agents/knowledgebase"
+	chunk "github.com/deep-gandhii/fern-mode-sdk-testing/agents/knowledgebase/documents/chunk"
+	chunks "github.com/deep-gandhii/fern-mode-sdk-testing/agents/knowledgebase/documents/chunks"
+	summaries "github.com/deep-gandhii/fern-mode-sdk-testing/agents/knowledgebase/documents/summaries"
+	core "github.com/deep-gandhii/fern-mode-sdk-testing/core"
+	internal "github.com/deep-gandhii/fern-mode-sdk-testing/internal"
+	option "github.com/deep-gandhii/fern-mode-sdk-testing/option"
+	types "github.com/deep-gandhii/fern-mode-sdk-testing/types"
 )
 
 type Client struct {

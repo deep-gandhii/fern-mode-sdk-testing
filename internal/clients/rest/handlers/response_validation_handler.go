@@ -3,8 +3,8 @@ package handlers
 import (
 	"errors"
 
-	"github.com/elevenlabs/elevenlabs-go/internal/clients/rest/httptransport"
-	"github.com/elevenlabs/elevenlabs-go/internal/validation"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/internal/clients/rest/httptransport"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/internal/validation"
 )
 
 // ResponseValidationHandler validates response data after deserialization.

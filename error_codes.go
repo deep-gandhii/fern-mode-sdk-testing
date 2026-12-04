@@ -1,8 +1,8 @@
 package elevenlabs
 
 import (
-	core "github.com/elevenlabs/elevenlabs-go/core"
-	internal "github.com/elevenlabs/elevenlabs-go/internal"
+	core "github.com/deep-gandhii/fern-mode-sdk-testing/core"
+	internal "github.com/deep-gandhii/fern-mode-sdk-testing/internal"
 )
 
 var ErrorCodes internal.ErrorCodes = internal.ErrorCodes{

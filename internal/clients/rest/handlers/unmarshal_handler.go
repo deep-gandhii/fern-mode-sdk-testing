@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"reflect"
 
-	"github.com/elevenlabs/elevenlabs-go/internal/clients/rest/httptransport"
-	"github.com/elevenlabs/elevenlabs-go/internal/contenttypes"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/internal/clients/rest/httptransport"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/internal/contenttypes"
 )
 
 // UnmarshalHandler deserializes response bodies based on content type.

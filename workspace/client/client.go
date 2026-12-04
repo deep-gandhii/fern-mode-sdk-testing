@@ -2,18 +2,18 @@ package client
 
 import (
 	context "context"
-	core "github.com/elevenlabs/elevenlabs-go/core"
-	internal "github.com/elevenlabs/elevenlabs-go/internal"
-	option "github.com/elevenlabs/elevenlabs-go/option"
-	types "github.com/elevenlabs/elevenlabs-go/types"
-	analyticsclient "github.com/elevenlabs/elevenlabs-go/workspace/analytics/client"
-	auditlogs "github.com/elevenlabs/elevenlabs-go/workspace/auditlogs"
-	authconnections "github.com/elevenlabs/elevenlabs-go/workspace/authconnections"
-	groupsclient "github.com/elevenlabs/elevenlabs-go/workspace/groups/client"
-	invites "github.com/elevenlabs/elevenlabs-go/workspace/invites"
-	members "github.com/elevenlabs/elevenlabs-go/workspace/members"
-	resources "github.com/elevenlabs/elevenlabs-go/workspace/resources"
-	usage "github.com/elevenlabs/elevenlabs-go/workspace/usage"
+	core "github.com/deep-gandhii/fern-mode-sdk-testing/core"
+	internal "github.com/deep-gandhii/fern-mode-sdk-testing/internal"
+	option "github.com/deep-gandhii/fern-mode-sdk-testing/option"
+	types "github.com/deep-gandhii/fern-mode-sdk-testing/types"
+	analyticsclient "github.com/deep-gandhii/fern-mode-sdk-testing/workspace/analytics/client"
+	auditlogs "github.com/deep-gandhii/fern-mode-sdk-testing/workspace/auditlogs"
+	authconnections "github.com/deep-gandhii/fern-mode-sdk-testing/workspace/authconnections"
+	groupsclient "github.com/deep-gandhii/fern-mode-sdk-testing/workspace/groups/client"
+	invites "github.com/deep-gandhii/fern-mode-sdk-testing/workspace/invites"
+	members "github.com/deep-gandhii/fern-mode-sdk-testing/workspace/members"
+	resources "github.com/deep-gandhii/fern-mode-sdk-testing/workspace/resources"
+	usage "github.com/deep-gandhii/fern-mode-sdk-testing/workspace/usage"
 )
 
 type Client struct {

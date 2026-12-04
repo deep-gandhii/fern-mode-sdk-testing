@@ -2,7 +2,7 @@ package elevenlabs
 
 import (
 	"encoding/json"
-	"github.com/elevenlabs/elevenlabs-go/internal/clients/rest/httptransport"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/internal/clients/rest/httptransport"
 	"net/http"
 )
 

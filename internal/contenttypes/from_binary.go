@@ -3,7 +3,7 @@ package contenttypes
 import (
 	"encoding/base64"
 	"fmt"
-	"github.com/elevenlabs/elevenlabs-go/internal/unmarshal"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/internal/unmarshal"
 	"reflect"
 )
 

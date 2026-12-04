@@ -2,8 +2,8 @@ package reception
 
 import (
 	"encoding/json"
-	"github.com/elevenlabs/elevenlabs-go/internal/unmarshal"
-	"github.com/elevenlabs/elevenlabs-go/types"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/internal/unmarshal"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/types"
 )
 
 // Put a workspace with no subscription onto one of the reseller's tiers.

@@ -2,15 +2,15 @@ package client
 
 import (
 	context "context"
-	agents "github.com/elevenlabs/elevenlabs-go/agents"
-	attention "github.com/elevenlabs/elevenlabs-go/agents/outboundcampaigns/attention"
-	calls "github.com/elevenlabs/elevenlabs-go/agents/outboundcampaigns/calls"
-	config "github.com/elevenlabs/elevenlabs-go/agents/outboundcampaigns/config"
-	leads "github.com/elevenlabs/elevenlabs-go/agents/outboundcampaigns/leads"
-	core "github.com/elevenlabs/elevenlabs-go/core"
-	internal "github.com/elevenlabs/elevenlabs-go/internal"
-	option "github.com/elevenlabs/elevenlabs-go/option"
-	types "github.com/elevenlabs/elevenlabs-go/types"
+	agents "github.com/deep-gandhii/fern-mode-sdk-testing/agents"
+	attention "github.com/deep-gandhii/fern-mode-sdk-testing/agents/outboundcampaigns/attention"
+	calls "github.com/deep-gandhii/fern-mode-sdk-testing/agents/outboundcampaigns/calls"
+	config "github.com/deep-gandhii/fern-mode-sdk-testing/agents/outboundcampaigns/config"
+	leads "github.com/deep-gandhii/fern-mode-sdk-testing/agents/outboundcampaigns/leads"
+	core "github.com/deep-gandhii/fern-mode-sdk-testing/core"
+	internal "github.com/deep-gandhii/fern-mode-sdk-testing/internal"
+	option "github.com/deep-gandhii/fern-mode-sdk-testing/option"
+	types "github.com/deep-gandhii/fern-mode-sdk-testing/types"
 )
 
 type Client struct {

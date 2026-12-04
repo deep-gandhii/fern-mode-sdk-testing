@@ -1,8 +1,8 @@
 package elevenlabs
 
 import (
-	"github.com/elevenlabs/elevenlabs-go/apiconfig"
-	"github.com/elevenlabs/elevenlabs-go/param"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/apiconfig"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/param"
 )
 
 // The type aliases below let consumers use a single import path for the entire SDK.

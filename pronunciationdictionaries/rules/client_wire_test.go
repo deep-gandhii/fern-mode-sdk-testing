@@ -11,9 +11,9 @@ import (
 	"reflect"
 	"testing"
 
-	core "github.com/elevenlabs/elevenlabs-go/core"
-	option "github.com/elevenlabs/elevenlabs-go/option"
-	pronunciationdictionaries "github.com/elevenlabs/elevenlabs-go/pronunciationdictionaries"
+	core "github.com/deep-gandhii/fern-mode-sdk-testing/core"
+	option "github.com/deep-gandhii/fern-mode-sdk-testing/option"
+	pronunciationdictionaries "github.com/deep-gandhii/fern-mode-sdk-testing/pronunciationdictionaries"
 )
 
 func TestSetWire(t *testing.T) {

@@ -2,15 +2,15 @@ package client
 
 import (
 	context "context"
-	core "github.com/elevenlabs/elevenlabs-go/core"
-	internal "github.com/elevenlabs/elevenlabs-go/internal"
-	option "github.com/elevenlabs/elevenlabs-go/option"
-	productions "github.com/elevenlabs/elevenlabs-go/productions"
-	deliverables "github.com/elevenlabs/elevenlabs-go/productions/orders/deliverables"
-	items "github.com/elevenlabs/elevenlabs-go/productions/orders/items"
-	languages "github.com/elevenlabs/elevenlabs-go/productions/orders/languages"
-	media "github.com/elevenlabs/elevenlabs-go/productions/orders/media"
-	types "github.com/elevenlabs/elevenlabs-go/types"
+	core "github.com/deep-gandhii/fern-mode-sdk-testing/core"
+	internal "github.com/deep-gandhii/fern-mode-sdk-testing/internal"
+	option "github.com/deep-gandhii/fern-mode-sdk-testing/option"
+	productions "github.com/deep-gandhii/fern-mode-sdk-testing/productions"
+	deliverables "github.com/deep-gandhii/fern-mode-sdk-testing/productions/orders/deliverables"
+	items "github.com/deep-gandhii/fern-mode-sdk-testing/productions/orders/items"
+	languages "github.com/deep-gandhii/fern-mode-sdk-testing/productions/orders/languages"
+	media "github.com/deep-gandhii/fern-mode-sdk-testing/productions/orders/media"
+	types "github.com/deep-gandhii/fern-mode-sdk-testing/types"
 )
 
 type Client struct {

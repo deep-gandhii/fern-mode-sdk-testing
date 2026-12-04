@@ -2,11 +2,11 @@ package runs
 
 import (
 	context "context"
-	core "github.com/elevenlabs/elevenlabs-go/core"
-	templates "github.com/elevenlabs/elevenlabs-go/flows/templates"
-	internal "github.com/elevenlabs/elevenlabs-go/internal"
-	option "github.com/elevenlabs/elevenlabs-go/option"
-	types "github.com/elevenlabs/elevenlabs-go/types"
+	core "github.com/deep-gandhii/fern-mode-sdk-testing/core"
+	templates "github.com/deep-gandhii/fern-mode-sdk-testing/flows/templates"
+	internal "github.com/deep-gandhii/fern-mode-sdk-testing/internal"
+	option "github.com/deep-gandhii/fern-mode-sdk-testing/option"
+	types "github.com/deep-gandhii/fern-mode-sdk-testing/types"
 	http "net/http"
 )
 

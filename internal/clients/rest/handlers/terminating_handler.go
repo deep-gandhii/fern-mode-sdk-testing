@@ -6,8 +6,8 @@ import (
 	"io"
 	"net/http"
 
-	core "github.com/elevenlabs/elevenlabs-go/core"
-	"github.com/elevenlabs/elevenlabs-go/internal/clients/rest/httptransport"
+	core "github.com/deep-gandhii/fern-mode-sdk-testing/core"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/internal/clients/rest/httptransport"
 )
 
 // TerminatingHandler is the final handler in the chain that executes the actual HTTP request.
@@ -34,6 +34,16 @@ func (h *TerminatingHandler[T, E]) Handle(request httptransport.Request) (*httpt
 	for k, vs := range requestClone.Config.HTTPHeader {
 		if _, exists := req.Header[k]; !exists {
 			req.Header[k] = vs
+		}
+	}
+	for _, platformHeader := range [][2]string{
+		{"X-Fern-Language", "Go"},
+		{"X-Fern-SDK-Name", "github.com/deep-gandhii/fern-mode-sdk-testing"},
+		{"X-Fern-SDK-Version", "v0.29940.24721"},
+		{"User-Agent", "github.com/deep-gandhii/fern-mode-sdk-testing/0.29940.24721"},
+	} {
+		if req.Header.Get(platformHeader[0]) == "" {
+			req.Header.Set(platformHeader[0], platformHeader[1])
 		}
 	}
 
@@ -80,6 +90,16 @@ func (h *TerminatingHandler[T, E]) HandleStream(request httptransport.Request) (
 	for k, vs := range requestClone.Config.HTTPHeader {
 		if _, exists := req.Header[k]; !exists {
 			req.Header[k] = vs
+		}
+	}
+	for _, platformHeader := range [][2]string{
+		{"X-Fern-Language", "Go"},
+		{"X-Fern-SDK-Name", "github.com/deep-gandhii/fern-mode-sdk-testing"},
+		{"X-Fern-SDK-Version", "v0.29940.24721"},
+		{"User-Agent", "github.com/deep-gandhii/fern-mode-sdk-testing/0.29940.24721"},
+	} {
+		if req.Header.Get(platformHeader[0]) == "" {
+			req.Header.Set(platformHeader[0], platformHeader[1])
 		}
 	}
 

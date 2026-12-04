@@ -2,7 +2,7 @@ package contenttypes
 
 import (
 	"fmt"
-	"github.com/elevenlabs/elevenlabs-go/internal/unmarshal"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/internal/unmarshal"
 )
 
 // FromJSON deserializes JSON data from HTTP response bodies into the target struct.

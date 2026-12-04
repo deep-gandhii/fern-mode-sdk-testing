@@ -11,9 +11,9 @@ import (
 	"reflect"
 	"testing"
 
-	tests "github.com/elevenlabs/elevenlabs-go/agents/tests"
-	core "github.com/elevenlabs/elevenlabs-go/core"
-	option "github.com/elevenlabs/elevenlabs-go/option"
+	tests "github.com/deep-gandhii/fern-mode-sdk-testing/agents/tests"
+	core "github.com/deep-gandhii/fern-mode-sdk-testing/core"
+	option "github.com/deep-gandhii/fern-mode-sdk-testing/option"
 )
 
 func TestListWire(t *testing.T) {
@@ -5851,6 +5851,7 @@ func TestResubmitWire(t *testing.T) {
                 "trigger_action": {
                   "type": "end_call"
                 },
+                "include_rationale": true,
                 "evaluate_full_response_only": true
               }
             ]
@@ -7245,6 +7246,7 @@ func TestResubmitWireError422(t *testing.T) {
                 "trigger_action": {
                   "type": "end_call"
                 },
+                "include_rationale": true,
                 "evaluate_full_response_only": true
               }
             ]

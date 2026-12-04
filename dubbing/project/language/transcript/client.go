@@ -2,11 +2,11 @@ package transcript
 
 import (
 	context "context"
-	core "github.com/elevenlabs/elevenlabs-go/core"
-	language "github.com/elevenlabs/elevenlabs-go/dubbing/project/language"
-	internal "github.com/elevenlabs/elevenlabs-go/internal"
-	option "github.com/elevenlabs/elevenlabs-go/option"
-	types "github.com/elevenlabs/elevenlabs-go/types"
+	core "github.com/deep-gandhii/fern-mode-sdk-testing/core"
+	language "github.com/deep-gandhii/fern-mode-sdk-testing/dubbing/project/language"
+	internal "github.com/deep-gandhii/fern-mode-sdk-testing/internal"
+	option "github.com/deep-gandhii/fern-mode-sdk-testing/option"
+	types "github.com/deep-gandhii/fern-mode-sdk-testing/types"
 )
 
 type Client struct {
@@ -60,8 +60,8 @@ func (c *Client) UpdateSegments(ctx context.Context, projectId string, languageI
 }
 
 // Enterprise only. Re-dub a target from its edited transcript, re-synthesizing only the edited regions (charged like a generation, less the free-regeneration allowance). Accepted asynchronously: the target returns to `processing` and sends a `dubbing_language_completed` event to the project's `webhook_ids` when the re-dub lands, carrying the new output URLs. Returns a conflict when the target has no edits to apply — nothing is dispatched and nothing is charged.
-func (c *Client) Regenerate(ctx context.Context, projectId string, languageId string, opts ...option.RequestOption) (*types.DubbingRegenerateResponse, error) {
-	response, err := c.WithRawResponse.Regenerate(ctx, projectId, languageId, opts...)
+func (c *Client) Regenerate(ctx context.Context, projectId string, languageId string, request *language.BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost, opts ...option.RequestOption) (*types.DubbingRegenerateResponse, error) {
+	response, err := c.WithRawResponse.Regenerate(ctx, projectId, languageId, request, opts...)
 	if err != nil {
 		return nil, err
 	}

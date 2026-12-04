@@ -2,11 +2,11 @@ package transcripts
 
 import (
 	context "context"
-	core "github.com/elevenlabs/elevenlabs-go/core"
-	dubbing "github.com/elevenlabs/elevenlabs-go/dubbing"
-	internal "github.com/elevenlabs/elevenlabs-go/internal"
-	option "github.com/elevenlabs/elevenlabs-go/option"
-	types "github.com/elevenlabs/elevenlabs-go/types"
+	core "github.com/deep-gandhii/fern-mode-sdk-testing/core"
+	dubbing "github.com/deep-gandhii/fern-mode-sdk-testing/dubbing"
+	internal "github.com/deep-gandhii/fern-mode-sdk-testing/internal"
+	option "github.com/deep-gandhii/fern-mode-sdk-testing/option"
+	types "github.com/deep-gandhii/fern-mode-sdk-testing/types"
 )
 
 type Client struct {

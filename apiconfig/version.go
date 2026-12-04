@@ -1,3 +1,3 @@
 package apiconfig
 
-const Version = "v1.1.0"
+const Version = "v0.29940.24721"

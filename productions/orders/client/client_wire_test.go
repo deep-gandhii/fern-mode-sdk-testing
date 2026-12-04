@@ -12,9 +12,9 @@ import (
 	"testing"
 	"time"
 
-	core "github.com/elevenlabs/elevenlabs-go/core"
-	option "github.com/elevenlabs/elevenlabs-go/option"
-	productions "github.com/elevenlabs/elevenlabs-go/productions"
+	core "github.com/deep-gandhii/fern-mode-sdk-testing/core"
+	option "github.com/deep-gandhii/fern-mode-sdk-testing/option"
+	productions "github.com/deep-gandhii/fern-mode-sdk-testing/productions"
 )
 
 func TestListWire(t *testing.T) {

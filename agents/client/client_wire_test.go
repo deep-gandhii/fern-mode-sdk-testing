@@ -11,9 +11,9 @@ import (
 	"reflect"
 	"testing"
 
-	core "github.com/elevenlabs/elevenlabs-go/core"
-	option "github.com/elevenlabs/elevenlabs-go/option"
-	types "github.com/elevenlabs/elevenlabs-go/types"
+	core "github.com/deep-gandhii/fern-mode-sdk-testing/core"
+	option "github.com/deep-gandhii/fern-mode-sdk-testing/option"
+	types "github.com/deep-gandhii/fern-mode-sdk-testing/types"
 )
 
 func TestCreateWire(t *testing.T) {
@@ -1237,6 +1237,7 @@ func TestCreateWire(t *testing.T) {
               "trigger_action": {
                 "type": "end_call"
               },
+              "include_rationale": true,
               "evaluate_full_response_only": true
             }
           ]
@@ -2637,6 +2638,7 @@ func TestCreateWireError422(t *testing.T) {
               "trigger_action": {
                 "type": "end_call"
               },
+              "include_rationale": true,
               "evaluate_full_response_only": true
             }
           ]
@@ -4002,6 +4004,7 @@ func TestGetWire(t *testing.T) {
               "trigger_action": {
                 "type": "end_call"
               },
+              "include_rationale": true,
               "evaluate_full_response_only": true
             }
           ]
@@ -5447,6 +5450,7 @@ func TestGetWire(t *testing.T) {
               "trigger_action": {
                 "type": "end_call"
               },
+              "include_rationale": true,
               "evaluate_full_response_only": true
             }
           ]
@@ -6871,6 +6875,7 @@ func TestGetWire(t *testing.T) {
               "trigger_action": {
                 "type": "end_call"
               },
+              "include_rationale": true,
               "evaluate_full_response_only": true
             }
           ]
@@ -8359,6 +8364,7 @@ func TestUpdateWire(t *testing.T) {
               "trigger_action": {
                 "type": "end_call"
               },
+              "include_rationale": true,
               "evaluate_full_response_only": true
             }
           ]
@@ -9787,6 +9793,7 @@ func TestUpdateWire(t *testing.T) {
               "trigger_action": {
                 "type": "end_call"
               },
+              "include_rationale": true,
               "evaluate_full_response_only": true
             }
           ]
@@ -11155,6 +11162,7 @@ func TestUpdateWire(t *testing.T) {
               "trigger_action": {
                 "type": "end_call"
               },
+              "include_rationale": true,
               "evaluate_full_response_only": true
             }
           ]
@@ -12579,6 +12587,7 @@ func TestUpdateWire(t *testing.T) {
               "trigger_action": {
                 "type": "end_call"
               },
+              "include_rationale": true,
               "evaluate_full_response_only": true
             }
           ]
@@ -14049,6 +14058,7 @@ func TestUpdateWireError422(t *testing.T) {
               "trigger_action": {
                 "type": "end_call"
               },
+              "include_rationale": true,
               "evaluate_full_response_only": true
             }
           ]
@@ -16471,6 +16481,7 @@ func TestRunTestsWire(t *testing.T) {
                 "trigger_action": {
                   "type": "end_call"
                 },
+                "include_rationale": true,
                 "evaluate_full_response_only": true
               }
             ]
@@ -19257,6 +19268,7 @@ func TestRunTestsWireError422(t *testing.T) {
                 "trigger_action": {
                   "type": "end_call"
                 },
+                "include_rationale": true,
                 "evaluate_full_response_only": true
               }
             ]

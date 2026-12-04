@@ -11,9 +11,9 @@ import (
 	"reflect"
 	"testing"
 
-	agents "github.com/elevenlabs/elevenlabs-go/agents"
-	core "github.com/elevenlabs/elevenlabs-go/core"
-	option "github.com/elevenlabs/elevenlabs-go/option"
+	agents "github.com/deep-gandhii/fern-mode-sdk-testing/agents"
+	core "github.com/deep-gandhii/fern-mode-sdk-testing/core"
+	option "github.com/deep-gandhii/fern-mode-sdk-testing/option"
 )
 
 func TestListWire(t *testing.T) {
@@ -682,6 +682,7 @@ func TestListForWorkspaceWire(t *testing.T) {
 
 	pageSizeValue := int(100)
 	agentIdValue := string("value")
+	conversationIdValue := string("value")
 	ownerUserIdValue := string("value")
 	assigneeUserIdValue := string("value")
 	labelValue := string("value")
@@ -691,6 +692,7 @@ func TestListForWorkspaceWire(t *testing.T) {
 	request := &agents.ListForWorkspaceTriageTicketsRequest{
 		PageSize:           &pageSizeValue,
 		AgentId:            &agentIdValue,
+		ConversationId:     &conversationIdValue,
 		OwnerUserId:        &ownerUserIdValue,
 		AssigneeUserId:     &assigneeUserIdValue,
 		Label:              &labelValue,
@@ -855,6 +857,9 @@ func TestListForWorkspaceWire(t *testing.T) {
 	if got := req.Query.Get("agent_id"); got != "value" {
 		t.Fatalf("query %s: got %q want %q", "agent_id", got, "value")
 	}
+	if got := req.Query.Get("conversation_id"); got != "value" {
+		t.Fatalf("query %s: got %q want %q", "conversation_id", got, "value")
+	}
 	if got := req.Query.Get("owner_user_id"); got != "value" {
 		t.Fatalf("query %s: got %q want %q", "owner_user_id", got, "value")
 	}
@@ -897,6 +902,7 @@ func TestListForWorkspaceWireError422(t *testing.T) {
 
 	pageSizeValue := int(100)
 	agentIdValue := string("value")
+	conversationIdValue := string("value")
 	ownerUserIdValue := string("value")
 	assigneeUserIdValue := string("value")
 	labelValue := string("value")
@@ -906,6 +912,7 @@ func TestListForWorkspaceWireError422(t *testing.T) {
 	request := &agents.ListForWorkspaceTriageTicketsRequest{
 		PageSize:           &pageSizeValue,
 		AgentId:            &agentIdValue,
+		ConversationId:     &conversationIdValue,
 		OwnerUserId:        &ownerUserIdValue,
 		AssigneeUserId:     &assigneeUserIdValue,
 		Label:              &labelValue,

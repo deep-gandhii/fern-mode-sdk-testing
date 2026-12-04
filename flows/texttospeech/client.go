@@ -2,11 +2,11 @@ package texttospeech
 
 import (
 	context "context"
-	core "github.com/elevenlabs/elevenlabs-go/core"
-	flows "github.com/elevenlabs/elevenlabs-go/flows"
-	internal "github.com/elevenlabs/elevenlabs-go/internal"
-	option "github.com/elevenlabs/elevenlabs-go/option"
-	types "github.com/elevenlabs/elevenlabs-go/types"
+	core "github.com/deep-gandhii/fern-mode-sdk-testing/core"
+	flows "github.com/deep-gandhii/fern-mode-sdk-testing/flows"
+	internal "github.com/deep-gandhii/fern-mode-sdk-testing/internal"
+	option "github.com/deep-gandhii/fern-mode-sdk-testing/option"
+	types "github.com/deep-gandhii/fern-mode-sdk-testing/types"
 )
 
 type Client struct {

@@ -2,15 +2,15 @@ package client
 
 import (
 	context "context"
-	core "github.com/elevenlabs/elevenlabs-go/core"
-	internal "github.com/elevenlabs/elevenlabs-go/internal"
-	option "github.com/elevenlabs/elevenlabs-go/option"
-	studio "github.com/elevenlabs/elevenlabs-go/studio"
-	chaptersclient "github.com/elevenlabs/elevenlabs-go/studio/projects/chapters/client"
-	content "github.com/elevenlabs/elevenlabs-go/studio/projects/content"
-	pronunciationdictionaries "github.com/elevenlabs/elevenlabs-go/studio/projects/pronunciationdictionaries"
-	snapshots "github.com/elevenlabs/elevenlabs-go/studio/projects/snapshots"
-	types "github.com/elevenlabs/elevenlabs-go/types"
+	core "github.com/deep-gandhii/fern-mode-sdk-testing/core"
+	internal "github.com/deep-gandhii/fern-mode-sdk-testing/internal"
+	option "github.com/deep-gandhii/fern-mode-sdk-testing/option"
+	studio "github.com/deep-gandhii/fern-mode-sdk-testing/studio"
+	chaptersclient "github.com/deep-gandhii/fern-mode-sdk-testing/studio/projects/chapters/client"
+	content "github.com/deep-gandhii/fern-mode-sdk-testing/studio/projects/content"
+	pronunciationdictionaries "github.com/deep-gandhii/fern-mode-sdk-testing/studio/projects/pronunciationdictionaries"
+	snapshots "github.com/deep-gandhii/fern-mode-sdk-testing/studio/projects/snapshots"
+	types "github.com/deep-gandhii/fern-mode-sdk-testing/types"
 )
 
 type Client struct {

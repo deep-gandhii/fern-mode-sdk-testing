@@ -11,9 +11,9 @@ import (
 	"reflect"
 	"testing"
 
-	mcpservers "github.com/elevenlabs/elevenlabs-go/agents/mcpservers"
-	core "github.com/elevenlabs/elevenlabs-go/core"
-	option "github.com/elevenlabs/elevenlabs-go/option"
+	mcpservers "github.com/deep-gandhii/fern-mode-sdk-testing/agents/mcpservers"
+	core "github.com/deep-gandhii/fern-mode-sdk-testing/core"
+	option "github.com/deep-gandhii/fern-mode-sdk-testing/option"
 )
 
 func TestListWire(t *testing.T) {

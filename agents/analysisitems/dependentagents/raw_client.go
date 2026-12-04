@@ -2,11 +2,11 @@ package dependentagents
 
 import (
 	context "context"
-	analysisitems "github.com/elevenlabs/elevenlabs-go/agents/analysisitems"
-	core "github.com/elevenlabs/elevenlabs-go/core"
-	internal "github.com/elevenlabs/elevenlabs-go/internal"
-	option "github.com/elevenlabs/elevenlabs-go/option"
-	types "github.com/elevenlabs/elevenlabs-go/types"
+	analysisitems "github.com/deep-gandhii/fern-mode-sdk-testing/agents/analysisitems"
+	core "github.com/deep-gandhii/fern-mode-sdk-testing/core"
+	internal "github.com/deep-gandhii/fern-mode-sdk-testing/internal"
+	option "github.com/deep-gandhii/fern-mode-sdk-testing/option"
+	types "github.com/deep-gandhii/fern-mode-sdk-testing/types"
 	http "net/http"
 )
 

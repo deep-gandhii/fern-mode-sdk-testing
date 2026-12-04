@@ -2,14 +2,14 @@ package client
 
 import (
 	context "context"
-	core "github.com/elevenlabs/elevenlabs-go/core"
-	internal "github.com/elevenlabs/elevenlabs-go/internal"
-	option "github.com/elevenlabs/elevenlabs-go/option"
-	reception "github.com/elevenlabs/elevenlabs-go/reception"
-	procedures "github.com/elevenlabs/elevenlabs-go/reception/receptionists/procedures"
-	rules "github.com/elevenlabs/elevenlabs-go/reception/receptionists/rules"
-	transferrules "github.com/elevenlabs/elevenlabs-go/reception/receptionists/transferrules"
-	types "github.com/elevenlabs/elevenlabs-go/types"
+	core "github.com/deep-gandhii/fern-mode-sdk-testing/core"
+	internal "github.com/deep-gandhii/fern-mode-sdk-testing/internal"
+	option "github.com/deep-gandhii/fern-mode-sdk-testing/option"
+	reception "github.com/deep-gandhii/fern-mode-sdk-testing/reception"
+	procedures "github.com/deep-gandhii/fern-mode-sdk-testing/reception/receptionists/procedures"
+	rules "github.com/deep-gandhii/fern-mode-sdk-testing/reception/receptionists/rules"
+	transferrules "github.com/deep-gandhii/fern-mode-sdk-testing/reception/receptionists/transferrules"
+	types "github.com/deep-gandhii/fern-mode-sdk-testing/types"
 )
 
 type Client struct {

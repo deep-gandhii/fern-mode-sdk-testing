@@ -1,7 +1,7 @@
 package configmanager
 
 import (
-	"github.com/elevenlabs/elevenlabs-go/apiconfig"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/apiconfig"
 	"time"
 )
 

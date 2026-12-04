@@ -8,7 +8,7 @@ import (
 	"io"
 	"net/http"
 
-	"github.com/elevenlabs/elevenlabs-go/core"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/core"
 )
 
 // ErrorCodes maps HTTP status codes to error constructors.

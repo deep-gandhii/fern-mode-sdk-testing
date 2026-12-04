@@ -2,8 +2,8 @@ package agents
 
 import (
 	"encoding/json"
-	"github.com/elevenlabs/elevenlabs-go/internal/unmarshal"
-	types "github.com/elevenlabs/elevenlabs-go/types"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/internal/unmarshal"
+	types "github.com/deep-gandhii/fern-mode-sdk-testing/types"
 	big "math/big"
 )
 
@@ -616,21 +616,23 @@ func (l *ListTriageTicketsRequest) SetCursor(cursor *string) {
 var (
 	listForWorkspaceTriageTicketsRequestFieldPageSize           = big.NewInt(1 << 0)
 	listForWorkspaceTriageTicketsRequestFieldAgentId            = big.NewInt(1 << 1)
-	listForWorkspaceTriageTicketsRequestFieldStatus             = big.NewInt(1 << 2)
-	listForWorkspaceTriageTicketsRequestFieldSources            = big.NewInt(1 << 3)
-	listForWorkspaceTriageTicketsRequestFieldPriorities         = big.NewInt(1 << 4)
-	listForWorkspaceTriageTicketsRequestFieldSortBy             = big.NewInt(1 << 5)
-	listForWorkspaceTriageTicketsRequestFieldOwnerUserId        = big.NewInt(1 << 6)
-	listForWorkspaceTriageTicketsRequestFieldAssigneeUserId     = big.NewInt(1 << 7)
-	listForWorkspaceTriageTicketsRequestFieldLabel              = big.NewInt(1 << 8)
-	listForWorkspaceTriageTicketsRequestFieldMergedIntoTicketId = big.NewInt(1 << 9)
-	listForWorkspaceTriageTicketsRequestFieldSearch             = big.NewInt(1 << 10)
-	listForWorkspaceTriageTicketsRequestFieldCursor             = big.NewInt(1 << 11)
+	listForWorkspaceTriageTicketsRequestFieldConversationId     = big.NewInt(1 << 2)
+	listForWorkspaceTriageTicketsRequestFieldStatus             = big.NewInt(1 << 3)
+	listForWorkspaceTriageTicketsRequestFieldSources            = big.NewInt(1 << 4)
+	listForWorkspaceTriageTicketsRequestFieldPriorities         = big.NewInt(1 << 5)
+	listForWorkspaceTriageTicketsRequestFieldSortBy             = big.NewInt(1 << 6)
+	listForWorkspaceTriageTicketsRequestFieldOwnerUserId        = big.NewInt(1 << 7)
+	listForWorkspaceTriageTicketsRequestFieldAssigneeUserId     = big.NewInt(1 << 8)
+	listForWorkspaceTriageTicketsRequestFieldLabel              = big.NewInt(1 << 9)
+	listForWorkspaceTriageTicketsRequestFieldMergedIntoTicketId = big.NewInt(1 << 10)
+	listForWorkspaceTriageTicketsRequestFieldSearch             = big.NewInt(1 << 11)
+	listForWorkspaceTriageTicketsRequestFieldCursor             = big.NewInt(1 << 12)
 )
 
 type ListForWorkspaceTriageTicketsRequest struct {
 	PageSize           *int                                     `json:"-" url:"page_size,omitempty"`
 	AgentId            *string                                  `json:"-" url:"agent_id,omitempty"`
+	ConversationId     *string                                  `json:"-" url:"conversation_id,omitempty"`
 	Status             *types.AgentConversationTicketStatus     `json:"-" url:"status,omitempty"`
 	Sources            []*types.AgentConversationTicketSource   `json:"-" url:"sources,omitempty"`
 	Priorities         []*types.AgentConversationTicketPriority `json:"-" url:"priorities,omitempty"`
@@ -665,6 +667,13 @@ func (l *ListForWorkspaceTriageTicketsRequest) SetPageSize(pageSize *int) {
 func (l *ListForWorkspaceTriageTicketsRequest) SetAgentId(agentId *string) {
 	l.AgentId = agentId
 	l.require(listForWorkspaceTriageTicketsRequestFieldAgentId)
+}
+
+// SetConversationId sets the ConversationId field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListForWorkspaceTriageTicketsRequest) SetConversationId(conversationId *string) {
+	l.ConversationId = conversationId
+	l.require(listForWorkspaceTriageTicketsRequestFieldConversationId)
 }
 
 // SetStatus sets the Status field and marks it as non-optional;

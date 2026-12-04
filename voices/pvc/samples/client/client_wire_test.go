@@ -11,9 +11,9 @@ import (
 	"reflect"
 	"testing"
 
-	core "github.com/elevenlabs/elevenlabs-go/core"
-	option "github.com/elevenlabs/elevenlabs-go/option"
-	pvc "github.com/elevenlabs/elevenlabs-go/voices/pvc"
+	core "github.com/deep-gandhii/fern-mode-sdk-testing/core"
+	option "github.com/deep-gandhii/fern-mode-sdk-testing/option"
+	pvc "github.com/deep-gandhii/fern-mode-sdk-testing/voices/pvc"
 )
 
 func TestUpdateWire(t *testing.T) {

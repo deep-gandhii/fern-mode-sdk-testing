@@ -2,10 +2,10 @@ package feedback
 
 import (
 	context "context"
-	conversations "github.com/elevenlabs/elevenlabs-go/agents/conversations"
-	core "github.com/elevenlabs/elevenlabs-go/core"
-	internal "github.com/elevenlabs/elevenlabs-go/internal"
-	option "github.com/elevenlabs/elevenlabs-go/option"
+	conversations "github.com/deep-gandhii/fern-mode-sdk-testing/agents/conversations"
+	core "github.com/deep-gandhii/fern-mode-sdk-testing/core"
+	internal "github.com/deep-gandhii/fern-mode-sdk-testing/internal"
+	option "github.com/deep-gandhii/fern-mode-sdk-testing/option"
 	http "net/http"
 )
 

@@ -3,7 +3,7 @@ package httptransport
 import (
 	"context"
 
-	"github.com/elevenlabs/elevenlabs-go/apiconfig"
+	"github.com/deep-gandhii/fern-mode-sdk-testing/apiconfig"
 )
 
 // RequestBuilder provides a fluent interface for constructing HTTP requests.
@@ -22,7 +22,6 @@ func NewRequestBuilder() *RequestBuilder {
 			PathParams:  make(map[string]string),
 		},
 	}
-	rb.request.SetHeader("User-Agent", "postman-codegen/3.34.0 elevenlabs/v1.1.0 (go)")
 	return rb
 }
 

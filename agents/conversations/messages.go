@@ -2,7 +2,7 @@ package conversations
 
 import (
 	"fmt"
-	types "github.com/elevenlabs/elevenlabs-go/types"
+	types "github.com/deep-gandhii/fern-mode-sdk-testing/types"
 	big "math/big"
 )
 
