@@ -1,0 +1,35 @@
+# Specify files that shouldn't be modified by Fern
+
+# Ignore manually created SDK wrappers
+src/elevenlabs/client.py
+src/elevenlabs/agents/conversation.py
+src/elevenlabs/agents/default_audio_interface.py
+src/elevenlabs/play.py
+src/elevenlabs/webhooks_custom.py
+src/elevenlabs/music_custom.py
+src/elevenlabs/url_utils.py
+src/elevenlabs/speech_engine_custom.py
+
+# Speech Engine: the server-side session/server/resource layer is hand-written
+# and coexists with the generated REST + socket clients in the same package.
+# Only these files are hand-maintained; client.py, raw_client.py,
+# socket_client.py and types/ are generated.
+src/elevenlabs/speech_engine/__init__.py
+src/elevenlabs/speech_engine/session.py
+src/elevenlabs/speech_engine/session_types.py
+src/elevenlabs/speech_engine/server.py
+src/elevenlabs/speech_engine/resource.py
+
+# Ignore CI files
+.github/
+
+# Agent skills
+.agents/
+
+README.md
+AGENTS.md
+
+# Ignore custom tests
+tests/
+.fern/replay.lock
+.gitattributes
