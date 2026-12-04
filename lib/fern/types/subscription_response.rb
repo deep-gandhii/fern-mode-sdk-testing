@@ -1,0 +1,62 @@
+# frozen_string_literal: true
+
+module Fern
+  module Types
+    class SubscriptionResponse < ::Fern::Internal::Types::Model
+      # The tier of the user's subscription.
+      field :tier, -> { String }, optional: false, nullable: false
+      # The number of characters used by the user.
+      field :character_count, -> { Integer }, optional: false, nullable: false
+      # The maximum number of characters allowed in the current billing period.
+      field :character_limit, -> { Integer }, optional: false, nullable: false
+      # Deprecated: use `max_credit_limit_extension`. Maximum number of characters that the character limit can be exceeded by. Managed by the workspace admin.
+      field :max_character_limit_extension, -> { Integer }, optional: false, nullable: true
+      # Maximum number of credits that the credit limit can be exceeded by. Managed by the workspace admin. `"unlimited"` means no cap, `0` means usage-based billing is disabled.
+      field :max_credit_limit_extension, -> { ::Fern::Types::SubscriptionResponseMaxCreditLimitExtension }, optional: false, nullable: false
+      # Whether the workspace is entitled to enter overages (usage-based billing).
+      field :can_extend_character_limit, -> { ::Fern::Internal::Types::Boolean }, optional: false, nullable: false
+      # Deprecated: use `max_credit_limit_extension != 0`. Whether the user is allowed to extend their character limit.
+      field :allowed_to_extend_character_limit, -> { ::Fern::Internal::Types::Boolean }, optional: false, nullable: false
+      # The Unix timestamp of the next character count reset.
+      field :next_character_count_reset_unix, -> { Integer }, optional: true, nullable: true
+      # The number of voice slots used by the user.
+      field :voice_slots_used, -> { Integer }, optional: false, nullable: false
+      # The number of professional voice slots used. For consolidated billing this is the group-wide count across all workspaces in the group; see professional_voice_slots_used_in_workspace for the current workspace only.
+      field :professional_voice_slots_used, -> { Integer }, optional: false, nullable: false
+      # The number of professional voice slots used in the current workspace. For consolidated billing, professional_voice_slots_used counts across all workspaces in the group, while this counts only the current workspace.
+      field :professional_voice_slots_used_in_workspace, -> { Integer }, optional: false, nullable: false
+      # The maximum number of voice slots allowed for the user.
+      field :voice_limit, -> { Integer }, optional: false, nullable: false
+      # The maximum number of voice add/edits allowed for the user.
+      field :max_voice_add_edits, -> { Integer }, optional: true, nullable: true
+      # The number of voice add/edits used by the user.
+      field :voice_add_edit_counter, -> { Integer }, optional: false, nullable: false
+      # The maximum number of professional voices allowed for the user.
+      field :professional_voice_limit, -> { Integer }, optional: false, nullable: false
+      # Whether the user can extend their voice limit.
+      field :can_extend_voice_limit, -> { ::Fern::Internal::Types::Boolean }, optional: false, nullable: false
+      # Whether the user can use instant voice cloning.
+      field :can_use_instant_voice_cloning, -> { ::Fern::Internal::Types::Boolean }, optional: false, nullable: false
+      # Whether the user can use professional voice cloning.
+      field :can_use_professional_voice_cloning, -> { ::Fern::Internal::Types::Boolean }, optional: false, nullable: false
+      # The currency of the user's subscription.
+      field :currency, -> { ::Fern::Types::Currency }, optional: true, nullable: true
+      # Currency/amount pair.
+      field :current_overage, -> { ::Fern::Types::Price }, optional: false, nullable: false
+      field :status, -> { ::Fern::Types::SubscriptionStatusType }, optional: false, nullable: false
+      # The billing period of the user's subscription.
+      field :billing_period, -> { ::Fern::Types::BillingPeriod }, optional: true, nullable: true
+      # The character refresh period of the user's subscription.
+      field :character_refresh_period, -> { ::Fern::Types::CharacterRefreshPeriod }, optional: true, nullable: true
+
+      def self.load(str)
+        coerce(::JSON.parse(str, symbolize_names: true))
+      end
+
+      def self.dump(value)
+        coerced = coerce(value)
+        ::JSON.generate(coerced.nil? || !coerced.respond_to?(:to_h) ? coerced : coerced.to_h)
+      end
+    end
+  end
+end

@@ -1,0 +1,24 @@
+# frozen_string_literal: true
+
+module Fern
+  module Types
+    class DateOverridePolicy < ::Fern::Internal::Types::Model
+      # First local date the override applies on.
+      field :start_date, -> { String }, optional: false, nullable: false
+      # Last local date the override applies on, inclusive.
+      field :end_date, -> { String }, optional: false, nullable: false
+      # Calling windows on every day from `start_date` to `end_date`, replacing the weekly ones. Empty means no calls on those days.
+      field :intervals, -> { ::Fern::Internal::Types::Array[::Fern::Types::CallingIntervalPolicy] }, optional: true, nullable: false
+      field :name, -> { String }, optional: true, nullable: true
+
+      def self.load(str)
+        coerce(::JSON.parse(str, symbolize_names: true))
+      end
+
+      def self.dump(value)
+        coerced = coerce(value)
+        ::JSON.generate(coerced.nil? || !coerced.respond_to?(:to_h) ? coerced : coerced.to_h)
+      end
+    end
+  end
+end

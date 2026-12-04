@@ -1,0 +1,24 @@
+# frozen_string_literal: true
+
+module Fern
+  module Types
+    module McpToolConfigOverrideInputInputOverridesValue
+      extend ::Fern::Internal::Types::Union
+
+      discriminant :source
+      member -> { ::Fern::Types::ConstantSchemaOverride }, key: 'constant'
+      member -> { ::Fern::Types::DynamicVariableSchemaOverride }, key: 'dynamic_variable'
+      member -> { ::Fern::Types::LlmSchemaOverride }, key: 'llm'
+      member -> { ::Fern::Types::OmitSchemaOverride }, key: 'omit'
+
+      def self.load(str)
+        coerce(::JSON.parse(str, symbolize_names: true))
+      end
+
+      def self.dump(value)
+        coerced = coerce(value)
+        ::JSON.generate(coerced.nil? || !coerced.respond_to?(:to_h) ? coerced : coerced.to_h)
+      end
+    end
+  end
+end

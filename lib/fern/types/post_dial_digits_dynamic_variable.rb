@@ -1,0 +1,24 @@
+# frozen_string_literal: true
+
+module Fern
+  module Types
+    class PostDialDigitsDynamicVariable < ::Fern::Internal::Types::Model
+      # The dynamic variable name to resolve
+      field :value, -> { String }, optional: false, nullable: false
+      field :type, -> { ::Fern::Types::PostDialDigitsDynamicVariableType }, optional: true, nullable: false
+
+      def validate!
+        ::Fern::Validator.validate_string!(value, 'value', min_length: 1)
+      end
+
+      def self.load(str)
+        coerce(::JSON.parse(str, symbolize_names: true))
+      end
+
+      def self.dump(value)
+        coerced = coerce(value)
+        ::JSON.generate(coerced.nil? || !coerced.respond_to?(:to_h) ? coerced : coerced.to_h)
+      end
+    end
+  end
+end

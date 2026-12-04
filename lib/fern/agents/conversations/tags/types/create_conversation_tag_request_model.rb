@@ -1,0 +1,32 @@
+# frozen_string_literal: true
+
+module Fern
+  module Agents
+    module Conversations
+      module Tags
+        module Types
+          class CreateConversationTagRequestModel < ::Fern::Internal::Types::Model
+            # Display title of the tag.
+            field :title, -> { String }, optional: false, nullable: false
+            # Optional free-text description.
+            field :description, -> { String }, optional: true, nullable: true
+
+            def validate!
+              ::Fern::Validator.validate_string!(title, 'title', min_length: 1, max_length: 120)
+              ::Fern::Validator.validate_string!(description, 'description', max_length: 1000)
+            end
+
+            def self.load(str)
+              coerce(::JSON.parse(str, symbolize_names: true))
+            end
+
+            def self.dump(value)
+              coerced = coerce(value)
+              ::JSON.generate(coerced.nil? || !coerced.respond_to?(:to_h) ? coerced : coerced.to_h)
+            end
+          end
+        end
+      end
+    end
+  end
+end

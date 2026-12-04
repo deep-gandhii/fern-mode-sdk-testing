@@ -1,0 +1,34 @@
+# frozen_string_literal: true
+
+module Fern
+  module Voices
+    module Pvc
+      module Types
+        class CreatePvcVoiceRequest < ::Fern::Internal::Types::Model
+          # The name that identifies this voice. This will be displayed in the dropdown of the website.
+          field :name, -> { String }, optional: false, nullable: false
+          # Language used in the samples.
+          field :language, -> { String }, optional: false, nullable: false
+          # Description to use for the created voice.
+          field :description, -> { String }, optional: true, nullable: true
+          # Labels for the voice. Keys can be language, accent, gender, or age.
+          field :labels, -> { ::Fern::Internal::Types::Hash[String, String] }, optional: true, nullable: true
+
+          def validate!
+            ::Fern::Validator.validate_string!(name, 'name', max_length: 100)
+            ::Fern::Validator.validate_string!(description, 'description', max_length: 500)
+          end
+
+          def self.load(str)
+            coerce(::JSON.parse(str, symbolize_names: true))
+          end
+
+          def self.dump(value)
+            coerced = coerce(value)
+            ::JSON.generate(coerced.nil? || !coerced.respond_to?(:to_h) ? coerced : coerced.to_h)
+          end
+        end
+      end
+    end
+  end
+end

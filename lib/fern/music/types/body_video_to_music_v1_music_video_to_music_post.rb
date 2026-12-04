@@ -1,0 +1,46 @@
+# frozen_string_literal: true
+
+module Fern
+  module Music
+    module Types
+      class BodyVideoToMusicV1MusicVideoToMusicPost < ::Fern::Internal::Types::Model
+        # Output format of the generated audio. Formatted as codec_sample_rate_bitrate. So an mp3 with 22.05kHz sample rate at 32kbs is represented as mp3_22050_32. MP3 with 192kbps bitrate requires you to be subscribed to Creator tier or above. PCM with 44.1kHz sample rate requires you to be subscribed to Pro tier or above. Note that the μ-law format (sometimes written mu-law, often approximated as u-law) is commonly used for Twilio audio inputs.
+        field :output_format, -> { ::Fern::Types::AllowedOutputFormats }, optional: true, nullable: true
+        # When enable_logging is set to false zero retention mode will be used for the request. Zero retention mode may only be used by enterprise customers.
+        field :enable_logging, -> { ::Fern::Internal::Types::Boolean }, optional: true, nullable: true
+        # One or more video files sent via FormData array (multipart/form-data). They will be combined into one codec in order.
+        #             A maximum of 10 videos is allowed, where the total size of the combined video is limited to 200MB.
+        #             In total, the video can be up to 600 seconds long. Note that combining multiple videos may increase the request duration significantly. If possible, combine the videos beforehand.
+        field :videos, -> { ::Fern::Internal::Types::Array[String] }, optional: false, nullable: false
+        # Optional text description of the music you want. A maximum of 4100 characters is allowed.
+        field :description, -> { String }, optional: true, nullable: true
+        # Optional list of style tags (e.g. ['upbeat', 'cinematic']). A maximum of 10 tags is allowed.
+        field :tags, -> { ::Fern::Internal::Types::Array[String] }, optional: true, nullable: false
+        field :model_id, -> { ::Fern::Types::MusicModelID }, optional: true, nullable: false
+        # When true, incorporate SFX cues from the video.
+        field :add_sfx, -> { ::Fern::Internal::Types::Boolean }, optional: true, nullable: false
+        # When true, return a ZIP with separate music and SFX audio tracks instead of a single mixed file. Use this for more flexibility to layer the tracks.
+        field :separate_tracks, -> { ::Fern::Internal::Types::Boolean }, optional: true, nullable: false
+        # When true, analyze the video's audio track and use its genres, BPM, instrumentation, mood, and arc as reference characteristics for music generation.
+        field :use_audio_as_reference, -> { ::Fern::Internal::Types::Boolean }, optional: true, nullable: false
+        # Whether to sign the generated song with C2PA. Applicable only for mp3 files.
+        field :sign_with_c2pa, -> { ::Fern::Internal::Types::Boolean }, optional: true, nullable: false
+
+        def validate!
+          ::Fern::Validator.validate_array!(videos, 'videos', min_items: 1, max_items: 10)
+          ::Fern::Validator.validate_string!(description, 'description', min_length: 1, max_length: 4100)
+          ::Fern::Validator.validate_array!(tags, 'tags', min_items: 0, max_items: 10)
+        end
+
+        def self.load(str)
+          coerce(::JSON.parse(str, symbolize_names: true))
+        end
+
+        def self.dump(value)
+          coerced = coerce(value)
+          ::JSON.generate(coerced.nil? || !coerced.respond_to?(:to_h) ? coerced : coerced.to_h)
+        end
+      end
+    end
+  end
+end

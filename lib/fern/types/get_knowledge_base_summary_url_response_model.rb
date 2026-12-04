@@ -1,0 +1,33 @@
+# frozen_string_literal: true
+
+module Fern
+  module Types
+    class GetKnowledgeBaseSummaryURLResponseModel < ::Fern::Internal::Types::Model
+      field :id, -> { String }, optional: false, nullable: false
+      field :name, -> { String }, optional: false, nullable: false
+      field :metadata, -> { ::Fern::Types::KnowledgeBaseDocumentMetadataResponseModel }, optional: false, nullable: false
+      field :supported_usages, -> { ::Fern::Internal::Types::Array[::Fern::Types::DocumentUsageModeEnum] }, optional: false, nullable: false
+      field :access_info, -> { ::Fern::Types::ResourceAccessInfo }, optional: false, nullable: false
+      # The ID of the parent folder, or null if the document is at the root level.
+      field :folder_parent_id, -> { String }, optional: true, nullable: true
+      # Per-entity RAG chunking override. Null means inherit from ancestors or the embedding model default.
+      field :chunking_override, -> { ::Fern::Types::ChunkingOverride }, optional: true, nullable: true
+      # The folder path segments leading to this entity, from root to parent folder.
+      field :folder_path, -> { ::Fern::Internal::Types::Array[::Fern::Types::KnowledgeBaseFolderPathSegmentSummaryResponseModel] }, optional: true, nullable: false
+      # This field is deprecated, always empty, and will be removed in the future. Use the separate endpoint to get dependent agents instead.
+      field :dependent_agents, -> { ::Fern::Internal::Types::Array[::Fern::Types::GetKnowledgeBaseSummaryURLResponseModelDependentAgentsItem] }, optional: false, nullable: false
+      field :type, -> { ::Fern::Types::GetKnowledgeBaseSummaryURLResponseModelType }, optional: false, nullable: false
+      field :url, -> { String }, optional: false, nullable: false
+      field :auto_sync_info, -> { ::Fern::Types::AutoSyncInfo }, optional: true, nullable: true
+
+      def self.load(str)
+        coerce(::JSON.parse(str, symbolize_names: true))
+      end
+
+      def self.dump(value)
+        coerced = coerce(value)
+        ::JSON.generate(coerced.nil? || !coerced.respond_to?(:to_h) ? coerced : coerced.to_h)
+      end
+    end
+  end
+end

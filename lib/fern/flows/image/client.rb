@@ -1,0 +1,108 @@
+# frozen_string_literal: true
+
+require 'uri'
+
+module Fern
+  module Flows
+    module Image
+      class Client
+        def initialize(client:)
+          @client = client
+        end
+
+        # List the image generations created through this API, newest first.
+        #
+        # @param cursor [String, nil] Pagination cursor: the `next_cursor` value of the previous page's response. Omit it for the first page.
+        # @param page_size [Integer, nil] How many generations to return per page.
+        # @param status [String, nil] Only return generations with this lifecycle status.
+        # @param model_id [String, nil] Only return generations of this model.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Fern::Types::MediaGenerationListResponse]
+        # @raise [::Fern::Errors::ResponseError] The API answered with a non-2xx status.
+        def list(request_options: {}, **params)
+          params = ::Fern::Internal::Types::Utils.normalize_keys(params)
+          query_params = {}
+          query_params['cursor'] = params[:cursor] if params.key?(:cursor)
+          query_params['page_size'] = params[:page_size] if params.key?(:page_size)
+          query_params['status'] = params[:status] if params.key?(:status)
+          query_params['model_id'] = params[:model_id] if params.key?(:model_id)
+          request = ::Fern::Internal::JSON::Request.new(
+            base_url: request_options[:base_url],
+            method: 'GET',
+            path: 'v1/flows/image',
+            query: query_params,
+            request_options: request_options,
+          )
+          response = @client.send(request)
+          code = response.code.to_i
+          if code.between?(200, 299)
+            result = ::Fern::Internal::Http::ResponseBody.decode(response) { |body| ::Fern::Types::MediaGenerationListResponse.load(body) }
+            result.validate! if result.respond_to?(:validate!)
+            result
+          else
+            error_class = ::Fern::Errors::ResponseError.subclass_for_code(code)
+            error_body = ::Fern::Errors::ResponseError.load_body(response.body, { 422 => ::Fern::Types::HTTPValidationError }[code])
+            raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
+          end
+        end
+
+        # Start an image generation with the selected model.
+        #
+        # @param params [Hash] The request body fields, passed as keyword arguments; see {::Fern::Types::ImageGenerationRequest}.
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Fern::Types::MediaGenerationCreateResponse]
+        # @raise [::Fern::Errors::ResponseError] The API answered with a non-2xx status.
+        def create(request_options: {}, **params)
+          params = ::Fern::Internal::Types::Utils.normalize_keys(params)
+          request = ::Fern::Internal::JSON::Request.new(
+            base_url: request_options[:base_url],
+            method: 'POST',
+            path: 'v1/flows/image',
+            body: ::Fern::Types::ImageGenerationRequest.coerce(params).then { |c| !c.nil? && !c.is_a?(::Array) && c.respond_to?(:to_h) ? c.to_h : c },
+            request_options: request_options,
+          )
+          response = @client.send(request)
+          code = response.code.to_i
+          if code.between?(200, 299)
+            result = ::Fern::Internal::Http::ResponseBody.decode(response) { |body| ::Fern::Types::MediaGenerationCreateResponse.load(body) }
+            result.validate! if result.respond_to?(:validate!)
+            result
+          else
+            error_class = ::Fern::Errors::ResponseError.subclass_for_code(code)
+            error_body = ::Fern::Errors::ResponseError.load_body(response.body, { 422 => ::Fern::Types::HTTPValidationError }[code])
+            raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
+          end
+        end
+
+        # Retrieve the status of an image generation, and retrieve its output URL once completed.
+        #
+        # @param generation_id [String]
+        # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+        # @return [::Fern::Types::MediaGenerationResponse]
+        # @raise [ArgumentError] A required path parameter is missing or empty.
+        # @raise [::Fern::Errors::ResponseError] The API answered with a non-2xx status.
+        def get(request_options: {}, **params)
+          params = ::Fern::Internal::Types::Utils.normalize_keys(params)
+          raise ArgumentError, 'missing keyword: :generation_id' if params[:generation_id].to_s.empty?
+          request = ::Fern::Internal::JSON::Request.new(
+            base_url: request_options[:base_url],
+            method: 'GET',
+            path: "v1/flows/image/#{URI.encode_uri_component(params[:generation_id].to_s)}",
+            request_options: request_options,
+          )
+          response = @client.send(request)
+          code = response.code.to_i
+          if code.between?(200, 299)
+            result = ::Fern::Internal::Http::ResponseBody.decode(response) { |body| ::Fern::Types::MediaGenerationResponse.load!(body) }
+            result.validate! if result.respond_to?(:validate!)
+            result
+          else
+            error_class = ::Fern::Errors::ResponseError.subclass_for_code(code)
+            error_body = ::Fern::Errors::ResponseError.load_body(response.body, { 422 => ::Fern::Types::HTTPValidationError }[code])
+            raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
+          end
+        end
+      end
+    end
+  end
+end

@@ -1,0 +1,92 @@
+# frozen_string_literal: true
+
+module Fern
+  module Reception
+    module Services
+      module Types
+        class ReceptionConfirmServiceUpdateRequest < ::Fern::Internal::Types::Model
+          # ID of the service. Returned when you create one; list them with `GET /v1/reception/services`.
+          field :service_id, -> { String }, optional: false, nullable: false
+          # Also update the price on the service's future bookings.
+          field :reprice, -> { ::Fern::Internal::Types::Boolean }, optional: true, nullable: true
+          # The customer workspace a reseller's API key acts on.
+          field :xi_workspace_id, -> { String }, optional: false, nullable: false, api_name: 'xi-workspace-id'
+          # Whether a catalog item's price and duration are known up front.
+          #
+          # - `fixed`: the catalog price and duration apply (the default).
+          # - `quote`: neither is known until the owner has seen the job. The
+          #   receptionist collects intake answers and files a quote request instead
+          #   of booking a slot or taking an order.
+          field :pricing_mode, -> { ::Fern::Types::PricingMode }, optional: true, nullable: false
+          # Questions the agent asks before booking or ordering this item. Required for a useful `pricing_mode='quote'` item -- without them a quote request arrives with nothing to price -- but also valid on fixed-price items that need extra detail (current hair color before a dye job, allergies before a treatment).
+          field :intake_questions, -> { ::Fern::Internal::Types::Array[::Fern::Types::ReceptionIntakeQuestion] }, optional: true, nullable: false
+          # Group memberships for this item. Each entry carries the group label and the item's 0-based rank within that group.
+          field :groups, -> { ::Fern::Internal::Types::Array[::Fern::Types::ReceptionGroupMembership] }, optional: true, nullable: false
+          # Display position among items with no group; `null` sorts last. Change it with the reorder endpoint.
+          field :ungrouped_rank, -> { Integer }, optional: true, nullable: true
+          field :name, -> { String }, optional: true, nullable: false
+          field :description, -> { String }, optional: true, nullable: false
+          # Bookable options for this service. Always non-empty; `variants[0]` is the default option shown when callers don't pick a specific variant. Each entry has its own duration and (optional) price, and uniqueness is keyed by duration.
+          field :variants, -> { ::Fern::Internal::Types::Array[::Fern::Types::ReceptionServiceVariant] }, optional: true, nullable: false
+          # What a service books.
+          #
+          # - `classic`: a staff-delivered service (haircut, consultation, massage, ...).
+          # - `rental`: an asset reservation (court, room, equipment).
+          # - `group`: seats in a multi-participant session (class, workshop, tour).
+          field :kind, -> { ::Fern::Types::ReceptionServiceKind }, optional: true, nullable: false
+          # Turnover/cleanup time reserved after each booking. Applies to every service kind; default 0 means no buffer.
+          field :buffer_minutes, -> { Integer }, optional: true, nullable: false
+          # Where a classic service is delivered.
+          field :service_location, -> { ::Fern::Types::ServiceLocationType }, optional: true, nullable: false
+          # Optional extras that can be added to a booking of this service.
+          field :add_ons, -> { ::Fern::Internal::Types::Array[::Fern::Types::ReceptionAddOn] }, optional: true, nullable: false
+          # Capacity for `kind='group'`: how many seats a single session can sell across all registrations. Must be null for classic and rental services (those are always exclusive to one client per booking).
+          field :max_participants, -> { Integer }, optional: true, nullable: true
+          # Not used to limit bookings; set `max_participants` on group services instead.
+          field :capacity, -> { Integer }, optional: true, nullable: true
+          # Whether the service is offered; inactive services can't be booked.
+          field :is_active, -> { ::Fern::Internal::Types::Boolean }, optional: true, nullable: false
+          # Whether any staff member can deliver the service. When false, only the staff in `staff_ids` can. Ignored for rentals.
+          field :any_staff_member, -> { ::Fern::Internal::Types::Boolean }, optional: true, nullable: false
+          # Staff assigned to this service; must be empty for kind='rental'.
+          field :staff_ids, -> { ::Fern::Internal::Types::Array[String] }, optional: true, nullable: false
+          # Assets, such as rooms or equipment, this service can be booked on.
+          field :asset_ids, -> { ::Fern::Internal::Types::Array[String] }, optional: true, nullable: false
+          # How far into the future customer-facing channels (public booking page, voice agent) may book this service. Applies to every kind.
+          field :advance_booking_minutes, -> { Integer }, optional: true, nullable: false
+          # Locations where this service is offered; empty list means all locations.
+          field :location_ids, -> { ::Fern::Internal::Types::Array[String] }, optional: true, nullable: false
+          # Whether the service is listed on the public booking page.
+          field :display_on_booking_page, -> { ::Fern::Internal::Types::Boolean }, optional: true, nullable: false
+          # Travel time in minutes added before/after appointments for customer-location services. Blocks the staff member's calendar but is not visible to the customer. Ignored when `service_location='business'`.
+          field :travel_minutes, -> { Integer }, optional: true, nullable: false
+          # Add travel time before the appointment (outbound trip).
+          field :travel_before, -> { ::Fern::Internal::Types::Boolean }, optional: true, nullable: false
+          # Add travel time after the appointment (return trip).
+          field :travel_after, -> { ::Fern::Internal::Types::Boolean }, optional: true, nullable: false
+          # Time-bound discounts applicable to this service or specific variants.
+          field :promotions, -> { ::Fern::Internal::Types::Array[::Fern::Types::ReceptionServicePromotion] }, optional: true, nullable: false
+          # Sets the first variant's duration. Ignored when `variants` is sent.
+          field :duration_minutes, -> { Integer }, optional: true, nullable: true
+          # Sets the first variant's price. Ignored when `variants` is sent.
+          field :price, -> { Float }, optional: true, nullable: true
+
+          def validate!
+            ::Fern::Validator.validate_integer!(max_participants, 'max_participants', min: 2, max: 200)
+            ::Fern::Validator.validate_integer!(duration_minutes, 'duration_minutes', max: 43_200)
+            Validator.validate_number!(price, 'price', min: 0)
+          end
+
+          def self.load(str)
+            coerce(::JSON.parse(str, symbolize_names: true))
+          end
+
+          def self.dump(value)
+            coerced = coerce(value)
+            ::JSON.generate(coerced.nil? || !coerced.respond_to?(:to_h) ? coerced : coerced.to_h)
+          end
+        end
+      end
+    end
+  end
+end

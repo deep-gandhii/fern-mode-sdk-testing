@@ -1,0 +1,21 @@
+# frozen_string_literal: true
+
+module Fern
+  module Types
+    class LanguageResponse < ::Fern::Internal::Types::Model
+      # The unique identifier of the language.
+      field :language_id, -> { String }, optional: false, nullable: false
+      # The name of the language.
+      field :name, -> { String }, optional: false, nullable: false
+
+      def self.load(str)
+        coerce(::JSON.parse(str, symbolize_names: true))
+      end
+
+      def self.dump(value)
+        coerced = coerce(value)
+        ::JSON.generate(coerced.nil? || !coerced.respond_to?(:to_h) ? coerced : coerced.to_h)
+      end
+    end
+  end
+end

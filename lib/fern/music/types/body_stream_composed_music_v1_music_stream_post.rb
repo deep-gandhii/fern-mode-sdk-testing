@@ -1,0 +1,45 @@
+# frozen_string_literal: true
+
+module Fern
+  module Music
+    module Types
+      class BodyStreamComposedMusicV1MusicStreamPost < ::Fern::Internal::Types::Model
+        # Output format of the generated audio. Formatted as codec_sample_rate_bitrate. Use "auto" (the default) to let the API pick the best format for the selected model: mp3_44100_128 for v1 models and mp3_48000_192 for v2 models.
+        field :output_format, -> { ::Fern::Music::Types::StreamMusicRequestOutputFormat }, optional: true, nullable: true
+        # When enable_logging is set to false zero retention mode will be used for the request. Zero retention mode may only be used by enterprise customers.
+        field :enable_logging, -> { ::Fern::Internal::Types::Boolean }, optional: true, nullable: true
+        # A simple text prompt to generate a song from. Cannot be used in conjunction with `composition_plan`.
+        field :prompt, -> { String }, optional: true, nullable: true
+        # A detailed composition plan to guide music generation. Cannot be used in conjunction with `prompt`.
+        field :composition_plan, -> { ::Fern::Music::Types::BodyStreamComposedMusicV1MusicStreamPostCompositionPlan }, optional: true, nullable: true
+        # The length of the song to generate in milliseconds. Used only in conjunction with `prompt`. Must be between 3000ms and 600000ms. Optional - if not provided, the model will choose a length based on the prompt.
+        field :music_length_ms, -> { Integer }, optional: true, nullable: true
+        field :model_id, -> { ::Fern::Types::MusicModelID }, optional: true, nullable: false
+        # Random seed to initialize the music generation process. Providing the same seed with the same parameters can help achieve more consistent results, but exact reproducibility is not guaranteed and outputs may change across system updates. Cannot be used in conjunction with prompt.
+        field :seed, -> { Integer }, optional: true, nullable: true
+        # If true, guarantees that the generated song will be instrumental. If false, the song may or may not be instrumental depending on the `prompt`. Can only be used with `prompt`.
+        field :force_instrumental, -> { ::Fern::Internal::Types::Boolean }, optional: true, nullable: false
+        # The ID of the finetune to use for the generation
+        field :finetune_id, -> { String }, optional: true, nullable: true
+        # Whether to store the generated song for inpainting.
+        field :store_for_inpainting, -> { ::Fern::Internal::Types::Boolean }, optional: true, nullable: false
+
+        def validate!
+          ::Fern::Validator.validate_string!(prompt, 'prompt', max_length: 4100)
+          ::Fern::Validator.validate_integer!(music_length_ms, 'music_length_ms', min: 3000, max: 600_000)
+          ::Fern::Validator.validate_integer!(seed, 'seed', min: 0, max: 2_147_483_647)
+          ::Fern::Validator.validate_string!(finetune_id, 'finetune_id', max_length: 100)
+        end
+
+        def self.load(str)
+          coerce(::JSON.parse(str, symbolize_names: true))
+        end
+
+        def self.dump(value)
+          coerced = coerce(value)
+          ::JSON.generate(coerced.nil? || !coerced.respond_to?(:to_h) ? coerced : coerced.to_h)
+        end
+      end
+    end
+  end
+end

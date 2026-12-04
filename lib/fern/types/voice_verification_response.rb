@@ -1,0 +1,29 @@
+# frozen_string_literal: true
+
+module Fern
+  module Types
+    class VoiceVerificationResponse < ::Fern::Internal::Types::Model
+      # Whether the voice requires verification.
+      field :requires_verification, -> { ::Fern::Internal::Types::Boolean }, optional: false, nullable: false
+      # Whether the voice has been verified.
+      field :is_verified, -> { ::Fern::Internal::Types::Boolean }, optional: false, nullable: false
+      # List of verification failures.
+      field :verification_failures, -> { ::Fern::Internal::Types::Array[String] }, optional: false, nullable: false
+      # The number of verification attempts.
+      field :verification_attempts_count, -> { Integer }, optional: false, nullable: false
+      # The language of the voice.
+      field :language, -> { String }, optional: true, nullable: true
+      # Number of times a verification was attempted.
+      field :verification_attempts, -> { ::Fern::Internal::Types::Array[::Fern::Types::VerificationAttemptResponse] }, optional: true, nullable: true
+
+      def self.load(str)
+        coerce(::JSON.parse(str, symbolize_names: true))
+      end
+
+      def self.dump(value)
+        coerced = coerce(value)
+        ::JSON.generate(coerced.nil? || !coerced.respond_to?(:to_h) ? coerced : coerced.to_h)
+      end
+    end
+  end
+end

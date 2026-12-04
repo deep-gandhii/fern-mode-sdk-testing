@@ -1,0 +1,21 @@
+# frozen_string_literal: true
+
+module Fern
+  module Types
+    # The output of a prior generation on this API.
+    class GenerationReference < ::Fern::Internal::Types::Model
+      field :type, -> { ::Fern::Types::GenerationReferenceType }, optional: false, nullable: false
+      # The ID of the generation whose output to use, as returned when the generation was created.
+      field :generation_id, -> { String }, optional: false, nullable: false
+
+      def self.load(str)
+        coerce(::JSON.parse(str, symbolize_names: true))
+      end
+
+      def self.dump(value)
+        coerced = coerce(value)
+        ::JSON.generate(coerced.nil? || !coerced.respond_to?(:to_h) ? coerced : coerced.to_h)
+      end
+    end
+  end
+end

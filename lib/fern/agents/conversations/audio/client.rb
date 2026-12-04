@@ -1,0 +1,48 @@
+# frozen_string_literal: true
+
+require 'uri'
+
+module Fern
+  module Agents
+    module Conversations
+      module Audio
+        class Client
+          def initialize(client:)
+            @client = client
+          end
+
+          # Get the audio recording of a particular conversation
+          #
+          # Returns a lazy, single-use Enumerator of the response body as binary chunks. The request is sent
+          # on the first iteration and each chunk is yielded as it arrives, so playback or a file write can
+          # start before the server has finished. `read` on the Enumerator returns the whole body as one
+          # binary String. A non-2xx response raises its typed error from the first iteration or `read`, not
+          # from this call.
+          #
+          # @return [Enumerator]
+          # @param conversation_id [String] The id of the conversation you're taking the action on.
+          # @param request_options [Hash] Per-request overrides (`:base_url`, headers, timeout and retries).
+          # @raise [ArgumentError] A required path parameter is missing or empty.
+          # @raise [::Fern::Errors::ResponseError] The API answered with a non-2xx status.
+          def get(request_options: {}, **params)
+            params = ::Fern::Internal::Types::Utils.normalize_keys(params)
+            raise ArgumentError, 'missing keyword: :conversation_id' if params[:conversation_id].to_s.empty?
+            request = ::Fern::Internal::JSON::Request.new(
+              base_url: request_options[:base_url],
+              method: 'GET',
+              path: "v1/convai/conversations/#{URI.encode_uri_component(params[:conversation_id].to_s)}/audio",
+              accept: 'audio/mpeg',
+              request_options: request_options,
+            )
+            ::Fern::Internal::Http::ByteStream.decode(@client, request) do |response|
+              code = response.code.to_i
+              error_class = ::Fern::Errors::ResponseError.subclass_for_code(code)
+              error_body = ::Fern::Errors::ResponseError.load_body(response.body, { 422 => ::Fern::Types::HTTPValidationError }[code])
+              raise error_class.new(response.body, code: code, body: error_body, headers: response.to_hash)
+            end
+          end
+        end
+      end
+    end
+  end
+end

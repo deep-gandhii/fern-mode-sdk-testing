@@ -1,0 +1,17 @@
+# frozen_string_literal: true
+
+require 'fern'
+require 'minitest/autorun'
+
+# Round-trip test generated for FSDK-1716. Proves the model's deserialize/serialize pair is
+# actually wire-shaped -- not just that it runs -- by asserting the exact wire hash it started
+# from comes back out unchanged.
+class UserMessageTest < Minitest::Test
+  def test_round_trip
+    wire = { 'id' => 'test-value', 'type' => 'user_message', 'text' => 'test-value', 'user_identifier' => 'test-value', 'source_medium' => 'audio' }
+
+    instance = ::Fern::Types::UserMessage.new(wire)
+
+    assert_equal(wire, instance.to_h)
+  end
+end

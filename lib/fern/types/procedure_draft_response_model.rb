@@ -1,0 +1,35 @@
+# frozen_string_literal: true
+
+module Fern
+  module Types
+    class ProcedureDraftResponseModel < ::Fern::Internal::Types::Model
+      # Procedure ID
+      field :procedure_id, -> { String }, optional: false, nullable: false
+      # Procedure name
+      field :name, -> { String }, optional: false, nullable: false
+      # Procedure content
+      field :content, -> { String }, optional: false, nullable: false
+      field :type, -> { ::Fern::Types::ProcedureType }, optional: false, nullable: false
+      # When the agent should use this procedure. Empty string means this is a sub-procedure that should only start when another procedure references it.
+      field :trigger, -> { String }, optional: true, nullable: false
+      # Procedure ID of the folder this procedure is placed in. None means root.
+      field :folder_parent_id, -> { String }, optional: true, nullable: true
+      # The condition that controls if the procedure is visible to the agent in its procedure menu. None means always visible.
+      field :visibility, -> { ::Fern::Types::ProcedureVisibilityOutput }, optional: true, nullable: false
+
+      def validate!
+        ::Fern::Validator.validate_string!(name, 'name', max_length: 200)
+        ::Fern::Validator.validate_string!(content, 'content', max_length: 50_000)
+      end
+
+      def self.load(str)
+        coerce(::JSON.parse(str, symbolize_names: true))
+      end
+
+      def self.dump(value)
+        coerced = coerce(value)
+        ::JSON.generate(coerced.nil? || !coerced.respond_to?(:to_h) ? coerced : coerced.to_h)
+      end
+    end
+  end
+end

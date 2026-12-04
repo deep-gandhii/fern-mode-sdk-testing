@@ -1,0 +1,31 @@
+# frozen_string_literal: true
+
+module Fern
+  module Types
+    # Read the workspace's current Reception plan and its hard limits.
+    #
+    # Call this before answering any plan, pricing, trial, or limit question so
+    # the assistant stops guessing (e.g. telling a paying owner they're on the
+    # trial, or hallucinating concurrent-call / receptionist / voice-cloning
+    # caps). The tool exposes only the shape of the plan — a display name;
+    # whether it's trial / paid / untiered; the entitlement caps (max
+    # receptionists, phone numbers, active locations, team members, concurrent
+    # calls, voice-cloning quota) alongside the current counts; and whether
+    # there's a payment issue. It deliberately does NOT return list prices or
+    # dollar amounts, nor the trial / renewal end date: pricing and renewal
+    # dates are a product decision and live in the Settings > Billing plan
+    # picker.
+    class GetWorkspacePlanParams < ::Fern::Internal::Types::Model
+      field :smb_tool_type, -> { ::Fern::Types::GetWorkspacePlanParamsSmbToolType }, optional: true, nullable: false
+
+      def self.load(str)
+        coerce(::JSON.parse(str, symbolize_names: true))
+      end
+
+      def self.dump(value)
+        coerced = coerce(value)
+        ::JSON.generate(coerced.nil? || !coerced.respond_to?(:to_h) ? coerced : coerced.to_h)
+      end
+    end
+  end
+end

@@ -1,0 +1,17 @@
+# frozen_string_literal: true
+
+module Fern
+  module Agents
+    module Tools
+      module Types
+        class GetToolsRequest < ::Fern::Internal::Types::Model
+          # ID of the requested tool.
+          field :tool_id, -> { String }, optional: false, nullable: false
+
+          # Environment whose values are used when the MCP server URL, headers, or auth connection reference environment variables. Mirrors the environment a conversation would run in; defaults to production.
+          field :environment, -> { String }, optional: true, nullable: true
+        end
+      end
+    end
+  end
+end

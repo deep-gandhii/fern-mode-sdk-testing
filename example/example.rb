@@ -1,6 +1,6 @@
-require 'elevenlabs'
+require 'fern'
 
-client = Elevenlabs::Client.new
+client = Fern::Client.new
 
 client.history.list(
   page_size: 100,

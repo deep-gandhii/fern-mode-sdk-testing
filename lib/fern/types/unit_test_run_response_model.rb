@@ -1,0 +1,41 @@
+# frozen_string_literal: true
+
+module Fern
+  module Types
+    class UnitTestRunResponseModel < ::Fern::Internal::Types::Model
+      field :test_run_id, -> { String }, optional: false, nullable: false
+      field :test_info, -> { ::Fern::Types::UnitTestRunResponseModelTestInfo }, optional: true, nullable: true
+      field :test_invocation_id, -> { String }, optional: false, nullable: false
+      field :agent_id, -> { String }, optional: false, nullable: false
+      field :branch_id, -> { String }, optional: true, nullable: true
+      field :version_id, -> { String }, optional: true, nullable: true
+      field :ran_against_draft, -> { ::Fern::Internal::Types::Boolean }, optional: true, nullable: false
+      field :workflow_node_id, -> { String }, optional: true, nullable: true
+      field :status, -> { ::Fern::Types::TestRunStatus }, optional: false, nullable: false
+      field :agent_responses, -> { ::Fern::Internal::Types::Array[::Fern::Types::ConversationHistoryTranscriptCommonModelOutput] }, optional: true, nullable: true
+      # Guardrails observed during this run, including blocks before an agent response.
+      field :triggered_guardrails, -> { ::Fern::Internal::Types::Array[::Fern::Types::TriggeredGuardrailCommonModel] }, optional: true, nullable: false
+      field :test_id, -> { String }, optional: false, nullable: false
+      field :test_name, -> { String }, optional: true, nullable: false
+      field :condition_result, -> { ::Fern::Types::TestConditionResultCommonModel }, optional: true, nullable: true
+      field :last_updated_at_unix, -> { Integer }, optional: true, nullable: false
+      field :metadata, -> { ::Fern::Types::TestRunMetadata }, optional: true, nullable: true
+      field :root_folder_id, -> { String }, optional: true, nullable: true
+      field :root_folder_name, -> { String }, optional: true, nullable: true
+      field :environment, -> { String }, optional: true, nullable: true
+      # Credits billed for this test run. None for runs created before cost tracking.
+      field :credits_used, -> { Integer }, optional: true, nullable: true
+      # Finalized billing and provider-usage breakdown for this test run.
+      field :charging, -> { ::Fern::Types::ConversationChargingCommonModel }, optional: true, nullable: true
+
+      def self.load(str)
+        coerce(::JSON.parse(str, symbolize_names: true))
+      end
+
+      def self.dump(value)
+        coerced = coerce(value)
+        ::JSON.generate(coerced.nil? || !coerced.respond_to?(:to_h) ? coerced : coerced.to_h)
+      end
+    end
+  end
+end

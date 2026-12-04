@@ -2,7 +2,7 @@
 
 ## History
 
-### `elevenlabs.history.list`
+### `fern.history.list`
 
 `GET /v1/history`
 
@@ -21,7 +21,7 @@ Get generated items
 - `source`
 - `sources`
 
-### `elevenlabs.history.get`
+### `fern.history.get`
 
 `GET /v1/history/{history_item_id}`
 
@@ -31,7 +31,7 @@ Get history item
 
 - `history_item_id` (required)
 
-### `elevenlabs.history.delete`
+### `fern.history.delete`
 
 `DELETE /v1/history/{history_item_id}`
 
@@ -41,7 +41,7 @@ Delete history item
 
 - `history_item_id` (required)
 
-### `elevenlabs.history.get_audio`
+### `fern.history.get_audio`
 
 `GET /v1/history/{history_item_id}/audio`
 
@@ -53,7 +53,7 @@ Returns a lazy, single-use Enumerator of the response body as binary chunks. The
 
 - `history_item_id` (required)
 
-### `elevenlabs.history.download`
+### `fern.history.download`
 
 `POST /v1/history/download`
 
@@ -68,7 +68,7 @@ Returns a lazy, single-use Enumerator of the response body as binary chunks. The
 
 ## TextToSoundEffects
 
-### `elevenlabs.text_to_sound_effects.convert`
+### `fern.text_to_sound_effects.convert`
 
 `POST /v1/sound-generation`
 
@@ -88,7 +88,7 @@ Returns a lazy, single-use Enumerator of the response body as binary chunks. The
 
 ## AudioIsolation
 
-### `elevenlabs.audio_isolation.convert`
+### `fern.audio_isolation.convert`
 
 `POST /v1/audio-isolation`
 
@@ -102,7 +102,7 @@ Returns a lazy, single-use Enumerator of the response body as binary chunks. The
 - `file_format`
 - `preview_b64`
 
-### `elevenlabs.audio_isolation.list`
+### `fern.audio_isolation.list`
 
 `GET /v1/audio-isolation/history`
 
@@ -114,7 +114,7 @@ Get Audio Isolation History
 - `page`
 - `search`
 
-### `elevenlabs.audio_isolation.delete`
+### `fern.audio_isolation.delete`
 
 `DELETE /v1/audio-isolation/history/{history_item_id}`
 
@@ -124,7 +124,7 @@ Delete Audio Isolation History Item
 
 - `history_item_id` (required)
 
-### `elevenlabs.audio_isolation.stream`
+### `fern.audio_isolation.stream`
 
 `POST /v1/audio-isolation/stream`
 
@@ -139,7 +139,7 @@ Returns a lazy, single-use Enumerator of the response body as binary chunks. The
 
 ## AudioEffects
 
-### `elevenlabs.audio_effects.get_catalog`
+### `fern.audio_effects.get_catalog`
 
 `GET /v1/audio-effects/catalog`
 
@@ -147,7 +147,7 @@ Get Audio Effects Catalog
 
 ## Samples
 
-### `elevenlabs.samples.delete`
+### `fern.samples.delete`
 
 `DELETE /v1/voices/{voice_id}/samples/{sample_id}`
 
@@ -158,7 +158,7 @@ Delete voice sample
 - `voice_id` (required)
 - `sample_id` (required)
 
-### `elevenlabs.samples.create`
+### `fern.samples.create`
 
 `POST /v1/voices/pvc/{voice_id}/samples`
 
@@ -170,7 +170,7 @@ Add Samples To Pvc Voice
 - `files` (required)
 - `remove_background_noise`
 
-### `elevenlabs.samples.update`
+### `fern.samples.update`
 
 `POST /v1/voices/pvc/{voice_id}/samples/{sample_id}`
 
@@ -186,7 +186,7 @@ Update Pvc Voice Sample
 - `trim_end_time`
 - `file_name`
 
-### `elevenlabs.samples.delete`
+### `fern.samples.delete`
 
 `DELETE /v1/voices/pvc/{voice_id}/samples/{sample_id}`
 
@@ -199,7 +199,7 @@ Delete Pvc Voice Sample
 
 ## Voices Samples Audio
 
-### `elevenlabs.voices.samples.audio.get`
+### `fern.voices.samples.audio.get`
 
 `GET /v1/voices/{voice_id}/samples/{sample_id}/audio`
 
@@ -212,7 +212,7 @@ Returns a lazy, single-use Enumerator of the response body as binary chunks. The
 - `voice_id` (required)
 - `sample_id` (required)
 
-### `elevenlabs.voices.samples.audio.get`
+### `fern.voices.samples.audio.get`
 
 `GET /v1/dubbing/{dubbing_id}/audio/{language_code}`
 
@@ -225,7 +225,7 @@ Returns a lazy, single-use Enumerator of the response body as binary chunks. The
 - `dubbing_id` (required)
 - `language_code` (required)
 
-### `elevenlabs.voices.samples.audio.get`
+### `fern.voices.samples.audio.get`
 
 `GET /v1/convai/conversations/{conversation_id}/audio`
 
@@ -237,7 +237,7 @@ Returns a lazy, single-use Enumerator of the response body as binary chunks. The
 
 - `conversation_id` (required)
 
-### `elevenlabs.voices.samples.audio.get`
+### `fern.voices.samples.audio.get`
 
 `GET /v1/voices/pvc/{voice_id}/samples/{sample_id}/audio`
 
@@ -249,7 +249,7 @@ Retrieve Voice Sample Audio
 - `sample_id` (required)
 - `remove_background_noise`
 
-### `elevenlabs.voices.samples.audio.get`
+### `fern.voices.samples.audio.get`
 
 `GET /v1/voices/pvc/{voice_id}/samples/{sample_id}/speakers/{speaker_id}/audio`
 
@@ -263,7 +263,7 @@ Retrieve Separated Speaker Audio
 
 ## TextToSpeech
 
-### `elevenlabs.text_to_speech.convert`
+### `fern.text_to_speech.convert`
 
 `POST /v1/text-to-speech/{voice_id}`
 
@@ -292,7 +292,7 @@ Returns a lazy, single-use Enumerator of the response body as binary chunks. The
 - `apply_language_text_normalization`
 - `audio_effects`
 
-### `elevenlabs.text_to_speech.convert_with_timestamps`
+### `fern.text_to_speech.convert_with_timestamps`
 
 `POST /v1/text-to-speech/{voice_id}/with-timestamps`
 
@@ -319,7 +319,7 @@ Create speech with timing
 - `apply_language_text_normalization`
 - `audio_effects`
 
-### `elevenlabs.text_to_speech.stream`
+### `fern.text_to_speech.stream`
 
 `POST /v1/text-to-speech/{voice_id}/stream`
 
@@ -348,7 +348,7 @@ Returns a lazy, single-use Enumerator of the response body as binary chunks. The
 - `apply_language_text_normalization`
 - `audio_effects`
 
-### `elevenlabs.text_to_speech.stream_with_timestamps`
+### `fern.text_to_speech.stream_with_timestamps`
 
 `POST /v1/text-to-speech/{voice_id}/stream/with-timestamps`
 
@@ -375,7 +375,7 @@ Stream speech with timing
 - `apply_language_text_normalization`
 - `audio_effects`
 
-### `elevenlabs.text_to_speech.list`
+### `fern.text_to_speech.list`
 
 `GET /v1/flows/text-to-speech`
 
@@ -388,13 +388,13 @@ List Speech Generations
 - `status`
 - `model_id`
 
-### `elevenlabs.text_to_speech.create`
+### `fern.text_to_speech.create`
 
 `POST /v1/flows/text-to-speech`
 
 Create Speech Generation
 
-### `elevenlabs.text_to_speech.get`
+### `fern.text_to_speech.get`
 
 `GET /v1/flows/text-to-speech/{generation_id}`
 
@@ -406,7 +406,7 @@ Get Speech Generation
 
 ## TextToDialogue
 
-### `elevenlabs.text_to_dialogue.convert`
+### `fern.text_to_dialogue.convert`
 
 `POST /v1/text-to-dialogue`
 
@@ -432,7 +432,7 @@ Returns a lazy, single-use Enumerator of the response body as binary chunks. The
 - `next_request_ids`
 - `audio_effects`
 
-### `elevenlabs.text_to_dialogue.stream`
+### `fern.text_to_dialogue.stream`
 
 `POST /v1/text-to-dialogue/stream`
 
@@ -458,7 +458,7 @@ Returns a lazy, single-use Enumerator of the response body as binary chunks. The
 - `next_request_ids`
 - `audio_effects`
 
-### `elevenlabs.text_to_dialogue.stream_with_timestamps`
+### `fern.text_to_dialogue.stream_with_timestamps`
 
 `POST /v1/text-to-dialogue/stream/with-timestamps`
 
@@ -482,7 +482,7 @@ Text To Dialogue Streaming With Timestamps
 - `future_text`
 - `audio_effects`
 
-### `elevenlabs.text_to_dialogue.convert_with_timestamps`
+### `fern.text_to_dialogue.convert_with_timestamps`
 
 `POST /v1/text-to-dialogue/with-timestamps`
 
@@ -508,7 +508,7 @@ Text To Dialogue With Timestamps
 
 ## SpeechToSpeech
 
-### `elevenlabs.speech_to_speech.convert`
+### `fern.speech_to_speech.convert`
 
 `POST /v1/voice-changer/{voice_id}`
 
@@ -529,7 +529,7 @@ Returns a lazy, single-use Enumerator of the response body as binary chunks. The
 - `remove_background_noise`
 - `file_format`
 
-### `elevenlabs.speech_to_speech.stream`
+### `fern.speech_to_speech.stream`
 
 `POST /v1/voice-changer/{voice_id}/stream`
 
@@ -552,7 +552,7 @@ Returns a lazy, single-use Enumerator of the response body as binary chunks. The
 
 ## TextToVoice
 
-### `elevenlabs.text_to_voice.create`
+### `fern.text_to_voice.create`
 
 `POST /v1/text-to-voice`
 
@@ -566,7 +566,7 @@ Create A New Voice From Voice Preview
 - `labels`
 - `played_not_selected_voice_ids`
 
-### `elevenlabs.text_to_voice.design`
+### `fern.text_to_voice.design`
 
 `POST /v1/text-to-voice/design`
 
@@ -590,7 +590,7 @@ Design A Voice.
 - `reference_audio_base64`
 - `prompt_strength`
 
-### `elevenlabs.text_to_voice.remix`
+### `fern.text_to_voice.remix`
 
 `POST /v1/text-to-voice/{voice_id}/remix`
 
@@ -613,7 +613,7 @@ Remix A Voice.
 
 ## TextToVoice Preview
 
-### `elevenlabs.text_to_voice.preview.stream`
+### `fern.text_to_voice.preview.stream`
 
 `GET /v1/text-to-voice/{generated_voice_id}/stream`
 
@@ -627,7 +627,7 @@ Returns a lazy, single-use Enumerator of the response body as binary chunks. The
 
 ## User
 
-### `elevenlabs.user.get`
+### `fern.user.get`
 
 `GET /v1/user`
 
@@ -635,7 +635,7 @@ Get user
 
 ## User Subscription
 
-### `elevenlabs.user.subscription.get`
+### `fern.user.subscription.get`
 
 `GET /v1/user/subscription`
 
@@ -643,13 +643,13 @@ Get user subscription
 
 ## Voices Collections
 
-### `elevenlabs.voices.collections.list`
+### `fern.voices.collections.list`
 
 `GET /v1/voices/collections`
 
 List Voice Collections
 
-### `elevenlabs.voices.collections.create`
+### `fern.voices.collections.create`
 
 `POST /v1/voices/collections`
 
@@ -660,7 +660,7 @@ Create Voice Collection
 - `title` (required)
 - `icon` (required)
 
-### `elevenlabs.voices.collections.get`
+### `fern.voices.collections.get`
 
 `GET /v1/voices/collections/{collection_id}`
 
@@ -670,7 +670,7 @@ Get Voice Collection
 
 - `collection_id` (required)
 
-### `elevenlabs.voices.collections.update`
+### `fern.voices.collections.update`
 
 `PATCH /v1/voices/collections/{collection_id}`
 
@@ -682,7 +682,7 @@ Update Voice Collection
 - `title`
 - `icon`
 
-### `elevenlabs.voices.collections.delete`
+### `fern.voices.collections.delete`
 
 `DELETE /v1/voices/collections/{collection_id}`
 
@@ -692,7 +692,7 @@ Delete Voice Collection
 
 - `collection_id` (required)
 
-### `elevenlabs.voices.collections.add_voice`
+### `fern.voices.collections.add_voice`
 
 `POST /v1/voices/collections/{collection_id}/voice/{voice_id}`
 
@@ -703,7 +703,7 @@ Add Voice To Collection
 - `collection_id` (required)
 - `voice_id` (required)
 
-### `elevenlabs.voices.collections.remove_voice`
+### `fern.voices.collections.remove_voice`
 
 `DELETE /v1/voices/collections/{collection_id}/voice/{voice_id}`
 
@@ -716,13 +716,13 @@ Remove Voice From Collection
 
 ## Voices Settings
 
-### `elevenlabs.voices.settings.get_default`
+### `fern.voices.settings.get_default`
 
 `GET /v1/voices/settings/default`
 
 Get default voice settings
 
-### `elevenlabs.voices.settings.get`
+### `fern.voices.settings.get`
 
 `GET /v1/voices/{voice_id}/settings`
 
@@ -732,7 +732,7 @@ Get voice settings
 
 - `voice_id` (required)
 
-### `elevenlabs.voices.settings.update`
+### `fern.voices.settings.update`
 
 `POST /v1/voices/{voice_id}/settings/edit`
 
@@ -748,13 +748,13 @@ Edit voice settings
 - `speed`
 - `clone_strength`
 
-### `elevenlabs.voices.settings.get`
+### `fern.voices.settings.get`
 
 `GET /v1/convai/settings`
 
 Get Convai Settings
 
-### `elevenlabs.voices.settings.update`
+### `fern.voices.settings.update`
 
 `PATCH /v1/convai/settings`
 
@@ -770,13 +770,13 @@ Update Convai Settings
 - `default_livekit_stack`
 - `user_memory`
 
-### `elevenlabs.voices.settings.get`
+### `fern.voices.settings.get`
 
 `GET /v1/convai/settings/dashboard`
 
 Get Convai Dashboard Settings
 
-### `elevenlabs.voices.settings.update`
+### `fern.voices.settings.update`
 
 `PATCH /v1/convai/settings/dashboard`
 
@@ -788,7 +788,7 @@ Update Convai Dashboard Settings
 
 ## Voices Accents
 
-### `elevenlabs.voices.accents.get`
+### `fern.voices.accents.get`
 
 `GET /v1/voices/accents`
 
@@ -801,7 +801,7 @@ Get Voice Accents
 
 ## Voices
 
-### `elevenlabs.voices.get`
+### `fern.voices.get`
 
 `GET /v1/voices/{voice_id}`
 
@@ -812,7 +812,7 @@ Get voice
 - `voice_id` (required)
 - `with_settings`
 
-### `elevenlabs.voices.delete`
+### `fern.voices.delete`
 
 `DELETE /v1/voices/{voice_id}`
 
@@ -822,7 +822,7 @@ Delete voice
 
 - `voice_id` (required)
 
-### `elevenlabs.voices.update`
+### `fern.voices.update`
 
 `POST /v1/voices/{voice_id}/edit`
 
@@ -838,7 +838,7 @@ Edit voice
 - `labels`
 - `moderate_metadata`
 
-### `elevenlabs.voices.search`
+### `fern.voices.search`
 
 `GET /v2/voices`
 
@@ -867,7 +867,7 @@ List voices
 - `include_total_count`
 - `voice_ids`
 
-### `elevenlabs.voices.replicate_to_isolated_environment`
+### `fern.voices.replicate_to_isolated_environment`
 
 `POST /v1/voices/{voice_id}/replicate-to-isolated-environment`
 
@@ -879,7 +879,7 @@ Replicate Voice To Isolated Environment
 - `target_workspace_id` (required)
 - `preserve_voice_id`
 
-### `elevenlabs.voices.share`
+### `fern.voices.share`
 
 `POST /v1/voices/add/{public_user_id}/{voice_id}`
 
@@ -892,7 +892,7 @@ Add shared voice
 - `new_name` (required)
 - `bookmarked`
 
-### `elevenlabs.voices.find_similar_voices`
+### `fern.voices.find_similar_voices`
 
 `POST /v1/similar-voices`
 
@@ -912,7 +912,7 @@ List similar voices
 - `similarity_threshold`
 - `top_k`
 
-### `elevenlabs.voices.get_shared`
+### `fern.voices.get_shared`
 
 `GET /v1/shared-voices`
 
@@ -941,7 +941,7 @@ Get shared voices
 
 ## Voices Ivc
 
-### `elevenlabs.voices.ivc.create`
+### `fern.voices.ivc.create`
 
 `POST /v1/voices/add`
 
@@ -957,7 +957,7 @@ Create voice clone
 
 ## Studio
 
-### `elevenlabs.studio.create_podcast`
+### `fern.studio.create_podcast`
 
 `POST /v1/studio/podcasts`
 
@@ -981,7 +981,7 @@ Create Podcast
 
 ## Studio Projects PronunciationDictionaries
 
-### `elevenlabs.studio.projects.pronunciation_dictionaries.create`
+### `fern.studio.projects.pronunciation_dictionaries.create`
 
 `POST /v1/studio/projects/{project_id}/pronunciation-dictionaries`
 
@@ -993,7 +993,7 @@ Create Pronunciation Dictionaries
 - `pronunciation_dictionary_locators` (required)
 - `invalidate_affected_text`
 
-### `elevenlabs.studio.projects.pronunciation_dictionaries.create_from_file`
+### `fern.studio.projects.pronunciation_dictionaries.create_from_file`
 
 `POST /v1/pronunciation-dictionaries/add-from-file`
 
@@ -1006,7 +1006,7 @@ Create a pronunciation dictionary from a file
 - `description`
 - `workspace_access`
 
-### `elevenlabs.studio.projects.pronunciation_dictionaries.create_from_rules`
+### `fern.studio.projects.pronunciation_dictionaries.create_from_rules`
 
 `POST /v1/pronunciation-dictionaries/add-from-rules`
 
@@ -1019,7 +1019,7 @@ Create a pronunciation dictionary from rules
 - `description`
 - `workspace_access`
 
-### `elevenlabs.studio.projects.pronunciation_dictionaries.get`
+### `fern.studio.projects.pronunciation_dictionaries.get`
 
 `GET /v1/pronunciation-dictionaries/{pronunciation_dictionary_id}`
 
@@ -1029,7 +1029,7 @@ Get pronunciation dictionary
 
 - `pronunciation_dictionary_id` (required)
 
-### `elevenlabs.studio.projects.pronunciation_dictionaries.update`
+### `fern.studio.projects.pronunciation_dictionaries.update`
 
 `PATCH /v1/pronunciation-dictionaries/{pronunciation_dictionary_id}`
 
@@ -1041,7 +1041,7 @@ Update Pronunciation Dictionary
 - `archived`
 - `name`
 
-### `elevenlabs.studio.projects.pronunciation_dictionaries.download`
+### `fern.studio.projects.pronunciation_dictionaries.download`
 
 `GET /v1/pronunciation-dictionaries/{dictionary_id}/{version_id}/download`
 
@@ -1054,7 +1054,7 @@ Returns a lazy, single-use Enumerator of the response body as binary chunks. The
 - `dictionary_id` (required)
 - `version_id` (required)
 
-### `elevenlabs.studio.projects.pronunciation_dictionaries.list`
+### `fern.studio.projects.pronunciation_dictionaries.list`
 
 `GET /v1/pronunciation-dictionaries`
 
@@ -1070,13 +1070,13 @@ List pronunciation dictionaries
 
 ## Studio Projects
 
-### `elevenlabs.studio.projects.list`
+### `fern.studio.projects.list`
 
 `GET /v1/studio/projects`
 
 List Studio Projects
 
-### `elevenlabs.studio.projects.create`
+### `fern.studio.projects.create`
 
 `POST /v1/studio/projects`
 
@@ -1114,7 +1114,7 @@ Create Studio Project
 - `voice_settings`
 - `create_publishing_read`
 
-### `elevenlabs.studio.projects.get`
+### `fern.studio.projects.get`
 
 `GET /v1/studio/projects/{project_id}`
 
@@ -1125,7 +1125,7 @@ Get Studio Project
 - `project_id` (required)
 - `share_id`
 
-### `elevenlabs.studio.projects.update`
+### `fern.studio.projects.update`
 
 `POST /v1/studio/projects/{project_id}`
 
@@ -1142,7 +1142,7 @@ Update Studio Project
 - `isbn_number`
 - `volume_normalization`
 
-### `elevenlabs.studio.projects.delete`
+### `fern.studio.projects.delete`
 
 `DELETE /v1/studio/projects/{project_id}`
 
@@ -1152,7 +1152,7 @@ Delete Studio Project
 
 - `project_id` (required)
 
-### `elevenlabs.studio.projects.convert`
+### `fern.studio.projects.convert`
 
 `POST /v1/studio/projects/{project_id}/convert`
 
@@ -1162,7 +1162,7 @@ Convert Studio Project
 
 - `project_id` (required)
 
-### `elevenlabs.studio.projects.get_muted_tracks`
+### `fern.studio.projects.get_muted_tracks`
 
 `GET /v1/studio/projects/{project_id}/muted-tracks`
 
@@ -1174,7 +1174,7 @@ Get Project Muted Tracks
 
 ## Studio Projects Content
 
-### `elevenlabs.studio.projects.content.update`
+### `fern.studio.projects.content.update`
 
 `POST /v1/studio/projects/{project_id}/content`
 
@@ -1190,7 +1190,7 @@ Update Studio Project Content
 
 ## Studio Projects Snapshots
 
-### `elevenlabs.studio.projects.snapshots.list`
+### `fern.studio.projects.snapshots.list`
 
 `GET /v1/studio/projects/{project_id}/snapshots`
 
@@ -1200,7 +1200,7 @@ List Studio Project Snapshots
 
 - `project_id` (required)
 
-### `elevenlabs.studio.projects.snapshots.get`
+### `fern.studio.projects.snapshots.get`
 
 `GET /v1/studio/projects/{project_id}/snapshots/{project_snapshot_id}`
 
@@ -1211,7 +1211,7 @@ Get Project Snapshot
 - `project_id` (required)
 - `project_snapshot_id` (required)
 
-### `elevenlabs.studio.projects.snapshots.stream`
+### `fern.studio.projects.snapshots.stream`
 
 `POST /v1/studio/projects/{project_id}/snapshots/{project_snapshot_id}/stream`
 
@@ -1225,7 +1225,7 @@ Returns a lazy, single-use Enumerator of the response body as binary chunks. The
 - `project_snapshot_id` (required)
 - `convert_to_mpeg`
 
-### `elevenlabs.studio.projects.snapshots.stream_archive`
+### `fern.studio.projects.snapshots.stream_archive`
 
 `POST /v1/studio/projects/{project_id}/snapshots/{project_snapshot_id}/archive`
 
@@ -1238,7 +1238,7 @@ Returns a lazy, single-use Enumerator of the response body as binary chunks. The
 - `project_id` (required)
 - `project_snapshot_id` (required)
 
-### `elevenlabs.studio.projects.snapshots.list`
+### `fern.studio.projects.snapshots.list`
 
 `GET /v1/studio/projects/{project_id}/chapters/{chapter_id}/snapshots`
 
@@ -1249,7 +1249,7 @@ List Chapter Snapshots
 - `project_id` (required)
 - `chapter_id` (required)
 
-### `elevenlabs.studio.projects.snapshots.get`
+### `fern.studio.projects.snapshots.get`
 
 `GET /v1/studio/projects/{project_id}/chapters/{chapter_id}/snapshots/{chapter_snapshot_id}`
 
@@ -1261,7 +1261,7 @@ Get Chapter Snapshot
 - `chapter_id` (required)
 - `chapter_snapshot_id` (required)
 
-### `elevenlabs.studio.projects.snapshots.stream`
+### `fern.studio.projects.snapshots.stream`
 
 `POST /v1/studio/projects/{project_id}/chapters/{chapter_id}/snapshots/{chapter_snapshot_id}/stream`
 
@@ -1278,7 +1278,7 @@ Returns a lazy, single-use Enumerator of the response body as binary chunks. The
 
 ## Studio Projects Chapters
 
-### `elevenlabs.studio.projects.chapters.list`
+### `fern.studio.projects.chapters.list`
 
 `GET /v1/studio/projects/{project_id}/chapters`
 
@@ -1288,7 +1288,7 @@ List Chapters
 
 - `project_id` (required)
 
-### `elevenlabs.studio.projects.chapters.create`
+### `fern.studio.projects.chapters.create`
 
 `POST /v1/studio/projects/{project_id}/chapters`
 
@@ -1300,7 +1300,7 @@ Create Chapter
 - `name` (required)
 - `from_url`
 
-### `elevenlabs.studio.projects.chapters.get`
+### `fern.studio.projects.chapters.get`
 
 `GET /v1/studio/projects/{project_id}/chapters/{chapter_id}`
 
@@ -1311,7 +1311,7 @@ Get Chapter
 - `project_id` (required)
 - `chapter_id` (required)
 
-### `elevenlabs.studio.projects.chapters.update`
+### `fern.studio.projects.chapters.update`
 
 `POST /v1/studio/projects/{project_id}/chapters/{chapter_id}`
 
@@ -1324,7 +1324,7 @@ Update Chapter
 - `name`
 - `content`
 
-### `elevenlabs.studio.projects.chapters.delete`
+### `fern.studio.projects.chapters.delete`
 
 `DELETE /v1/studio/projects/{project_id}/chapters/{chapter_id}`
 
@@ -1335,7 +1335,7 @@ Delete Chapter
 - `project_id` (required)
 - `chapter_id` (required)
 
-### `elevenlabs.studio.projects.chapters.convert`
+### `fern.studio.projects.chapters.convert`
 
 `POST /v1/studio/projects/{project_id}/chapters/{chapter_id}/convert`
 
@@ -1348,7 +1348,7 @@ Convert Chapter
 
 ## AudioNative
 
-### `elevenlabs.audio_native.create`
+### `fern.audio_native.create`
 
 `POST /v1/audio-native`
 
@@ -1371,7 +1371,7 @@ Create audio native project
 - `apply_text_normalization`
 - `pronunciation_dictionary_locators`
 
-### `elevenlabs.audio_native.get_settings`
+### `fern.audio_native.get_settings`
 
 `GET /v1/audio-native/{project_id}/settings`
 
@@ -1381,7 +1381,7 @@ Get Audio Native Project Settings
 
 - `project_id` (required)
 
-### `elevenlabs.audio_native.update`
+### `fern.audio_native.update`
 
 `POST /v1/audio-native/{project_id}/content`
 
@@ -1394,7 +1394,7 @@ Update audio native project
 - `auto_convert`
 - `auto_publish`
 
-### `elevenlabs.audio_native.update_content_from_url`
+### `fern.audio_native.update_content_from_url`
 
 `POST /v1/audio-native/content`
 
@@ -1408,7 +1408,7 @@ Update Audio-Native Content From Url
 
 ## Dubbing Project
 
-### `elevenlabs.dubbing.project.list`
+### `fern.dubbing.project.list`
 
 `GET /v1/dubbing/project`
 
@@ -1421,7 +1421,7 @@ List Dubbing Projects
 - `status`
 - `sort_direction`
 
-### `elevenlabs.dubbing.project.create`
+### `fern.dubbing.project.create`
 
 `POST /v1/dubbing/project`
 
@@ -1439,7 +1439,7 @@ Create Dubbing Project
 - `target_language`
 - `transcript`
 
-### `elevenlabs.dubbing.project.get`
+### `fern.dubbing.project.get`
 
 `GET /v1/dubbing/project/{project_id}`
 
@@ -1449,7 +1449,7 @@ Get Dubbing Project
 
 - `project_id` (required)
 
-### `elevenlabs.dubbing.project.delete`
+### `fern.dubbing.project.delete`
 
 `DELETE /v1/dubbing/project/{project_id}`
 
@@ -1461,7 +1461,7 @@ Delete Dubbing Project
 
 ## Dubbing Project Language
 
-### `elevenlabs.dubbing.project.language.list`
+### `fern.dubbing.project.language.list`
 
 `GET /v1/dubbing/project/{project_id}/language`
 
@@ -1474,7 +1474,7 @@ List Dubbing Language Targets
 - `page_size`
 - `status`
 
-### `elevenlabs.dubbing.project.language.create`
+### `fern.dubbing.project.language.create`
 
 `POST /v1/dubbing/project/{project_id}/language`
 
@@ -1487,7 +1487,7 @@ Create Dubbing Language Target
 - `voice_settings`
 - `translations`
 
-### `elevenlabs.dubbing.project.language.get`
+### `fern.dubbing.project.language.get`
 
 `GET /v1/dubbing/project/{project_id}/language/{language_id}`
 
@@ -1498,7 +1498,7 @@ Get Dubbing Language Target
 - `project_id` (required)
 - `language_id` (required)
 
-### `elevenlabs.dubbing.project.language.delete`
+### `fern.dubbing.project.language.delete`
 
 `DELETE /v1/dubbing/project/{project_id}/language/{language_id}`
 
@@ -1511,7 +1511,7 @@ Delete Dubbing Language Target
 
 ## Dubbing Project Transcript
 
-### `elevenlabs.dubbing.project.transcript.get`
+### `fern.dubbing.project.transcript.get`
 
 `GET /v1/dubbing/project/{project_id}/transcript`
 
@@ -1521,7 +1521,7 @@ Get Dubbing Transcript
 
 - `project_id` (required)
 
-### `elevenlabs.dubbing.project.transcript.update_segment`
+### `fern.dubbing.project.transcript.update_segment`
 
 `PATCH /v1/dubbing/project/{project_id}/transcript/segment/{segment_id}`
 
@@ -1536,7 +1536,7 @@ Update Dubbing Transcript Segment
 - `start_s`
 - `end_s`
 
-### `elevenlabs.dubbing.project.transcript.delete_segment`
+### `fern.dubbing.project.transcript.delete_segment`
 
 `DELETE /v1/dubbing/project/{project_id}/transcript/segment/{segment_id}`
 
@@ -1547,7 +1547,7 @@ Delete Dubbing Transcript Segment
 - `project_id` (required)
 - `segment_id` (required)
 
-### `elevenlabs.dubbing.project.transcript.update_segments`
+### `fern.dubbing.project.transcript.update_segments`
 
 `PATCH /v1/dubbing/project/{project_id}/transcript/segments`
 
@@ -1558,7 +1558,7 @@ Update Dubbing Transcript Segments
 - `project_id` (required)
 - `segments` (required)
 
-### `elevenlabs.dubbing.project.transcript.create_segment`
+### `fern.dubbing.project.transcript.create_segment`
 
 `POST /v1/dubbing/project/{project_id}/transcript/segment`
 
@@ -1572,7 +1572,7 @@ Add Dubbing Transcript Segment
 - `start_s` (required)
 - `end_s` (required)
 
-### `elevenlabs.dubbing.project.transcript.get`
+### `fern.dubbing.project.transcript.get`
 
 `GET /v1/dubbing/project/{project_id}/language/{language_id}/transcript`
 
@@ -1583,7 +1583,7 @@ Get Dubbing Target Transcript
 - `project_id` (required)
 - `language_id` (required)
 
-### `elevenlabs.dubbing.project.transcript.update_segment`
+### `fern.dubbing.project.transcript.update_segment`
 
 `PATCH /v1/dubbing/project/{project_id}/language/{language_id}/transcript/segment/{segment_id}`
 
@@ -1596,7 +1596,7 @@ Update Dubbing Target Transcript Segment
 - `segment_id` (required)
 - `translation`
 
-### `elevenlabs.dubbing.project.transcript.update_segments`
+### `fern.dubbing.project.transcript.update_segments`
 
 `PATCH /v1/dubbing/project/{project_id}/language/{language_id}/transcript/segments`
 
@@ -1608,7 +1608,7 @@ Update Dubbing Target Transcript Segments
 - `language_id` (required)
 - `segments` (required)
 
-### `elevenlabs.dubbing.project.transcript.regenerate`
+### `fern.dubbing.project.transcript.regenerate`
 
 `POST /v1/dubbing/project/{project_id}/language/{language_id}/transcript/regenerate`
 
@@ -1621,7 +1621,7 @@ Regenerate Dubbing Target
 
 ## Dubbing
 
-### `elevenlabs.dubbing.list`
+### `fern.dubbing.list`
 
 `GET /v1/dubbing`
 
@@ -1640,7 +1640,7 @@ List Dubs
 - `order_by`
 - `order_direction`
 
-### `elevenlabs.dubbing.create`
+### `fern.dubbing.create`
 
 `POST /v1/dubbing`
 
@@ -1669,7 +1669,7 @@ Dub a video or audio file
 - `mode`
 - `csv_fps`
 
-### `elevenlabs.dubbing.get`
+### `fern.dubbing.get`
 
 `GET /v1/dubbing/{dubbing_id}`
 
@@ -1679,7 +1679,7 @@ Get dubbing
 
 - `dubbing_id` (required)
 
-### `elevenlabs.dubbing.delete`
+### `fern.dubbing.delete`
 
 `DELETE /v1/dubbing/{dubbing_id}`
 
@@ -1691,7 +1691,7 @@ Delete dubbing
 
 ## Dubbing Transcripts
 
-### `elevenlabs.dubbing.transcripts.get`
+### `fern.dubbing.transcripts.get`
 
 `GET /v1/dubbing/{dubbing_id}/transcripts/{language_code}/format/{format_type}`
 
@@ -1703,7 +1703,7 @@ Retrieve A Transcript
 - `language_code` (required)
 - `format_type` (required)
 
-### `elevenlabs.dubbing.transcripts.get`
+### `fern.dubbing.transcripts.get`
 
 `GET /v1/speech-to-text/transcripts/{transcription_id}`
 
@@ -1713,7 +1713,7 @@ Get Transcript By Id
 
 - `transcription_id` (required)
 
-### `elevenlabs.dubbing.transcripts.delete`
+### `fern.dubbing.transcripts.delete`
 
 `DELETE /v1/speech-to-text/transcripts/{transcription_id}`
 
@@ -1725,7 +1725,7 @@ Delete Transcript By Id
 
 ## Models
 
-### `elevenlabs.models.list`
+### `fern.models.list`
 
 `GET /v1/models`
 
@@ -1733,7 +1733,7 @@ List models
 
 ## ContentProvenance
 
-### `elevenlabs.content_provenance.watermark`
+### `fern.content_provenance.watermark`
 
 `POST /v1/content-provenance/watermark`
 
@@ -1746,7 +1746,7 @@ Check Watermark
 
 ## PronunciationDictionaries Rules
 
-### `elevenlabs.pronunciation_dictionaries.rules.set`
+### `fern.pronunciation_dictionaries.rules.set`
 
 `POST /v1/pronunciation-dictionaries/{pronunciation_dictionary_id}/set-rules`
 
@@ -1757,7 +1757,7 @@ Set pronunciation dictionary rules
 - `pronunciation_dictionary_id` (required)
 - `rules` (required)
 
-### `elevenlabs.pronunciation_dictionaries.rules.add`
+### `fern.pronunciation_dictionaries.rules.add`
 
 `POST /v1/pronunciation-dictionaries/{pronunciation_dictionary_id}/add-rules`
 
@@ -1768,7 +1768,7 @@ Add pronunciation dictionary rules
 - `pronunciation_dictionary_id` (required)
 - `rules` (required)
 
-### `elevenlabs.pronunciation_dictionaries.rules.remove`
+### `fern.pronunciation_dictionaries.rules.remove`
 
 `POST /v1/pronunciation-dictionaries/{pronunciation_dictionary_id}/remove-rules`
 
@@ -1779,7 +1779,7 @@ Remove pronunciation dictionary rules
 - `pronunciation_dictionary_id` (required)
 - `rule_strings` (required)
 
-### `elevenlabs.pronunciation_dictionaries.rules.create`
+### `fern.pronunciation_dictionaries.rules.create`
 
 `POST /v1/reception/customer-facing-agents/{agent_id}/rules`
 
@@ -1793,7 +1793,7 @@ Add Rule
 - `description` (required)
 - `priority`
 
-### `elevenlabs.pronunciation_dictionaries.rules.update`
+### `fern.pronunciation_dictionaries.rules.update`
 
 `PUT /v1/reception/customer-facing-agents/{agent_id}/rules/{rule_id}`
 
@@ -1808,7 +1808,7 @@ Update Rule
 - `description` (required)
 - `priority`
 
-### `elevenlabs.pronunciation_dictionaries.rules.delete`
+### `fern.pronunciation_dictionaries.rules.delete`
 
 `DELETE /v1/reception/customer-facing-agents/{agent_id}/rules/{rule_id}`
 
@@ -1822,7 +1822,7 @@ Delete Rule
 
 ## Workspaces APIKeys
 
-### `elevenlabs.workspaces.api_keys.disable`
+### `fern.workspaces.api_keys.disable`
 
 `POST /v1/workspaces/api-keys/disable`
 
@@ -1832,7 +1832,7 @@ Disable API key
 
 - `api_key_name` (required)
 
-### `elevenlabs.workspaces.api_keys.list`
+### `fern.workspaces.api_keys.list`
 
 `GET /v1/service-accounts/{service_account_user_id}/api-keys`
 
@@ -1842,7 +1842,7 @@ Get API keys
 
 - `service_account_user_id` (required)
 
-### `elevenlabs.workspaces.api_keys.create`
+### `fern.workspaces.api_keys.create`
 
 `POST /v1/service-accounts/{service_account_user_id}/api-keys`
 
@@ -1861,7 +1861,7 @@ Create API key
 - `music_concurrency_limit`
 - `expires_at_unix`
 
-### `elevenlabs.workspaces.api_keys.update`
+### `fern.workspaces.api_keys.update`
 
 `PATCH /v1/service-accounts/{service_account_user_id}/api-keys/{api_key_id}`
 
@@ -1882,7 +1882,7 @@ Update API key
 - `music_concurrency_limit`
 - `expires_at_unix`
 
-### `elevenlabs.workspaces.api_keys.delete`
+### `fern.workspaces.api_keys.delete`
 
 `DELETE /v1/service-accounts/{service_account_user_id}/api-keys/{api_key_id}`
 
@@ -1893,7 +1893,7 @@ Delete API key
 - `service_account_user_id` (required)
 - `api_key_id` (required)
 
-### `elevenlabs.workspaces.api_keys.disable`
+### `fern.workspaces.api_keys.disable`
 
 `POST /v1/service-accounts/{service_account_user_id}/api-keys/{api_key_id}/disable`
 
@@ -1906,7 +1906,7 @@ Disable Service Account Api Key
 
 ## Workspace
 
-### `elevenlabs.workspace.set_third_party_disabling_policy`
+### `fern.workspace.set_third_party_disabling_policy`
 
 `POST /v1/workspaces/api-keys/third-party-disabling`
 
@@ -1918,7 +1918,7 @@ Set Workspace Third-Party Disabling Policy
 
 ## Workspace AuditLogs
 
-### `elevenlabs.workspace.audit_logs.list`
+### `fern.workspace.audit_logs.list`
 
 `GET /v1/workspace/audit-logs`
 
@@ -1936,19 +1936,19 @@ Get Workspace Audit Logs
 
 ## Workspace AuthConnections
 
-### `elevenlabs.workspace.auth_connections.list`
+### `fern.workspace.auth_connections.list`
 
 `GET /v1/workspace/auth-connections`
 
 Get Workspace Auth Connections
 
-### `elevenlabs.workspace.auth_connections.create`
+### `fern.workspace.auth_connections.create`
 
 `POST /v1/workspace/auth-connections`
 
 Create Workspace Auth Connection
 
-### `elevenlabs.workspace.auth_connections.update`
+### `fern.workspace.auth_connections.update`
 
 `PATCH /v1/workspace/auth-connections/{auth_connection_id}`
 
@@ -1958,7 +1958,7 @@ Update Workspace Auth Connection
 
 - `auth_connection_id` (required)
 
-### `elevenlabs.workspace.auth_connections.delete`
+### `fern.workspace.auth_connections.delete`
 
 `DELETE /v1/workspace/auth-connections/{auth_connection_id}`
 
@@ -1970,13 +1970,13 @@ Delete Workspace Auth Connection
 
 ## ServiceAccounts
 
-### `elevenlabs.service_accounts.list`
+### `fern.service_accounts.list`
 
 `GET /v1/service-accounts`
 
 Get service accounts
 
-### `elevenlabs.service_accounts.create`
+### `fern.service_accounts.create`
 
 `POST /v1/service-accounts`
 
@@ -1989,13 +1989,13 @@ Create Service Account
 
 ## Workspace Groups
 
-### `elevenlabs.workspace.groups.list`
+### `fern.workspace.groups.list`
 
 `GET /v1/workspace/groups`
 
 List workspace groups
 
-### `elevenlabs.workspace.groups.search`
+### `fern.workspace.groups.search`
 
 `GET /v1/workspace/groups/search`
 
@@ -2005,9 +2005,20 @@ Search user group
 
 - `name` (required)
 
+### `fern.workspace.groups.update_usage_limit`
+
+`PUT /v1/workspace/groups/{group_id}/usage-limit`
+
+Update Billing Group Usage Limit
+
+**Parameters:**
+
+- `group_id` (required)
+- `usage_limit` (required)
+
 ## Workspace Groups Members
 
-### `elevenlabs.workspace.groups.members.remove`
+### `fern.workspace.groups.members.remove`
 
 `POST /v1/workspace/groups/{group_id}/members/remove`
 
@@ -2018,7 +2029,7 @@ Remove member from user group
 - `group_id` (required)
 - `email` (required)
 
-### `elevenlabs.workspace.groups.members.add`
+### `fern.workspace.groups.members.add`
 
 `POST /v1/workspace/groups/{group_id}/members`
 
@@ -2029,13 +2040,13 @@ Add member to user group
 - `group_id` (required)
 - `email` (required)
 
-### `elevenlabs.workspace.groups.members.list`
+### `fern.workspace.groups.members.list`
 
 `GET /v1/workspace/members`
 
 Get Workspace Members
 
-### `elevenlabs.workspace.groups.members.update`
+### `fern.workspace.groups.members.update`
 
 `POST /v1/workspace/members`
 
@@ -2049,7 +2060,17 @@ Update member
 - `workspace_seat_type`
 - `allow_downgrade_to_basic_seat`
 
-### `elevenlabs.workspace.groups.members.update_usage_limit`
+### `fern.workspace.groups.members.get_usage_limit`
+
+`GET /v1/workspace/members/{user_id}/usage-limit`
+
+Get Member Usage Limit
+
+**Parameters:**
+
+- `user_id` (required)
+
+### `fern.workspace.groups.members.update_usage_limit`
 
 `PUT /v1/workspace/members/{user_id}/usage-limit`
 
@@ -2060,7 +2081,7 @@ Update Member Usage Limit
 - `user_id` (required)
 - `usage_limit` (required)
 
-### `elevenlabs.workspace.groups.members.list`
+### `fern.workspace.groups.members.list`
 
 `GET /v1/reception/team/members`
 
@@ -2070,7 +2091,7 @@ Get Team Members
 
 - `xi_workspace_id` (required)
 
-### `elevenlabs.workspace.groups.members.update_role`
+### `fern.workspace.groups.members.update_role`
 
 `PATCH /v1/reception/team/members/{user_id}`
 
@@ -2082,7 +2103,7 @@ Update Team Member Role
 - `xi_workspace_id` (required)
 - `role` (required)
 
-### `elevenlabs.workspace.groups.members.remove`
+### `fern.workspace.groups.members.remove`
 
 `DELETE /v1/reception/team/members/{user_id}`
 
@@ -2095,7 +2116,7 @@ Remove Team Member
 
 ## Workspace Invites
 
-### `elevenlabs.workspace.invites.create`
+### `fern.workspace.invites.create`
 
 `POST /v1/workspace/invites/add`
 
@@ -2109,7 +2130,7 @@ Invite user
 - `group_ids`
 - `usage_limit`
 
-### `elevenlabs.workspace.invites.create_batch`
+### `fern.workspace.invites.create_batch`
 
 `POST /v1/workspace/invites/add-bulk`
 
@@ -2122,7 +2143,7 @@ Invite Multiple Users
 - `group_ids`
 - `usage_limit`
 
-### `elevenlabs.workspace.invites.delete`
+### `fern.workspace.invites.delete`
 
 `DELETE /v1/workspace/invites`
 
@@ -2132,7 +2153,7 @@ Delete invite
 
 - `email` (required)
 
-### `elevenlabs.workspace.invites.list`
+### `fern.workspace.invites.list`
 
 `GET /v1/reception/team/invites`
 
@@ -2142,7 +2163,7 @@ Get Pending Team Invites
 
 - `xi_workspace_id` (required)
 
-### `elevenlabs.workspace.invites.create`
+### `fern.workspace.invites.create`
 
 `POST /v1/reception/team/invites`
 
@@ -2154,7 +2175,7 @@ Invite Team Member
 - `email` (required)
 - `role`
 
-### `elevenlabs.workspace.invites.cancel`
+### `fern.workspace.invites.cancel`
 
 `DELETE /v1/reception/team/invites`
 
@@ -2167,7 +2188,7 @@ Cancel Team Invite
 
 ## Workspace Resources
 
-### `elevenlabs.workspace.resources.get`
+### `fern.workspace.resources.get`
 
 `GET /v1/workspace/resources/{resource_id}`
 
@@ -2178,7 +2199,7 @@ Get Resource
 - `resource_id` (required)
 - `resource_type` (required)
 
-### `elevenlabs.workspace.resources.share`
+### `fern.workspace.resources.share`
 
 `POST /v1/workspace/resources/{resource_id}/share`
 
@@ -2193,7 +2214,7 @@ Share Workspace Resource
 - `group_id`
 - `workspace_api_key_id`
 
-### `elevenlabs.workspace.resources.unshare`
+### `fern.workspace.resources.unshare`
 
 `POST /v1/workspace/resources/{resource_id}/unshare`
 
@@ -2209,7 +2230,7 @@ Unshare Workspace Resource
 
 ## Webhooks
 
-### `elevenlabs.webhooks.list`
+### `fern.webhooks.list`
 
 `GET /v1/workspace/webhooks`
 
@@ -2219,7 +2240,7 @@ List Workspace Webhooks
 
 - `include_usages`
 
-### `elevenlabs.webhooks.create`
+### `fern.webhooks.create`
 
 `POST /v1/workspace/webhooks`
 
@@ -2229,7 +2250,7 @@ Create Workspace Webhook
 
 - `settings` (required)
 
-### `elevenlabs.webhooks.update`
+### `fern.webhooks.update`
 
 `PATCH /v1/workspace/webhooks/{webhook_id}`
 
@@ -2245,7 +2266,7 @@ Update Workspace Webhook
 - `events`
 - `log_redacted_fields`
 
-### `elevenlabs.webhooks.delete`
+### `fern.webhooks.delete`
 
 `DELETE /v1/workspace/webhooks/{webhook_id}`
 
@@ -2255,7 +2276,7 @@ Delete Workspace Webhook
 
 - `webhook_id` (required)
 
-### `elevenlabs.webhooks.test`
+### `fern.webhooks.test`
 
 `POST /v1/workspace/webhooks/{webhook_id}/test`
 
@@ -2266,7 +2287,7 @@ Send Test Webhook Event
 - `webhook_id` (required)
 - `webhook_type` (required)
 
-### `elevenlabs.webhooks.redeliver`
+### `fern.webhooks.redeliver`
 
 `POST /v1/workspace/webhooks/{webhook_id}/deliveries/{delivery_id}/redeliver`
 
@@ -2279,7 +2300,7 @@ Redeliver Webhook Delivery
 
 ## Music
 
-### `elevenlabs.music.video_to_music`
+### `fern.music.video_to_music`
 
 `POST /v1/music/video-to-music`
 
@@ -2300,7 +2321,7 @@ Returns a lazy, single-use Enumerator of the response body as binary chunks. The
 - `use_audio_as_reference`
 - `sign_with_c2pa`
 
-### `elevenlabs.music.compose`
+### `fern.music.compose`
 
 `POST /v1/music`
 
@@ -2323,7 +2344,7 @@ Returns a lazy, single-use Enumerator of the response body as binary chunks. The
 - `store_for_inpainting`
 - `sign_with_c2pa`
 
-### `elevenlabs.music.compose_detailed`
+### `fern.music.compose_detailed`
 
 `POST /v1/music/detailed`
 
@@ -2348,7 +2369,7 @@ Returns a lazy, single-use Enumerator of the response body as binary chunks. The
 - `with_waveform_visual`
 - `sign_with_c2pa`
 
-### `elevenlabs.music.compose_detailed_stream`
+### `fern.music.compose_detailed_stream`
 
 `POST /v1/music/detailed/stream`
 
@@ -2369,7 +2390,7 @@ Stream Composed Music With A Detailed Response
 - `with_timestamps`
 - `with_waveform_visual`
 
-### `elevenlabs.music.stream`
+### `fern.music.stream`
 
 `POST /v1/music/stream`
 
@@ -2390,7 +2411,7 @@ Returns a lazy, single-use Enumerator of the response body as binary chunks. The
 - `finetune_id`
 - `store_for_inpainting`
 
-### `elevenlabs.music.upload`
+### `fern.music.upload`
 
 `POST /v1/music/upload`
 
@@ -2403,7 +2424,7 @@ Upload Music
 - `with_timestamps`
 - `with_waveform_visual`
 
-### `elevenlabs.music.separate_stems`
+### `fern.music.separate_stems`
 
 `POST /v1/music/stem-separation`
 
@@ -2421,7 +2442,7 @@ Returns a lazy, single-use Enumerator of the response body as binary chunks. The
 
 ## SpeechToText
 
-### `elevenlabs.speech_to_text.convert`
+### `fern.speech_to_text.convert`
 
 `POST /v1/speech-to-text`
 
@@ -2463,7 +2484,7 @@ Create transcript
 
 ## Tokens SingleUse
 
-### `elevenlabs.tokens.single_use.create`
+### `fern.tokens.single_use.create`
 
 `POST /v1/single-use-token/{token_type}`
 
@@ -2476,7 +2497,7 @@ Create Single Use Token
 
 ## ForcedAlignment
 
-### `elevenlabs.forced_alignment.create`
+### `fern.forced_alignment.create`
 
 `POST /v1/forced-alignment`
 
@@ -2489,7 +2510,7 @@ Create Forced Alignment
 
 ## Agents Conversations
 
-### `elevenlabs.agents.conversations.get_signed_url`
+### `fern.agents.conversations.get_signed_url`
 
 `GET /v1/convai/conversation/get-signed-url`
 
@@ -2504,7 +2525,7 @@ Get Signed Url
 - `environment`
 - `debug_events_request`
 
-### `elevenlabs.agents.conversations.get_webrtc_token`
+### `fern.agents.conversations.get_webrtc_token`
 
 `GET /v1/convai/conversation/token`
 
@@ -2519,7 +2540,7 @@ Get a webrtc token to start a conversation with an agent that requires authoriza
 - `environment`
 - `debug_events_request`
 
-### `elevenlabs.agents.conversations.list`
+### `fern.agents.conversations.list`
 
 `GET /v1/convai/conversations`
 
@@ -2576,7 +2597,7 @@ List conversations
 - `custom_guardrail_names`
 - `sort_direction`
 
-### `elevenlabs.agents.conversations.create`
+### `fern.agents.conversations.create`
 
 `POST /v1/convai/conversations`
 
@@ -2589,7 +2610,7 @@ Create Conversation
 - `user_id`
 - `dynamic_variables`
 
-### `elevenlabs.agents.conversations.resolve`
+### `fern.agents.conversations.resolve`
 
 `GET /v1/convai/conversations/resolve`
 
@@ -2600,7 +2621,7 @@ Resolve Conversation Reference
 - `agent_id` (required)
 - `reference` (required)
 
-### `elevenlabs.agents.conversations.get`
+### `fern.agents.conversations.get`
 
 `GET /v1/convai/conversations/{conversation_id}`
 
@@ -2611,7 +2632,7 @@ Get Conversation Details
 - `conversation_id` (required)
 - `format`
 
-### `elevenlabs.agents.conversations.delete`
+### `fern.agents.conversations.delete`
 
 `DELETE /v1/convai/conversations/{conversation_id}`
 
@@ -2621,7 +2642,7 @@ Delete Conversation
 
 - `conversation_id` (required)
 
-### `elevenlabs.agents.conversations.get_summary`
+### `fern.agents.conversations.get_summary`
 
 `GET /v1/convai/conversations/{conversation_id}/summary`
 
@@ -2632,7 +2653,7 @@ Get Conversation Summary
 - `conversation_id` (required)
 - `max_messages`
 
-### `elevenlabs.agents.conversations.get_sip_messages`
+### `fern.agents.conversations.get_sip_messages`
 
 `GET /v1/convai/conversations/{conversation_id}/sip-messages`
 
@@ -2644,7 +2665,7 @@ Get Sip Messages For A Conversation
 - `page_size`
 - `cursor`
 
-### `elevenlabs.agents.conversations.send_message`
+### `fern.agents.conversations.send_message`
 
 `POST /v1/convai/conversations/{conversation_id}/messages`
 
@@ -2656,7 +2677,7 @@ Send Conversation Message
 - `input` (required)
 - `background`
 
-### `elevenlabs.agents.conversations.send_message_stream`
+### `fern.agents.conversations.send_message_stream`
 
 `POST /v1/convai/conversations/{conversation_id}/messages/stream`
 
@@ -2667,7 +2688,7 @@ Send Conversation Message Stream
 - `conversation_id` (required)
 - `input` (required)
 
-### `elevenlabs.agents.conversations.get_turn`
+### `fern.agents.conversations.get_turn`
 
 `GET /v1/convai/conversations/{conversation_id}/turns/{turn_id}`
 
@@ -2678,7 +2699,7 @@ Get Conversation Turn
 - `conversation_id` (required)
 - `turn_id` (required)
 
-### `elevenlabs.agents.conversations.stop_turn`
+### `fern.agents.conversations.stop_turn`
 
 `POST /v1/convai/conversations/{conversation_id}/stop`
 
@@ -2689,7 +2710,7 @@ Stop Conversation Turn
 - `conversation_id` (required)
 - `turn_id`
 
-### `elevenlabs.agents.conversations.stream_turn_events`
+### `fern.agents.conversations.stream_turn_events`
 
 `GET /v1/convai/conversations/{conversation_id}/turns/{turn_id}/events`
 
@@ -2703,7 +2724,7 @@ Stream Conversation Turn Events
 
 ## Agents Twilio
 
-### `elevenlabs.agents.twilio.outbound_call`
+### `fern.agents.twilio.outbound_call`
 
 `POST /v1/convai/twilio/outbound-call`
 
@@ -2718,7 +2739,7 @@ Handle An Outbound Call Via Twilio
 - `call_recording_enabled`
 - `telephony_call_config`
 
-### `elevenlabs.agents.twilio.register_call`
+### `fern.agents.twilio.register_call`
 
 `POST /v1/convai/twilio/register-call`
 
@@ -2734,7 +2755,7 @@ Register A Twilio Call And Return Twiml
 
 ## Agents Exotel
 
-### `elevenlabs.agents.exotel.outbound_call`
+### `fern.agents.exotel.outbound_call`
 
 `POST /v1/convai/exotel/outbound-call`
 
@@ -2750,7 +2771,7 @@ Handle An Outbound Call Via Exotel
 
 ## Agents Whatsapp
 
-### `elevenlabs.agents.whatsapp.outbound_call`
+### `fern.agents.whatsapp.outbound_call`
 
 `POST /v1/convai/whatsapp/outbound-call`
 
@@ -2765,7 +2786,7 @@ Make An Outbound Call Via Whatsapp
 - `agent_id` (required)
 - `conversation_initiation_client_data`
 
-### `elevenlabs.agents.whatsapp.outbound_message`
+### `fern.agents.whatsapp.outbound_message`
 
 `POST /v1/convai/whatsapp/outbound-message`
 
@@ -2783,7 +2804,7 @@ Send An Outbound Message Via Whatsapp
 
 ## Agents
 
-### `elevenlabs.agents.create`
+### `fern.agents.create`
 
 `POST /v1/convai/agents/create`
 
@@ -2798,7 +2819,7 @@ Create agent
 - `name`
 - `tags`
 
-### `elevenlabs.agents.get`
+### `fern.agents.get`
 
 `GET /v1/convai/agents/{agent_id}`
 
@@ -2811,7 +2832,7 @@ Get agent
 - `branch_id`
 - `include_procedure_generated_workflow_elements`
 
-### `elevenlabs.agents.update`
+### `fern.agents.update`
 
 `PATCH /v1/convai/agents/{agent_id}`
 
@@ -2831,7 +2852,7 @@ Update agent
 - `version_description`
 - `procedures`
 
-### `elevenlabs.agents.delete`
+### `fern.agents.delete`
 
 `DELETE /v1/convai/agents/{agent_id}`
 
@@ -2842,7 +2863,7 @@ Delete agent
 - `agent_id` (required)
 - `force`
 
-### `elevenlabs.agents.list`
+### `fern.agents.list`
 
 `GET /v1/convai/agents`
 
@@ -2860,7 +2881,7 @@ List Agents
 - `sort_by`
 - `cursor`
 
-### `elevenlabs.agents.duplicate`
+### `fern.agents.duplicate`
 
 `POST /v1/convai/agents/{agent_id}/duplicate`
 
@@ -2871,7 +2892,7 @@ Duplicate Agent
 - `agent_id` (required)
 - `name`
 
-### `elevenlabs.agents.run_tests`
+### `fern.agents.run_tests`
 
 `POST /v1/convai/agents/{agent_id}/run-tests`
 
@@ -2886,13 +2907,13 @@ Run Tests On The Agent
 - `branch_id`
 - `repeat_count`
 
-### `elevenlabs.agents.rag_index_overview`
+### `fern.agents.rag_index_overview`
 
 `GET /v1/convai/knowledge-base/rag-index`
 
 Get Rag Index Overview.
 
-### `elevenlabs.agents.get_document_rag_indexes`
+### `fern.agents.get_document_rag_indexes`
 
 `GET /v1/convai/knowledge-base/{documentation_id}/rag-index`
 
@@ -2902,7 +2923,7 @@ Get Rag Indexes Of The Specified Knowledgebase Document.
 
 - `documentation_id` (required)
 
-### `elevenlabs.agents.delete_document_rag_index`
+### `fern.agents.delete_document_rag_index`
 
 `DELETE /v1/convai/knowledge-base/{documentation_id}/rag-index/{rag_index_id}`
 
@@ -2915,7 +2936,7 @@ Delete Rag Index.
 
 ## Agents Summaries
 
-### `elevenlabs.agents.summaries.get`
+### `fern.agents.summaries.get`
 
 `GET /v1/convai/agents/summaries`
 
@@ -2925,7 +2946,7 @@ Get Agent Summaries
 
 - `agent_ids` (required)
 
-### `elevenlabs.agents.summaries.get`
+### `fern.agents.summaries.get`
 
 `GET /v1/convai/knowledge-base/summaries`
 
@@ -2937,7 +2958,7 @@ Get Knowledge Base Summaries By Ids
 
 ## Agents Subagents
 
-### `elevenlabs.agents.subagents.get_dependents`
+### `fern.agents.subagents.get_dependents`
 
 `GET /v1/convai/agents/{agent_id}/subagent-dependents`
 
@@ -2951,7 +2972,7 @@ Get Agent Subagent Dependents
 
 ## Agents Widget
 
-### `elevenlabs.agents.widget.get`
+### `fern.agents.widget.get`
 
 `GET /v1/convai/agents/{agent_id}/widget`
 
@@ -2964,7 +2985,7 @@ Get Agent Widget Config
 
 ## Agents Link
 
-### `elevenlabs.agents.link.get`
+### `fern.agents.link.get`
 
 `GET /v1/convai/agents/{agent_id}/link`
 
@@ -2976,7 +2997,7 @@ Get Shareable Agent Link
 
 ## Agents Widget Avatar
 
-### `elevenlabs.agents.widget.avatar.create`
+### `fern.agents.widget.avatar.create`
 
 `POST /v1/convai/agents/{agent_id}/avatar`
 
@@ -2989,7 +3010,7 @@ Post Agent Avatar
 
 ## Agents HoldAudio
 
-### `elevenlabs.agents.hold_audio.create`
+### `fern.agents.hold_audio.create`
 
 `POST /v1/convai/agents/{agent_id}/hold-audio`
 
@@ -3000,7 +3021,7 @@ Post Agent Hold Audio
 - `agent_id` (required)
 - `hold_audio_file` (required)
 
-### `elevenlabs.agents.hold_audio.delete`
+### `fern.agents.hold_audio.delete`
 
 `DELETE /v1/convai/agents/{agent_id}/hold-audio`
 
@@ -3012,7 +3033,7 @@ Delete Agent Hold Audio
 
 ## Agents KnowledgeBase
 
-### `elevenlabs.agents.knowledge_base.size`
+### `fern.agents.knowledge_base.size`
 
 `GET /v1/convai/agent/{agent_id}/knowledge-base/size`
 
@@ -3022,7 +3043,7 @@ Returns The Size Of The Agent'S Knowledge Base
 
 - `agent_id` (required)
 
-### `elevenlabs.agents.knowledge_base.list`
+### `fern.agents.knowledge_base.list`
 
 `GET /v1/convai/knowledge-base`
 
@@ -3042,7 +3063,7 @@ Get Knowledge Base List
 - `sort_by`
 - `cursor`
 
-### `elevenlabs.agents.knowledge_base.get_or_create_rag_indexes`
+### `fern.agents.knowledge_base.get_or_create_rag_indexes`
 
 `POST /v1/convai/knowledge-base/rag-index`
 
@@ -3052,7 +3073,7 @@ Compute Rag Indexes In Batch
 
 - `items` (required)
 
-### `elevenlabs.agents.knowledge_base.search`
+### `fern.agents.knowledge_base.search`
 
 `GET /v1/convai/knowledge-base/search`
 
@@ -3067,7 +3088,7 @@ Search Knowledge Base Content
 
 ## Agents LlmUsage
 
-### `elevenlabs.agents.llm_usage.calculate_for_agent`
+### `fern.agents.llm_usage.calculate_for_agent`
 
 `POST /v1/convai/agent/{agent_id}/llm-usage/calculate`
 
@@ -3081,7 +3102,7 @@ Calculate Expected Llm Usage For An Agent
 - `rag_enabled`
 - `service_tier`
 
-### `elevenlabs.agents.llm_usage.calculate`
+### `fern.agents.llm_usage.calculate`
 
 `POST /v1/convai/llm-usage/calculate`
 
@@ -3096,13 +3117,13 @@ Calculate Expected Llm Usage
 
 ## Agents Tests
 
-### `elevenlabs.agents.tests.create`
+### `fern.agents.tests.create`
 
 `POST /v1/convai/agent-testing/create`
 
 Create Agent Response Test
 
-### `elevenlabs.agents.tests.move`
+### `fern.agents.tests.move`
 
 `POST /v1/convai/agent-testing/bulk-move`
 
@@ -3113,7 +3134,7 @@ Bulk Move Tests To Folder
 - `entity_ids` (required)
 - `move_to`
 
-### `elevenlabs.agents.tests.get`
+### `fern.agents.tests.get`
 
 `GET /v1/convai/agent-testing/{test_id}`
 
@@ -3123,7 +3144,7 @@ Get Agent Response Test By Id
 
 - `test_id` (required)
 
-### `elevenlabs.agents.tests.update`
+### `fern.agents.tests.update`
 
 `PUT /v1/convai/agent-testing/{test_id}`
 
@@ -3133,7 +3154,7 @@ Update Agent Response Test
 
 - `test_id` (required)
 
-### `elevenlabs.agents.tests.delete`
+### `fern.agents.tests.delete`
 
 `DELETE /v1/convai/agent-testing/{test_id}`
 
@@ -3143,7 +3164,7 @@ Delete Agent Response Test
 
 - `test_id` (required)
 
-### `elevenlabs.agents.tests.summaries`
+### `fern.agents.tests.summaries`
 
 `POST /v1/convai/agent-testing/summaries`
 
@@ -3153,7 +3174,7 @@ Get Agent Response Test Summaries By Ids
 
 - `test_ids` (required)
 
-### `elevenlabs.agents.tests.list`
+### `fern.agents.tests.list`
 
 `GET /v1/convai/agent-testing`
 
@@ -3173,7 +3194,7 @@ List Agent Response Tests
 
 ## Agents Tests Folders
 
-### `elevenlabs.agents.tests.folders.create`
+### `fern.agents.tests.folders.create`
 
 `POST /v1/convai/agent-testing/folders`
 
@@ -3184,7 +3205,7 @@ Create Agent Test Folder
 - `name` (required)
 - `parent_folder_id`
 
-### `elevenlabs.agents.tests.folders.get`
+### `fern.agents.tests.folders.get`
 
 `GET /v1/convai/agent-testing/folders/{folder_id}`
 
@@ -3194,7 +3215,7 @@ Get Agent Test Folder By Id
 
 - `folder_id` (required)
 
-### `elevenlabs.agents.tests.folders.update`
+### `fern.agents.tests.folders.update`
 
 `PATCH /v1/convai/agent-testing/folders/{folder_id}`
 
@@ -3205,7 +3226,7 @@ Update Agent Test Folder
 - `folder_id` (required)
 - `name` (required)
 
-### `elevenlabs.agents.tests.folders.delete`
+### `fern.agents.tests.folders.delete`
 
 `DELETE /v1/convai/agent-testing/folders/{folder_id}`
 
@@ -3218,7 +3239,7 @@ Delete Agent Test Folder
 
 ## Agents Tests Invocations
 
-### `elevenlabs.agents.tests.invocations.list`
+### `fern.agents.tests.invocations.list`
 
 `GET /v1/convai/test-invocations`
 
@@ -3237,7 +3258,7 @@ List Test Invocations
 - `search`
 - `cursor`
 
-### `elevenlabs.agents.tests.invocations.get`
+### `fern.agents.tests.invocations.get`
 
 `GET /v1/convai/test-invocations/{test_invocation_id}`
 
@@ -3247,7 +3268,7 @@ Get Test Invocation
 
 - `test_invocation_id` (required)
 
-### `elevenlabs.agents.tests.invocations.update`
+### `fern.agents.tests.invocations.update`
 
 `PATCH /v1/convai/test-invocations/{test_invocation_id}`
 
@@ -3258,7 +3279,7 @@ Update Test Invocation
 - `test_invocation_id` (required)
 - `name` (required)
 
-### `elevenlabs.agents.tests.invocations.cancel`
+### `fern.agents.tests.invocations.cancel`
 
 `POST /v1/convai/test-invocations/{test_invocation_id}/cancel`
 
@@ -3268,7 +3289,7 @@ Cancel Test Invocation
 
 - `test_invocation_id` (required)
 
-### `elevenlabs.agents.tests.invocations.resubmit`
+### `fern.agents.tests.invocations.resubmit`
 
 `POST /v1/convai/test-invocations/{test_invocation_id}/resubmit`
 
@@ -3284,7 +3305,7 @@ Resubmit Tests
 
 ## Agents Users
 
-### `elevenlabs.agents.users.list`
+### `fern.agents.users.list`
 
 `GET /v1/convai/users`
 
@@ -3304,7 +3325,7 @@ Get Conversation Users
 
 ## Agents Conversations Files
 
-### `elevenlabs.agents.conversations.files.get`
+### `fern.agents.conversations.files.get`
 
 `GET /v1/convai/conversations/{conversation_id}/files/{file_id}`
 
@@ -3317,7 +3338,7 @@ Returns a lazy, single-use Enumerator of the response body as binary chunks. The
 - `conversation_id` (required)
 - `file_id` (required)
 
-### `elevenlabs.agents.conversations.files.delete`
+### `fern.agents.conversations.files.delete`
 
 `DELETE /v1/convai/conversations/{conversation_id}/files/{file_id}`
 
@@ -3328,7 +3349,7 @@ Delete File Upload
 - `file_id` (required)
 - `conversation_id` (required)
 
-### `elevenlabs.agents.conversations.files.create`
+### `fern.agents.conversations.files.create`
 
 `POST /v1/convai/conversations/{conversation_id}/files`
 
@@ -3341,7 +3362,7 @@ Upload File
 
 ## Agents Conversations Feedback
 
-### `elevenlabs.agents.conversations.feedback.create`
+### `fern.agents.conversations.feedback.create`
 
 `POST /v1/convai/conversations/{conversation_id}/feedback`
 
@@ -3354,7 +3375,7 @@ Send Conversation Feedback
 
 ## Agents Conversations Messages
 
-### `elevenlabs.agents.conversations.messages.text_search`
+### `fern.agents.conversations.messages.text_search`
 
 `GET /v1/convai/conversations/messages/text-search`
 
@@ -3402,7 +3423,7 @@ Text Search Conversation Messages
 - `sort_by`
 - `cursor`
 
-### `elevenlabs.agents.conversations.messages.search`
+### `fern.agents.conversations.messages.search`
 
 `GET /v1/convai/conversations/messages/smart-search`
 
@@ -3418,7 +3439,7 @@ Smart Search Conversation Messages
 
 ## Agents Conversations Tags
 
-### `elevenlabs.agents.conversations.tags.assign`
+### `fern.agents.conversations.tags.assign`
 
 `POST /v1/convai/conversations/{conversation_id}/tags`
 
@@ -3429,7 +3450,7 @@ Assign Conversation Tags
 - `conversation_id` (required)
 - `tag_ids` (required)
 
-### `elevenlabs.agents.conversations.tags.unassign`
+### `fern.agents.conversations.tags.unassign`
 
 `DELETE /v1/convai/conversations/{conversation_id}/tags/{tag_id}`
 
@@ -3440,7 +3461,7 @@ Unassign Conversation Tag
 - `conversation_id` (required)
 - `tag_id` (required)
 
-### `elevenlabs.agents.conversations.tags.list`
+### `fern.agents.conversations.tags.list`
 
 `GET /v1/convai/tags`
 
@@ -3451,7 +3472,7 @@ List Conversation Tags
 - `page_size`
 - `cursor`
 
-### `elevenlabs.agents.conversations.tags.create`
+### `fern.agents.conversations.tags.create`
 
 `POST /v1/convai/tags`
 
@@ -3462,7 +3483,7 @@ Create Conversation Tag
 - `title` (required)
 - `description`
 
-### `elevenlabs.agents.conversations.tags.get`
+### `fern.agents.conversations.tags.get`
 
 `GET /v1/convai/tags/{tag_id}`
 
@@ -3472,7 +3493,7 @@ Get Conversation Tag
 
 - `tag_id` (required)
 
-### `elevenlabs.agents.conversations.tags.update`
+### `fern.agents.conversations.tags.update`
 
 `PATCH /v1/convai/tags/{tag_id}`
 
@@ -3484,7 +3505,7 @@ Update Conversation Tag
 - `title`
 - `description`
 
-### `elevenlabs.agents.conversations.tags.delete`
+### `fern.agents.conversations.tags.delete`
 
 `DELETE /v1/convai/tags/{tag_id}`
 
@@ -3494,7 +3515,7 @@ Delete Conversation Tag
 
 - `tag_id` (required)
 
-### `elevenlabs.agents.conversations.tags.list`
+### `fern.agents.conversations.tags.list`
 
 `GET /v1/support/tags`
 
@@ -3507,7 +3528,7 @@ List Ticket Tags
 - `page_size`
 - `cursor`
 
-### `elevenlabs.agents.conversations.tags.create`
+### `fern.agents.conversations.tags.create`
 
 `POST /v1/support/tags`
 
@@ -3517,7 +3538,7 @@ Create Ticket Tag
 
 - `name` (required)
 
-### `elevenlabs.agents.conversations.tags.update`
+### `fern.agents.conversations.tags.update`
 
 `PATCH /v1/support/tags/{tag_id}`
 
@@ -3531,7 +3552,7 @@ Update Ticket Tag
 
 ## Agents TriageTickets
 
-### `elevenlabs.agents.triage_tickets.list`
+### `fern.agents.triage_tickets.list`
 
 `GET /v1/convai/agents/{agent_id}/triage-tickets`
 
@@ -3553,7 +3574,7 @@ List Agent Conversation Tickets
 - `search`
 - `cursor`
 
-### `elevenlabs.agents.triage_tickets.create_manual`
+### `fern.agents.triage_tickets.create_manual`
 
 `POST /v1/convai/agents/{agent_id}/triage-tickets`
 
@@ -3566,7 +3587,7 @@ Create Manual Agent Ticket
 - `qa_comment` (required)
 - `priority`
 
-### `elevenlabs.agents.triage_tickets.list_for_workspace`
+### `fern.agents.triage_tickets.list_for_workspace`
 
 `GET /v1/convai/triage-tickets`
 
@@ -3576,6 +3597,7 @@ List Workspace Conversation Tickets
 
 - `page_size`
 - `agent_id`
+- `conversation_id`
 - `status`
 - `sources`
 - `priorities`
@@ -3587,7 +3609,7 @@ List Workspace Conversation Tickets
 - `search`
 - `cursor`
 
-### `elevenlabs.agents.triage_tickets.create`
+### `fern.agents.triage_tickets.create`
 
 `POST /v1/convai/triage-tickets`
 
@@ -3601,7 +3623,7 @@ Create Agent Conversation Ticket
 - `turn_comments`
 - `priority`
 
-### `elevenlabs.agents.triage_tickets.list_assignable_users`
+### `fern.agents.triage_tickets.list_assignable_users`
 
 `GET /v1/convai/agents/{agent_id}/triage-tickets/assignable-users`
 
@@ -3611,7 +3633,7 @@ Get Agent Conversation Ticket Assignable Users
 
 - `agent_id` (required)
 
-### `elevenlabs.agents.triage_tickets.get`
+### `fern.agents.triage_tickets.get`
 
 `GET /v1/convai/triage-tickets/{agentqa_ticket_id}`
 
@@ -3621,7 +3643,7 @@ Get Agent Conversation Ticket
 
 - `agentqa_ticket_id` (required)
 
-### `elevenlabs.agents.triage_tickets.update`
+### `fern.agents.triage_tickets.update`
 
 `PATCH /v1/convai/triage-tickets/{agentqa_ticket_id}`
 
@@ -3636,7 +3658,7 @@ Update Agent Conversation Ticket
 - `assignee_user_id`
 - `priority`
 
-### `elevenlabs.agents.triage_tickets.delete`
+### `fern.agents.triage_tickets.delete`
 
 `DELETE /v1/convai/triage-tickets/{agentqa_ticket_id}`
 
@@ -3646,7 +3668,7 @@ Delete Agent Conversation Ticket
 
 - `agentqa_ticket_id` (required)
 
-### `elevenlabs.agents.triage_tickets.add_comment`
+### `fern.agents.triage_tickets.add_comment`
 
 `POST /v1/convai/triage-tickets/{agentqa_ticket_id}/comments`
 
@@ -3657,7 +3679,7 @@ Add Comment To Agent Conversation Ticket
 - `agentqa_ticket_id` (required)
 - `comment` (required)
 
-### `elevenlabs.agents.triage_tickets.merge`
+### `fern.agents.triage_tickets.merge`
 
 `POST /v1/convai/triage-tickets/{agentqa_ticket_id}/merge`
 
@@ -3668,7 +3690,7 @@ Merge Agent Conversation Tickets
 - `agentqa_ticket_id` (required)
 - `source_ticket_ids` (required)
 
-### `elevenlabs.agents.triage_tickets.add_turn_comment`
+### `fern.agents.triage_tickets.add_turn_comment`
 
 `POST /v1/convai/triage-tickets/{agentqa_ticket_id}/turn-comments`
 
@@ -3682,7 +3704,7 @@ Add Turn Comment To Agent Conversation Ticket
 
 ## Agents PhoneNumbers
 
-### `elevenlabs.agents.phone_numbers.list`
+### `fern.agents.phone_numbers.list`
 
 `GET /v1/convai/phone-numbers`
 
@@ -3694,13 +3716,13 @@ List Phone Numbers
 - `agent_id`
 - `branch_id`
 
-### `elevenlabs.agents.phone_numbers.create`
+### `fern.agents.phone_numbers.create`
 
 `POST /v1/convai/phone-numbers`
 
 Import Phone Number
 
-### `elevenlabs.agents.phone_numbers.get`
+### `fern.agents.phone_numbers.get`
 
 `GET /v1/convai/phone-numbers/{phone_number_id}`
 
@@ -3710,7 +3732,7 @@ Get Phone Number
 
 - `phone_number_id` (required)
 
-### `elevenlabs.agents.phone_numbers.update`
+### `fern.agents.phone_numbers.update`
 
 `PATCH /v1/convai/phone-numbers/{phone_number_id}`
 
@@ -3728,7 +3750,7 @@ Update Phone Number
 - `environment`
 - `branch_id`
 
-### `elevenlabs.agents.phone_numbers.delete`
+### `fern.agents.phone_numbers.delete`
 
 `DELETE /v1/convai/phone-numbers/{phone_number_id}`
 
@@ -3738,7 +3760,7 @@ Delete Phone Number
 
 - `phone_number_id` (required)
 
-### `elevenlabs.agents.phone_numbers.list_v2`
+### `fern.agents.phone_numbers.list_v2`
 
 `GET /v1/convai/v2/phone-numbers`
 
@@ -3758,7 +3780,7 @@ List Phone Numbers Page
 - `sort_direction`
 - `cursor`
 
-### `elevenlabs.agents.phone_numbers.get_sip_messages`
+### `fern.agents.phone_numbers.get_sip_messages`
 
 `GET /v1/convai/phone-numbers/{phone_number_id}/sip-messages`
 
@@ -3770,7 +3792,7 @@ Get Sip Messages For A Phone Number
 - `page_size`
 - `cursor`
 
-### `elevenlabs.agents.phone_numbers.list`
+### `fern.agents.phone_numbers.list`
 
 `GET /v1/reception/phone-numbers/assignments`
 
@@ -3780,7 +3802,7 @@ List Phone Numbers
 
 - `xi_workspace_id` (required)
 
-### `elevenlabs.agents.phone_numbers.create`
+### `fern.agents.phone_numbers.create`
 
 `POST /v1/reception/phone-numbers/assignments`
 
@@ -3794,7 +3816,7 @@ Assign Phone Number
 - `number_type`
 - `idempotency_key`
 
-### `elevenlabs.agents.phone_numbers.update`
+### `fern.agents.phone_numbers.update`
 
 `PATCH /v1/reception/phone-numbers/assignments/{phone_assignment_id}`
 
@@ -3806,7 +3828,7 @@ Move Phone Number
 - `xi_workspace_id` (required)
 - `customer_facing_agent_id` (required)
 
-### `elevenlabs.agents.phone_numbers.delete`
+### `fern.agents.phone_numbers.delete`
 
 `DELETE /v1/reception/phone-numbers/assignments/{phone_assignment_id}`
 
@@ -3819,7 +3841,7 @@ Release Phone Number
 
 ## Agents Llm
 
-### `elevenlabs.agents.llm.list`
+### `fern.agents.llm.list`
 
 `GET /v1/convai/llm/list`
 
@@ -3827,7 +3849,7 @@ List Available Llms
 
 ## Agents Analytics LiveCount
 
-### `elevenlabs.agents.analytics.live_count.get`
+### `fern.agents.analytics.live_count.get`
 
 `GET /v1/convai/analytics/live-count`
 
@@ -3840,7 +3862,7 @@ Get Live Count
 
 ## Agents KnowledgeBase Documents
 
-### `elevenlabs.agents.knowledge_base.documents.create_from_url`
+### `fern.agents.knowledge_base.documents.create_from_url`
 
 `POST /v1/convai/knowledge-base/url`
 
@@ -3855,7 +3877,7 @@ Create Url Document
 - `auto_remove`
 - `minimum_frequency_days`
 
-### `elevenlabs.agents.knowledge_base.documents.create_from_file`
+### `fern.agents.knowledge_base.documents.create_from_file`
 
 `POST /v1/convai/knowledge-base/file`
 
@@ -3867,7 +3889,7 @@ Create File Document
 - `name`
 - `parent_folder_id`
 
-### `elevenlabs.agents.knowledge_base.documents.create_from_text`
+### `fern.agents.knowledge_base.documents.create_from_text`
 
 `POST /v1/convai/knowledge-base/text`
 
@@ -3879,7 +3901,7 @@ Create Text Document
 - `name`
 - `parent_folder_id`
 
-### `elevenlabs.agents.knowledge_base.documents.create_folder`
+### `fern.agents.knowledge_base.documents.create_folder`
 
 `POST /v1/convai/knowledge-base/folder`
 
@@ -3893,7 +3915,7 @@ Create Folder
 - `auto_remove`
 - `minimum_frequency_days`
 
-### `elevenlabs.agents.knowledge_base.documents.get`
+### `fern.agents.knowledge_base.documents.get`
 
 `GET /v1/convai/knowledge-base/{documentation_id}`
 
@@ -3904,7 +3926,7 @@ Get Documentation From Knowledge Base
 - `documentation_id` (required)
 - `agent_id`
 
-### `elevenlabs.agents.knowledge_base.documents.update`
+### `fern.agents.knowledge_base.documents.update`
 
 `PATCH /v1/convai/knowledge-base/{documentation_id}`
 
@@ -3920,7 +3942,7 @@ Update Document
 - `minimum_frequency_days`
 - `tighten_only`
 
-### `elevenlabs.agents.knowledge_base.documents.delete`
+### `fern.agents.knowledge_base.documents.delete`
 
 `DELETE /v1/convai/knowledge-base/{documentation_id}`
 
@@ -3931,7 +3953,7 @@ Delete Knowledge Base Document Or Folder
 - `documentation_id` (required)
 - `force`
 
-### `elevenlabs.agents.knowledge_base.documents.get_chunking_override`
+### `fern.agents.knowledge_base.documents.get_chunking_override`
 
 `GET /v1/convai/knowledge-base/{documentation_id}/chunking-override`
 
@@ -3941,7 +3963,7 @@ Get Chunking Override
 
 - `documentation_id` (required)
 
-### `elevenlabs.agents.knowledge_base.documents.update_chunking_override`
+### `fern.agents.knowledge_base.documents.update_chunking_override`
 
 `PATCH /v1/convai/knowledge-base/{documentation_id}/chunking-override`
 
@@ -3952,7 +3974,7 @@ Update Chunking Override
 - `documentation_id` (required)
 - `chunking_override` (required)
 
-### `elevenlabs.agents.knowledge_base.documents.get_agents`
+### `fern.agents.knowledge_base.documents.get_agents`
 
 `GET /v1/convai/knowledge-base/{documentation_id}/dependent-agents`
 
@@ -3965,7 +3987,7 @@ Get Dependent Agents List
 - `page_size`
 - `cursor`
 
-### `elevenlabs.agents.knowledge_base.documents.get_bulk_agents`
+### `fern.agents.knowledge_base.documents.get_bulk_agents`
 
 `POST /v1/convai/knowledge-base/dependent-agents`
 
@@ -3978,7 +4000,7 @@ Get Dependent Agents For Multiple Documents
 - `cursor`
 - `document_ids` (required)
 
-### `elevenlabs.agents.knowledge_base.documents.get_content`
+### `fern.agents.knowledge_base.documents.get_content`
 
 `GET /v1/convai/knowledge-base/{documentation_id}/content`
 
@@ -3988,7 +4010,7 @@ Get Document Content
 
 - `documentation_id` (required)
 
-### `elevenlabs.agents.knowledge_base.documents.get_source_file_url`
+### `fern.agents.knowledge_base.documents.get_source_file_url`
 
 `GET /v1/convai/knowledge-base/{documentation_id}/source-file-url`
 
@@ -3998,7 +4020,7 @@ Get Document Source File Url
 
 - `documentation_id` (required)
 
-### `elevenlabs.agents.knowledge_base.documents.move`
+### `fern.agents.knowledge_base.documents.move`
 
 `POST /v1/convai/knowledge-base/{document_id}/move`
 
@@ -4009,7 +4031,7 @@ Move Entity To Folder
 - `document_id` (required)
 - `move_to`
 
-### `elevenlabs.agents.knowledge_base.documents.bulk_move`
+### `fern.agents.knowledge_base.documents.bulk_move`
 
 `POST /v1/convai/knowledge-base/bulk-move`
 
@@ -4020,7 +4042,7 @@ Bulk Move Entities To Folder
 - `document_ids` (required)
 - `move_to`
 
-### `elevenlabs.agents.knowledge_base.documents.bulk_delete`
+### `fern.agents.knowledge_base.documents.bulk_delete`
 
 `POST /v1/convai/knowledge-base/bulk-delete`
 
@@ -4033,7 +4055,7 @@ Bulk Delete Knowledge Base Documents
 
 ## Agents KnowledgeBase CrawlJobs
 
-### `elevenlabs.agents.knowledge_base.crawl_jobs.list`
+### `fern.agents.knowledge_base.crawl_jobs.list`
 
 `GET /v1/convai/knowledge-base/crawl`
 
@@ -4045,7 +4067,7 @@ List Ongoing And Recent Crawl Jobs Created By A User
 - `page_size`
 - `cursor`
 
-### `elevenlabs.agents.knowledge_base.crawl_jobs.create`
+### `fern.agents.knowledge_base.crawl_jobs.create`
 
 `POST /v1/convai/knowledge-base/crawl`
 
@@ -4065,7 +4087,7 @@ Create Crawl Job
 - `auto_discover`
 - `minimum_frequency_days`
 
-### `elevenlabs.agents.knowledge_base.crawl_jobs.get`
+### `fern.agents.knowledge_base.crawl_jobs.get`
 
 `GET /v1/convai/knowledge-base/crawl/{crawl_job_id}`
 
@@ -4075,7 +4097,7 @@ Get Crawl Job Details
 
 - `crawl_job_id` (required)
 
-### `elevenlabs.agents.knowledge_base.crawl_jobs.cancel`
+### `fern.agents.knowledge_base.crawl_jobs.cancel`
 
 `POST /v1/convai/knowledge-base/crawl/{crawl_job_id}/cancel`
 
@@ -4087,7 +4109,7 @@ Cancel Crawl Job
 
 ## Agents KnowledgeBase Document
 
-### `elevenlabs.agents.knowledge_base.document.update_file`
+### `fern.agents.knowledge_base.document.update_file`
 
 `PATCH /v1/convai/knowledge-base/{documentation_id}/update-file`
 
@@ -4098,7 +4120,7 @@ Update File Document
 - `documentation_id` (required)
 - `file` (required)
 
-### `elevenlabs.agents.knowledge_base.document.refresh`
+### `fern.agents.knowledge_base.document.refresh`
 
 `POST /v1/convai/knowledge-base/{documentation_id}/refresh`
 
@@ -4108,7 +4130,7 @@ Refresh Url Document Content
 
 - `documentation_id` (required)
 
-### `elevenlabs.agents.knowledge_base.document.compute_rag_index`
+### `fern.agents.knowledge_base.document.compute_rag_index`
 
 `POST /v1/convai/knowledge-base/{documentation_id}/rag-index`
 
@@ -4121,7 +4143,7 @@ Compute Rag Index.
 
 ## Agents KnowledgeBase Documents Chunk
 
-### `elevenlabs.agents.knowledge_base.documents.chunk.get`
+### `fern.agents.knowledge_base.documents.chunk.get`
 
 `GET /v1/convai/knowledge-base/{documentation_id}/chunk/{chunk_id}`
 
@@ -4135,7 +4157,7 @@ Get Documentation Chunk From Knowledge Base
 
 ## Agents KnowledgeBase Documents Chunks
 
-### `elevenlabs.agents.knowledge_base.documents.chunks.list`
+### `fern.agents.knowledge_base.documents.chunks.list`
 
 `GET /v1/convai/knowledge-base/{documentation_id}/chunks`
 
@@ -4150,7 +4172,7 @@ Get All Rag Chunks For A Document
 
 ## Agents Conversations Topics
 
-### `elevenlabs.agents.conversations.topics.get`
+### `fern.agents.conversations.topics.get`
 
 `GET /v1/convai/agents/{agent_id}/topics`
 
@@ -4169,7 +4191,7 @@ Get Agent Conversation Topics
 
 ## Agents Tools
 
-### `elevenlabs.agents.tools.list`
+### `fern.agents.tools.list`
 
 `GET /v1/convai/tools`
 
@@ -4187,7 +4209,7 @@ Get Tools
 - `used_by_agent_id`
 - `cursor`
 
-### `elevenlabs.agents.tools.create`
+### `fern.agents.tools.create`
 
 `POST /v1/convai/tools`
 
@@ -4198,7 +4220,7 @@ Add Tool
 - `tool_config` (required)
 - `response_mocks`
 
-### `elevenlabs.agents.tools.get`
+### `fern.agents.tools.get`
 
 `GET /v1/convai/tools/{tool_id}`
 
@@ -4209,7 +4231,7 @@ Get Tool
 - `tool_id` (required)
 - `environment`
 
-### `elevenlabs.agents.tools.update`
+### `fern.agents.tools.update`
 
 `PATCH /v1/convai/tools/{tool_id}`
 
@@ -4221,7 +4243,7 @@ Update Tool
 - `tool_config` (required)
 - `response_mocks`
 
-### `elevenlabs.agents.tools.delete`
+### `fern.agents.tools.delete`
 
 `DELETE /v1/convai/tools/{tool_id}`
 
@@ -4232,7 +4254,7 @@ Delete Tool
 - `tool_id` (required)
 - `force`
 
-### `elevenlabs.agents.tools.get_dependent_agents`
+### `fern.agents.tools.get_dependent_agents`
 
 `GET /v1/convai/tools/{tool_id}/dependent-agents`
 
@@ -4244,7 +4266,7 @@ Get Dependent Agents List
 - `cursor`
 - `page_size`
 
-### `elevenlabs.agents.tools.list`
+### `fern.agents.tools.list`
 
 `GET /v1/convai/mcp-servers/{mcp_server_id}/tools`
 
@@ -4257,7 +4279,7 @@ List Mcp Server Tools
 
 ## Agents Tools Executions
 
-### `elevenlabs.agents.tools.executions.get`
+### `fern.agents.tools.executions.get`
 
 `GET /v1/convai/tools/{tool_id}/executions`
 
@@ -4276,7 +4298,7 @@ Get Tool Executions
 
 ## Agents AnalysisItems
 
-### `elevenlabs.agents.analysis_items.list`
+### `fern.agents.analysis_items.list`
 
 `GET /v1/convai/analysis-items`
 
@@ -4292,13 +4314,13 @@ List Analysis Items
 - `sort_direction`
 - `cursor`
 
-### `elevenlabs.agents.analysis_items.create`
+### `fern.agents.analysis_items.create`
 
 `POST /v1/convai/analysis-items`
 
 Create Analysis Item
 
-### `elevenlabs.agents.analysis_items.update_attachments`
+### `fern.agents.analysis_items.update_attachments`
 
 `PATCH /v1/convai/analysis-items/{analysis_item_id}/attachments`
 
@@ -4311,7 +4333,7 @@ Update Analysis Item Attachments
 - `attach`
 - `detach`
 
-### `elevenlabs.agents.analysis_items.get`
+### `fern.agents.analysis_items.get`
 
 `GET /v1/convai/analysis-items/{analysis_item_id}`
 
@@ -4321,7 +4343,7 @@ Get Analysis Item
 
 - `analysis_item_id` (required)
 
-### `elevenlabs.agents.analysis_items.update`
+### `fern.agents.analysis_items.update`
 
 `PATCH /v1/convai/analysis-items/{analysis_item_id}`
 
@@ -4331,7 +4353,7 @@ Update Analysis Item
 
 - `analysis_item_id` (required)
 
-### `elevenlabs.agents.analysis_items.delete`
+### `fern.agents.analysis_items.delete`
 
 `DELETE /v1/convai/analysis-items/{analysis_item_id}`
 
@@ -4342,7 +4364,7 @@ Delete Analysis Item
 - `analysis_item_id` (required)
 - `force`
 
-### `elevenlabs.agents.analysis_items.list_versions`
+### `fern.agents.analysis_items.list_versions`
 
 `GET /v1/convai/analysis-items/{analysis_item_id}/versions`
 
@@ -4354,7 +4376,7 @@ List Analysis Item Versions
 - `page_size`
 - `cursor`
 
-### `elevenlabs.agents.analysis_items.copy`
+### `fern.agents.analysis_items.copy`
 
 `POST /v1/convai/analysis-items/{analysis_item_id}/copy`
 
@@ -4366,7 +4388,7 @@ Copy Analysis Item
 
 ## Agents AnalysisItems DependentAgents
 
-### `elevenlabs.agents.analysis_items.dependent_agents.get`
+### `fern.agents.analysis_items.dependent_agents.get`
 
 `GET /v1/convai/analysis-items/{analysis_item_id}/dependent-agents`
 
@@ -4380,7 +4402,7 @@ Get Analysis Item Dependent Agents
 
 ## Agents Secrets
 
-### `elevenlabs.agents.secrets.list`
+### `fern.agents.secrets.list`
 
 `GET /v1/convai/secrets`
 
@@ -4394,7 +4416,7 @@ Get Convai Workspace Secrets
 - `include_dependencies`
 - `cursor`
 
-### `elevenlabs.agents.secrets.create`
+### `fern.agents.secrets.create`
 
 `POST /v1/convai/secrets`
 
@@ -4406,7 +4428,7 @@ Create Convai Workspace Secret
 - `name` (required)
 - `value` (required)
 
-### `elevenlabs.agents.secrets.get`
+### `fern.agents.secrets.get`
 
 `GET /v1/convai/secrets/{secret_id}`
 
@@ -4416,7 +4438,7 @@ Get Convai Workspace Secret
 
 - `secret_id` (required)
 
-### `elevenlabs.agents.secrets.update`
+### `fern.agents.secrets.update`
 
 `PATCH /v1/convai/secrets/{secret_id}`
 
@@ -4429,7 +4451,7 @@ Update Convai Workspace Secret
 - `name` (required)
 - `value` (required)
 
-### `elevenlabs.agents.secrets.delete`
+### `fern.agents.secrets.delete`
 
 `DELETE /v1/convai/secrets/{secret_id}`
 
@@ -4439,7 +4461,7 @@ Delete Convai Workspace Secret
 
 - `secret_id` (required)
 
-### `elevenlabs.agents.secrets.get_dependencies`
+### `fern.agents.secrets.get_dependencies`
 
 `GET /v1/convai/secrets/{secret_id}/dependencies/{resource_type}`
 
@@ -4454,7 +4476,7 @@ Get Secret Dependencies By Type
 
 ## Agents BatchCalls
 
-### `elevenlabs.agents.batch_calls.create`
+### `fern.agents.batch_calls.create`
 
 `POST /v1/convai/batch-calling/submit`
 
@@ -4474,7 +4496,7 @@ Submit A Batch Call Request.
 - `telephony_call_config`
 - `target_concurrency_limit`
 
-### `elevenlabs.agents.batch_calls.list`
+### `fern.agents.batch_calls.list`
 
 `GET /v1/convai/batch-calling/workspace`
 
@@ -4486,7 +4508,7 @@ Get All Batch Calls For A Workspace.
 - `last_doc`
 - `agent_id`
 
-### `elevenlabs.agents.batch_calls.get`
+### `fern.agents.batch_calls.get`
 
 `GET /v1/convai/batch-calling/{batch_id}`
 
@@ -4496,7 +4518,7 @@ Get A Batch Call By Id.
 
 - `batch_id` (required)
 
-### `elevenlabs.agents.batch_calls.delete`
+### `fern.agents.batch_calls.delete`
 
 `DELETE /v1/convai/batch-calling/{batch_id}`
 
@@ -4506,7 +4528,7 @@ Delete A Batch Call.
 
 - `batch_id` (required)
 
-### `elevenlabs.agents.batch_calls.cancel`
+### `fern.agents.batch_calls.cancel`
 
 `POST /v1/convai/batch-calling/{batch_id}/cancel`
 
@@ -4516,7 +4538,7 @@ Cancel A Batch Call.
 
 - `batch_id` (required)
 
-### `elevenlabs.agents.batch_calls.retry_`
+### `fern.agents.batch_calls.retry_`
 
 `POST /v1/convai/batch-calling/{batch_id}/retry`
 
@@ -4526,7 +4548,7 @@ Retry A Batch Call.
 
 - `batch_id` (required)
 
-### `elevenlabs.agents.batch_calls.export`
+### `fern.agents.batch_calls.export`
 
 `GET /v1/convai/batch-calling/{batch_id}/export`
 
@@ -4541,7 +4563,7 @@ Returns a lazy, single-use Enumerator of the response body as binary chunks. The
 
 ## Agents SipTrunk
 
-### `elevenlabs.agents.sip_trunk.outbound_call`
+### `fern.agents.sip_trunk.outbound_call`
 
 `POST /v1/convai/sip-trunk/outbound-call`
 
@@ -4557,13 +4579,13 @@ Handle An Outbound Call Via Sip Trunk
 
 ## Agents McpServers
 
-### `elevenlabs.agents.mcp_servers.list`
+### `fern.agents.mcp_servers.list`
 
 `GET /v1/convai/mcp-servers`
 
 List Mcp Servers
 
-### `elevenlabs.agents.mcp_servers.create`
+### `fern.agents.mcp_servers.create`
 
 `POST /v1/convai/mcp-servers`
 
@@ -4573,7 +4595,7 @@ Create Mcp Server
 
 - `config` (required)
 
-### `elevenlabs.agents.mcp_servers.get`
+### `fern.agents.mcp_servers.get`
 
 `GET /v1/convai/mcp-servers/{mcp_server_id}`
 
@@ -4583,7 +4605,7 @@ Get Mcp Server
 
 - `mcp_server_id` (required)
 
-### `elevenlabs.agents.mcp_servers.update`
+### `fern.agents.mcp_servers.update`
 
 `PATCH /v1/convai/mcp-servers/{mcp_server_id}`
 
@@ -4607,7 +4629,7 @@ Update Mcp Server Configuration
 - `secret_token`
 - `auth_connection`
 
-### `elevenlabs.agents.mcp_servers.delete`
+### `fern.agents.mcp_servers.delete`
 
 `DELETE /v1/convai/mcp-servers/{mcp_server_id}`
 
@@ -4619,7 +4641,7 @@ Delete Mcp Server
 
 ## Agents McpServers ToolApprovals
 
-### `elevenlabs.agents.mcp_servers.tool_approvals.create`
+### `fern.agents.mcp_servers.tool_approvals.create`
 
 `POST /v1/convai/mcp-servers/{mcp_server_id}/tool-approvals`
 
@@ -4633,7 +4655,7 @@ Create Mcp Server Tool Approval
 - `input_schema`
 - `approval_policy`
 
-### `elevenlabs.agents.mcp_servers.tool_approvals.delete`
+### `fern.agents.mcp_servers.tool_approvals.delete`
 
 `DELETE /v1/convai/mcp-servers/{mcp_server_id}/tool-approvals/{tool_name}`
 
@@ -4646,7 +4668,7 @@ Delete Mcp Server Tool Approval
 
 ## Agents McpServers ToolConfigs
 
-### `elevenlabs.agents.mcp_servers.tool_configs.create`
+### `fern.agents.mcp_servers.tool_configs.create`
 
 `POST /v1/convai/mcp-servers/{mcp_server_id}/tool-configs`
 
@@ -4669,7 +4691,7 @@ Create Mcp Tool Configuration Override
 - `response_mocks`
 - `tool_name` (required)
 
-### `elevenlabs.agents.mcp_servers.tool_configs.get`
+### `fern.agents.mcp_servers.tool_configs.get`
 
 `GET /v1/convai/mcp-servers/{mcp_server_id}/tool-configs/{tool_name}`
 
@@ -4680,7 +4702,7 @@ Get Mcp Tool Configuration Override
 - `mcp_server_id` (required)
 - `tool_name` (required)
 
-### `elevenlabs.agents.mcp_servers.tool_configs.update`
+### `fern.agents.mcp_servers.tool_configs.update`
 
 `PATCH /v1/convai/mcp-servers/{mcp_server_id}/tool-configs/{tool_name}`
 
@@ -4703,7 +4725,7 @@ Update Mcp Tool Configuration Override
 - `input_overrides`
 - `response_mocks`
 
-### `elevenlabs.agents.mcp_servers.tool_configs.delete`
+### `fern.agents.mcp_servers.tool_configs.delete`
 
 `DELETE /v1/convai/mcp-servers/{mcp_server_id}/tool-configs/{tool_name}`
 
@@ -4716,7 +4738,7 @@ Delete Mcp Tool Configuration Override
 
 ## Agents WhatsappAccounts
 
-### `elevenlabs.agents.whatsapp_accounts.get`
+### `fern.agents.whatsapp_accounts.get`
 
 `GET /v1/convai/whatsapp-accounts/{phone_number_id}`
 
@@ -4726,7 +4748,7 @@ Get Whatsapp Account
 
 - `phone_number_id` (required)
 
-### `elevenlabs.agents.whatsapp_accounts.update`
+### `fern.agents.whatsapp_accounts.update`
 
 `PATCH /v1/convai/whatsapp-accounts/{phone_number_id}`
 
@@ -4740,7 +4762,7 @@ Update Whatsapp Account
 - `enable_audio_message_response`
 - `enable_typing_indicator`
 
-### `elevenlabs.agents.whatsapp_accounts.delete`
+### `fern.agents.whatsapp_accounts.delete`
 
 `DELETE /v1/convai/whatsapp-accounts/{phone_number_id}`
 
@@ -4750,7 +4772,7 @@ Delete Whatsapp Account
 
 - `phone_number_id` (required)
 
-### `elevenlabs.agents.whatsapp_accounts.list`
+### `fern.agents.whatsapp_accounts.list`
 
 `GET /v1/convai/whatsapp-accounts`
 
@@ -4762,7 +4784,7 @@ List Whatsapp Accounts
 
 ## Agents Branches
 
-### `elevenlabs.agents.branches.list`
+### `fern.agents.branches.list`
 
 `GET /v1/convai/agents/{agent_id}/branches`
 
@@ -4776,7 +4798,7 @@ List Agent Branches
 - `page`
 - `include_commit_status`
 
-### `elevenlabs.agents.branches.create`
+### `fern.agents.branches.create`
 
 `POST /v1/convai/agents/{agent_id}/branches`
 
@@ -4793,7 +4815,7 @@ Create A New Branch
 - `workflow`
 - `include_draft`
 
-### `elevenlabs.agents.branches.get`
+### `fern.agents.branches.get`
 
 `GET /v1/convai/agents/{agent_id}/branches/{branch_id}`
 
@@ -4804,7 +4826,7 @@ Get Agent Branch
 - `agent_id` (required)
 - `branch_id` (required)
 
-### `elevenlabs.agents.branches.update`
+### `fern.agents.branches.update`
 
 `PATCH /v1/convai/agents/{agent_id}/branches/{branch_id}`
 
@@ -4821,7 +4843,7 @@ Update Agent Branch
 - `auto_rebase`
 - `sync_branch_id`
 
-### `elevenlabs.agents.branches.preview_merge`
+### `fern.agents.branches.preview_merge`
 
 `GET /v1/convai/agents/{agent_id}/branches/{source_branch_id}/merge-preview`
 
@@ -4835,7 +4857,7 @@ Preview Merged Configuration
 - `force`
 - `include_procedure_generated_workflow_elements`
 
-### `elevenlabs.agents.branches.merge`
+### `fern.agents.branches.merge`
 
 `POST /v1/convai/agents/{agent_id}/branches/{source_branch_id}/merge`
 
@@ -4852,7 +4874,7 @@ Merge A Branch Into A Target Branch
 - `source_tip_id`
 - `target_tip_id`
 
-### `elevenlabs.agents.branches.preview_rebase`
+### `fern.agents.branches.preview_rebase`
 
 `GET /v1/convai/agents/{agent_id}/branches/{branch_id}/rebase-preview`
 
@@ -4865,7 +4887,7 @@ Preview Rebased Configuration
 - `source_branch_id`
 - `include_procedure_generated_workflow_elements`
 
-### `elevenlabs.agents.branches.rebase`
+### `fern.agents.branches.rebase`
 
 `POST /v1/convai/agents/{agent_id}/branches/{branch_id}/rebase`
 
@@ -4882,7 +4904,7 @@ Rebase A Branch Onto Main
 
 ## Agents Versions
 
-### `elevenlabs.agents.versions.get`
+### `fern.agents.versions.get`
 
 `GET /v1/convai/agents/{agent_id}/versions/{version_id}`
 
@@ -4895,7 +4917,7 @@ Get Agent Version Metadata
 
 ## Agents Deployments
 
-### `elevenlabs.agents.deployments.list`
+### `fern.agents.deployments.list`
 
 `GET /v1/convai/agents/{agent_id}/deployments`
 
@@ -4907,7 +4929,7 @@ List Agent Deployments
 - `page`
 - `page_size`
 
-### `elevenlabs.agents.deployments.create`
+### `fern.agents.deployments.create`
 
 `POST /v1/convai/agents/{agent_id}/deployments`
 
@@ -4920,7 +4942,7 @@ Create Or Update Deployments
 
 ## Agents Drafts
 
-### `elevenlabs.agents.drafts.create`
+### `fern.agents.drafts.create`
 
 `POST /v1/convai/agents/{agent_id}/drafts`
 
@@ -4936,7 +4958,7 @@ Create Agent Draft
 - `name` (required)
 - `tags`
 
-### `elevenlabs.agents.drafts.delete`
+### `fern.agents.drafts.delete`
 
 `DELETE /v1/convai/agents/{agent_id}/drafts`
 
@@ -4947,7 +4969,7 @@ Delete Agent Draft
 - `agent_id` (required)
 - `branch_id` (required)
 
-### `elevenlabs.agents.drafts.get`
+### `fern.agents.drafts.get`
 
 `GET /v1/convai/agents/{agent_id}/branches/{branch_id}/procedures/{procedure_id}/draft`
 
@@ -4959,7 +4981,7 @@ Get Procedure Draft
 - `branch_id` (required)
 - `procedure_id` (required)
 
-### `elevenlabs.agents.drafts.update`
+### `fern.agents.drafts.update`
 
 `PATCH /v1/convai/agents/{agent_id}/branches/{branch_id}/procedures/{procedure_id}/draft`
 
@@ -4975,7 +4997,7 @@ Update Procedure Draft
 - `type` (required)
 - `trigger`
 
-### `elevenlabs.agents.drafts.delete`
+### `fern.agents.drafts.delete`
 
 `DELETE /v1/convai/agents/{agent_id}/branches/{branch_id}/procedures/{procedure_id}/draft`
 
@@ -4989,7 +5011,7 @@ Delete Procedure Draft
 
 ## Agents MergeProposals
 
-### `elevenlabs.agents.merge_proposals.list`
+### `fern.agents.merge_proposals.list`
 
 `GET /v1/convai/agents/{agent_id}/merge-proposals`
 
@@ -5005,7 +5027,7 @@ List Proposals
 - `page_size`
 - `cursor`
 
-### `elevenlabs.agents.merge_proposals.create`
+### `fern.agents.merge_proposals.create`
 
 `POST /v1/convai/agents/{agent_id}/merge-proposals`
 
@@ -5021,7 +5043,7 @@ Create A Merge Proposal
 - `requested_reviewer_user_ids`
 - `triage_ticket_id`
 
-### `elevenlabs.agents.merge_proposals.get`
+### `fern.agents.merge_proposals.get`
 
 `GET /v1/convai/agents/{agent_id}/merge-proposals/{merge_proposal_id}`
 
@@ -5032,7 +5054,7 @@ Get A Merge Proposal
 - `agent_id` (required)
 - `merge_proposal_id` (required)
 
-### `elevenlabs.agents.merge_proposals.update`
+### `fern.agents.merge_proposals.update`
 
 `PATCH /v1/convai/agents/{agent_id}/merge-proposals/{merge_proposal_id}`
 
@@ -5047,7 +5069,7 @@ Update A Merge Proposal
 - `requested_reviewer_user_ids`
 - `close`
 
-### `elevenlabs.agents.merge_proposals.submit_review`
+### `fern.agents.merge_proposals.submit_review`
 
 `POST /v1/convai/agents/{agent_id}/merge-proposals/{merge_proposal_id}/reviews`
 
@@ -5060,7 +5082,7 @@ Review A Merge Proposal
 - `state` (required)
 - `comment`
 
-### `elevenlabs.agents.merge_proposals.add_comment`
+### `fern.agents.merge_proposals.add_comment`
 
 `POST /v1/convai/agents/{agent_id}/merge-proposals/{merge_proposal_id}/comments`
 
@@ -5072,7 +5094,7 @@ Comment On A Merge Proposal
 - `merge_proposal_id` (required)
 - `body` (required)
 
-### `elevenlabs.agents.merge_proposals.merge`
+### `fern.agents.merge_proposals.merge`
 
 `POST /v1/convai/agents/{agent_id}/merge-proposals/{merge_proposal_id}/merge`
 
@@ -5087,13 +5109,13 @@ Merge A Merge Proposal
 
 ## Agents OutboundCampaigns Config
 
-### `elevenlabs.agents.outbound_campaigns.config.get`
+### `fern.agents.outbound_campaigns.config.get`
 
 `GET /v1/convai/outbound-campaigns/config`
 
 Get Outbound Campaign Configuration
 
-### `elevenlabs.agents.outbound_campaigns.config.update`
+### `fern.agents.outbound_campaigns.config.update`
 
 `PUT /v1/convai/outbound-campaigns/config`
 
@@ -5106,7 +5128,7 @@ Replace Outbound Campaign Configuration
 
 ## Agents OutboundCampaigns
 
-### `elevenlabs.agents.outbound_campaigns.list`
+### `fern.agents.outbound_campaigns.list`
 
 `GET /v1/convai/outbound-campaigns/campaigns`
 
@@ -5122,19 +5144,19 @@ List Outbound Campaigns
 - `search`
 - `cursor`
 
-### `elevenlabs.agents.outbound_campaigns.pause_all`
+### `fern.agents.outbound_campaigns.pause_all`
 
 `POST /v1/convai/outbound-campaigns/campaigns/pause-all`
 
 Pause All Outbound Campaigns
 
-### `elevenlabs.agents.outbound_campaigns.stop_all`
+### `fern.agents.outbound_campaigns.stop_all`
 
 `POST /v1/convai/outbound-campaigns/campaigns/stop-all`
 
 Stop All Outbound Campaigns
 
-### `elevenlabs.agents.outbound_campaigns.create`
+### `fern.agents.outbound_campaigns.create`
 
 `POST /v1/convai/outbound-campaigns/campaigns/submit`
 
@@ -5155,7 +5177,7 @@ Create An Outbound Campaign
 - `variant`
 - `channel_config` (required)
 
-### `elevenlabs.agents.outbound_campaigns.get`
+### `fern.agents.outbound_campaigns.get`
 
 `GET /v1/convai/outbound-campaigns/campaigns/{campaign_id}`
 
@@ -5165,7 +5187,7 @@ Get An Outbound Campaign
 
 - `campaign_id` (required)
 
-### `elevenlabs.agents.outbound_campaigns.get_progress`
+### `fern.agents.outbound_campaigns.get_progress`
 
 `GET /v1/convai/outbound-campaigns/campaigns/{campaign_id}/progress`
 
@@ -5175,7 +5197,7 @@ Get Outbound Campaign Progress
 
 - `campaign_id` (required)
 
-### `elevenlabs.agents.outbound_campaigns.get_follow_up_requests`
+### `fern.agents.outbound_campaigns.get_follow_up_requests`
 
 `GET /v1/convai/outbound-campaigns/campaigns/{campaign_id}/follow-up-requests`
 
@@ -5185,7 +5207,7 @@ Get Outbound Campaign Follow-Up Requests
 
 - `campaign_id` (required)
 
-### `elevenlabs.agents.outbound_campaigns.pause`
+### `fern.agents.outbound_campaigns.pause`
 
 `POST /v1/convai/outbound-campaigns/campaigns/{campaign_id}/pause`
 
@@ -5195,7 +5217,7 @@ Pause An Outbound Campaign
 
 - `campaign_id` (required)
 
-### `elevenlabs.agents.outbound_campaigns.resume`
+### `fern.agents.outbound_campaigns.resume`
 
 `POST /v1/convai/outbound-campaigns/campaigns/{campaign_id}/resume`
 
@@ -5205,7 +5227,7 @@ Resume An Outbound Campaign
 
 - `campaign_id` (required)
 
-### `elevenlabs.agents.outbound_campaigns.stop`
+### `fern.agents.outbound_campaigns.stop`
 
 `POST /v1/convai/outbound-campaigns/campaigns/{campaign_id}/stop`
 
@@ -5217,7 +5239,7 @@ Stop An Outbound Campaign
 
 ## Agents OutboundCampaigns Leads
 
-### `elevenlabs.agents.outbound_campaigns.leads.list`
+### `fern.agents.outbound_campaigns.leads.list`
 
 `GET /v1/convai/outbound-campaigns/campaigns/{campaign_id}/leads`
 
@@ -5232,7 +5254,7 @@ List Outbound Campaign Leads
 - `disposition`
 - `cursor`
 
-### `elevenlabs.agents.outbound_campaigns.leads.create`
+### `fern.agents.outbound_campaigns.leads.create`
 
 `POST /v1/convai/outbound-campaigns/campaigns/{campaign_id}/leads`
 
@@ -5243,7 +5265,7 @@ Add Leads To An Outbound Campaign
 - `campaign_id` (required)
 - `recipients` (required)
 
-### `elevenlabs.agents.outbound_campaigns.leads.get`
+### `fern.agents.outbound_campaigns.leads.get`
 
 `GET /v1/convai/outbound-campaigns/campaigns/{campaign_id}/leads/{lead_id}`
 
@@ -5254,7 +5276,7 @@ Get An Outbound Campaign Lead
 - `campaign_id` (required)
 - `lead_id` (required)
 
-### `elevenlabs.agents.outbound_campaigns.leads.delete`
+### `fern.agents.outbound_campaigns.leads.delete`
 
 `DELETE /v1/convai/outbound-campaigns/campaigns/{campaign_id}/leads/{lead_id}`
 
@@ -5267,7 +5289,7 @@ Remove An Outbound Campaign Lead
 
 ## Agents OutboundCampaigns Calls
 
-### `elevenlabs.agents.outbound_campaigns.calls.list`
+### `fern.agents.outbound_campaigns.calls.list`
 
 `GET /v1/convai/outbound-campaigns/campaigns/{campaign_id}/calls`
 
@@ -5283,7 +5305,7 @@ List Outbound Campaign Calls
 - `stage`
 - `cursor`
 
-### `elevenlabs.agents.outbound_campaigns.calls.export`
+### `fern.agents.outbound_campaigns.calls.export`
 
 `GET /v1/convai/outbound-campaigns/campaigns/{campaign_id}/export`
 
@@ -5298,7 +5320,7 @@ Returns a lazy, single-use Enumerator of the response body as binary chunks. The
 
 ## Agents OutboundCampaigns Attention
 
-### `elevenlabs.agents.outbound_campaigns.attention.list`
+### `fern.agents.outbound_campaigns.attention.list`
 
 `GET /v1/convai/outbound-campaigns/attention`
 
@@ -5311,7 +5333,7 @@ List Outbound Campaign Attention Items
 - `page_size`
 - `cursor`
 
-### `elevenlabs.agents.outbound_campaigns.attention.retry_`
+### `fern.agents.outbound_campaigns.attention.retry_`
 
 `POST /v1/convai/outbound-campaigns/attention/{attention_id}/retry`
 
@@ -5321,7 +5343,7 @@ Retry An Outbound Campaign Attention Item
 
 - `attention_id` (required)
 
-### `elevenlabs.agents.outbound_campaigns.attention.resolve`
+### `fern.agents.outbound_campaigns.attention.resolve`
 
 `POST /v1/convai/outbound-campaigns/attention/{attention_id}/resolve`
 
@@ -5334,7 +5356,7 @@ Resolve An Outbound Campaign Attention Item
 
 ## SpeechEngine
 
-### `elevenlabs.speech_engine.list`
+### `fern.speech_engine.list`
 
 `GET /v1/speech-engine`
 
@@ -5348,7 +5370,7 @@ List Speech Engines
 - `sort_by`
 - `cursor`
 
-### `elevenlabs.speech_engine.create`
+### `fern.speech_engine.create`
 
 `POST /v1/speech-engine`
 
@@ -5371,7 +5393,7 @@ Create Speech Engine
 - `tags`
 - `overrides`
 
-### `elevenlabs.speech_engine.get`
+### `fern.speech_engine.get`
 
 `GET /v1/speech-engine/{speech_engine_id}`
 
@@ -5381,7 +5403,7 @@ Get Speech Engine
 
 - `speech_engine_id` (required)
 
-### `elevenlabs.speech_engine.update`
+### `fern.speech_engine.update`
 
 `PATCH /v1/speech-engine/{speech_engine_id}`
 
@@ -5405,7 +5427,7 @@ Update Speech Engine
 - `tags`
 - `overrides`
 
-### `elevenlabs.speech_engine.delete`
+### `fern.speech_engine.delete`
 
 `DELETE /v1/speech-engine/{speech_engine_id}`
 
@@ -5415,7 +5437,7 @@ Delete Speech Engine
 
 - `speech_engine_id` (required)
 
-### `elevenlabs.speech_engine.duplicate`
+### `fern.speech_engine.duplicate`
 
 `POST /v1/speech-engine/{speech_engine_id}/duplicate`
 
@@ -5428,7 +5450,7 @@ Duplicate Speech Engine
 
 ## Agents Procedures
 
-### `elevenlabs.agents.procedures.list`
+### `fern.agents.procedures.list`
 
 `GET /v1/convai/agents/{agent_id}/branches/{branch_id}/procedures`
 
@@ -5440,7 +5462,7 @@ List Procedures
 - `branch_id` (required)
 - `agent_version_id`
 
-### `elevenlabs.agents.procedures.create`
+### `fern.agents.procedures.create`
 
 `POST /v1/convai/agents/{agent_id}/branches/{branch_id}/procedures`
 
@@ -5457,7 +5479,7 @@ Create Procedure
 - `folder_parent_id`
 - `visibility`
 
-### `elevenlabs.agents.procedures.compile`
+### `fern.agents.procedures.compile`
 
 `POST /v1/convai/agents/{agent_id}/branches/{branch_id}/procedures/compile`
 
@@ -5468,7 +5490,7 @@ Legacy: Compile Procedures
 - `agent_id` (required)
 - `branch_id` (required)
 
-### `elevenlabs.agents.procedures.get`
+### `fern.agents.procedures.get`
 
 `GET /v1/convai/agents/{agent_id}/branches/{branch_id}/procedures/{procedure_id}`
 
@@ -5482,7 +5504,7 @@ Get Procedure
 - `version_id`
 - `agent_version_id`
 
-### `elevenlabs.agents.procedures.remove`
+### `fern.agents.procedures.remove`
 
 `DELETE /v1/convai/agents/{agent_id}/branches/{branch_id}/procedures/{procedure_id}`
 
@@ -5494,7 +5516,7 @@ Remove Procedure
 - `branch_id` (required)
 - `procedure_id` (required)
 
-### `elevenlabs.agents.procedures.update_visibility`
+### `fern.agents.procedures.update_visibility`
 
 `PATCH /v1/convai/agents/{agent_id}/branches/{branch_id}/procedures/{procedure_id}/visibility`
 
@@ -5507,7 +5529,7 @@ Update Procedure Visibility
 - `procedure_id` (required)
 - `visibility` (required)
 
-### `elevenlabs.agents.procedures.list`
+### `fern.agents.procedures.list`
 
 `GET /v1/reception/customer-facing-agents/{agent_id}/procedures`
 
@@ -5518,7 +5540,7 @@ List Procedures
 - `agent_id` (required)
 - `xi_workspace_id` (required)
 
-### `elevenlabs.agents.procedures.create`
+### `fern.agents.procedures.create`
 
 `POST /v1/reception/customer-facing-agents/{agent_id}/procedures`
 
@@ -5532,7 +5554,7 @@ Add Procedure
 - `trigger` (required)
 - `body`
 
-### `elevenlabs.agents.procedures.update`
+### `fern.agents.procedures.update`
 
 `PUT /v1/reception/customer-facing-agents/{agent_id}/procedures/{procedure_id}`
 
@@ -5547,7 +5569,7 @@ Update Procedure
 - `trigger` (required)
 - `body`
 
-### `elevenlabs.agents.procedures.delete`
+### `fern.agents.procedures.delete`
 
 `DELETE /v1/reception/customer-facing-agents/{agent_id}/procedures/{procedure_id}`
 
@@ -5561,7 +5583,7 @@ Delete Procedure
 
 ## Agents Conversations Analysis
 
-### `elevenlabs.agents.conversations.analysis.run`
+### `fern.agents.conversations.analysis.run`
 
 `POST /v1/convai/conversations/{conversation_id}/analysis/run`
 
@@ -5571,7 +5593,7 @@ Run Conversation Analysis
 
 - `conversation_id` (required)
 
-### `elevenlabs.agents.conversations.analysis.run_evaluation`
+### `fern.agents.conversations.analysis.run_evaluation`
 
 `POST /v1/convai/conversations/{conversation_id}/analysis/evaluations/run`
 
@@ -5587,7 +5609,7 @@ Run Conversation Evaluation
 
 ## Agents UserMemory
 
-### `elevenlabs.agents.user_memory.erase`
+### `fern.agents.user_memory.erase`
 
 `POST /v1/convai/agents/{agent_id}/user-memory/erase`
 
@@ -5599,7 +5621,7 @@ Erase User Memory
 - `user_id` (required)
 - `opt_out`
 
-### `elevenlabs.agents.user_memory.export`
+### `fern.agents.user_memory.export`
 
 `POST /v1/convai/agents/{agent_id}/user-memory/export`
 
@@ -5612,7 +5634,7 @@ Export User Memory
 
 ## Agents UserMemory Facts
 
-### `elevenlabs.agents.user_memory.facts.delete`
+### `fern.agents.user_memory.facts.delete`
 
 `DELETE /v1/convai/agents/{agent_id}/user-memory/facts/{fact_id}`
 
@@ -5625,7 +5647,7 @@ Delete User Memory Fact
 
 ## Agents UserMemory Entities
 
-### `elevenlabs.agents.user_memory.entities.delete`
+### `fern.agents.user_memory.entities.delete`
 
 `DELETE /v1/convai/agents/{agent_id}/user-memory/entities/{entity_id}`
 
@@ -5638,7 +5660,7 @@ Delete User Memory Entity
 
 ## Agents AgentsUsers
 
-### `elevenlabs.agents.agents_users.find_by_identity`
+### `fern.agents.agents_users.find_by_identity`
 
 `POST /v1/convai/users/find-by-identity`
 
@@ -5651,7 +5673,7 @@ Find Agents User By Identity
 
 ## EnvironmentVariables
 
-### `elevenlabs.environment_variables.list`
+### `fern.environment_variables.list`
 
 `GET /v1/convai/environment-variables`
 
@@ -5665,13 +5687,13 @@ List Environment Variables
 - `environment`
 - `type`
 
-### `elevenlabs.environment_variables.create`
+### `fern.environment_variables.create`
 
 `POST /v1/convai/environment-variables`
 
 Create Environment Variable
 
-### `elevenlabs.environment_variables.get`
+### `fern.environment_variables.get`
 
 `GET /v1/convai/environment-variables/{env_var_id}`
 
@@ -5681,7 +5703,7 @@ Get Environment Variable
 
 - `env_var_id` (required)
 
-### `elevenlabs.environment_variables.update`
+### `fern.environment_variables.update`
 
 `PATCH /v1/convai/environment-variables/{env_var_id}`
 
@@ -5692,7 +5714,7 @@ Update Environment Variable
 - `env_var_id` (required)
 - `values` (required)
 
-### `elevenlabs.environment_variables.delete`
+### `fern.environment_variables.delete`
 
 `DELETE /v1/convai/environment-variables/{env_var_id}`
 
@@ -5704,13 +5726,13 @@ Delete Environment Variable
 
 ## Environments
 
-### `elevenlabs.environments.list`
+### `fern.environments.list`
 
 `GET /v1/convai/environments`
 
 List Environments
 
-### `elevenlabs.environments.create`
+### `fern.environments.create`
 
 `POST /v1/convai/environments`
 
@@ -5720,7 +5742,7 @@ Create Environment
 
 - `name` (required)
 
-### `elevenlabs.environments.delete`
+### `fern.environments.delete`
 
 `DELETE /v1/convai/environments/{environment}`
 
@@ -5732,7 +5754,7 @@ Delete Environment
 
 ## CustomerSupport Requesters
 
-### `elevenlabs.customer_support.requesters.list`
+### `fern.customer_support.requesters.list`
 
 `GET /v1/support/requesters`
 
@@ -5744,7 +5766,7 @@ List Support Requesters
 - `page_size`
 - `cursor`
 
-### `elevenlabs.customer_support.requesters.sync_slack`
+### `fern.customer_support.requesters.sync_slack`
 
 `POST /v1/support/requesters/sync/slack`
 
@@ -5756,7 +5778,7 @@ Sync Slack Requesters
 
 ## CustomerSupport SLAPolicies
 
-### `elevenlabs.customer_support.sla_policies.list`
+### `fern.customer_support.sla_policies.list`
 
 `GET /v1/support/sla-policies`
 
@@ -5768,7 +5790,7 @@ List Ticket Sla Policies
 - `page_size`
 - `cursor`
 
-### `elevenlabs.customer_support.sla_policies.create`
+### `fern.customer_support.sla_policies.create`
 
 `POST /v1/support/sla-policies`
 
@@ -5780,7 +5802,7 @@ Create Ticket Sla Policy
 - `description`
 - `targets` (required)
 
-### `elevenlabs.customer_support.sla_policies.get`
+### `fern.customer_support.sla_policies.get`
 
 `GET /v1/support/sla-policies/{policy_id}`
 
@@ -5790,7 +5812,7 @@ Get Ticket Sla Policy
 
 - `policy_id` (required)
 
-### `elevenlabs.customer_support.sla_policies.update`
+### `fern.customer_support.sla_policies.update`
 
 `PATCH /v1/support/sla-policies/{policy_id}`
 
@@ -5806,7 +5828,7 @@ Update Ticket Sla Policy
 
 ## CustomerSupport Tickets
 
-### `elevenlabs.customer_support.tickets.list`
+### `fern.customer_support.tickets.list`
 
 `GET /v1/support/tickets`
 
@@ -5828,7 +5850,7 @@ List Tickets
 - `sort_by`
 - `sort_direction`
 
-### `elevenlabs.customer_support.tickets.create`
+### `fern.customer_support.tickets.create`
 
 `POST /v1/support/tickets`
 
@@ -5847,7 +5869,7 @@ Create Ticket
 - `secondary_assignee`
 - `subscribers`
 
-### `elevenlabs.customer_support.tickets.create_message`
+### `fern.customer_support.tickets.create_message`
 
 `POST /v1/support/tickets/{ticket_id}/messages`
 
@@ -5861,7 +5883,7 @@ Create Ticket Message
 - `visibility` (required)
 - `status`
 
-### `elevenlabs.customer_support.tickets.get`
+### `fern.customer_support.tickets.get`
 
 `GET /v1/support/tickets/{ticket_id}`
 
@@ -5871,7 +5893,7 @@ Get Ticket
 
 - `ticket_id` (required)
 
-### `elevenlabs.customer_support.tickets.update`
+### `fern.customer_support.tickets.update`
 
 `PATCH /v1/support/tickets/{ticket_id}`
 
@@ -5889,7 +5911,7 @@ Update Ticket
 - `secondary_assignee`
 - `subscribers`
 
-### `elevenlabs.customer_support.tickets.delete`
+### `fern.customer_support.tickets.delete`
 
 `DELETE /v1/support/tickets/{ticket_id}`
 
@@ -5901,7 +5923,7 @@ Delete Ticket
 
 ## Agents Realtime
 
-### `elevenlabs.agents.realtime.list_conversation_groups`
+### `fern.agents.realtime.list_conversation_groups`
 
 `GET /v1/convai/realtime/conversation-groups`
 
@@ -5913,7 +5935,7 @@ List Realtime Conversation Groups
 - `search`
 - `cursor`
 
-### `elevenlabs.agents.realtime.create_conversation_group`
+### `fern.agents.realtime.create_conversation_group`
 
 `POST /v1/convai/realtime/conversation-groups`
 
@@ -5924,7 +5946,7 @@ Create Realtime Conversation Group
 - `title` (required)
 - `description`
 
-### `elevenlabs.agents.realtime.get_conversation_group`
+### `fern.agents.realtime.get_conversation_group`
 
 `GET /v1/convai/realtime/conversation-groups/{conversation_group_id}`
 
@@ -5934,7 +5956,7 @@ Get Realtime Conversation Group
 
 - `conversation_group_id` (required)
 
-### `elevenlabs.agents.realtime.update_conversation_group`
+### `fern.agents.realtime.update_conversation_group`
 
 `PATCH /v1/convai/realtime/conversation-groups/{conversation_group_id}`
 
@@ -5946,7 +5968,7 @@ Update Realtime Conversation Group
 - `title`
 - `description`
 
-### `elevenlabs.agents.realtime.delete_conversation_group`
+### `fern.agents.realtime.delete_conversation_group`
 
 `DELETE /v1/convai/realtime/conversation-groups/{conversation_group_id}`
 
@@ -5956,7 +5978,7 @@ Delete Realtime Conversation Group
 
 - `conversation_group_id` (required)
 
-### `elevenlabs.agents.realtime.set_conversation_group`
+### `fern.agents.realtime.set_conversation_group`
 
 `PUT /v1/convai/realtime/conversations/{conversation_id}/conversation-group`
 
@@ -5967,7 +5989,7 @@ Set Realtime Conversation Group
 - `conversation_id` (required)
 - `conversation_group_id` (required)
 
-### `elevenlabs.agents.realtime.clear_conversation_group`
+### `fern.agents.realtime.clear_conversation_group`
 
 `DELETE /v1/convai/realtime/conversations/{conversation_id}/conversation-group`
 
@@ -5977,7 +5999,7 @@ Clear Realtime Conversation Group
 
 - `conversation_id` (required)
 
-### `elevenlabs.agents.realtime.create_client_secret`
+### `fern.agents.realtime.create_client_secret`
 
 `POST /v1/convai/realtime/client_secrets`
 
@@ -5990,7 +6012,7 @@ Create Realtime Client Secret
 
 ## Music CompositionPlan
 
-### `elevenlabs.music.composition_plan.create`
+### `fern.music.composition_plan.create`
 
 `POST /v1/music/plan`
 
@@ -6006,7 +6028,7 @@ Generate Composition Plan
 
 ## Music Finetunes
 
-### `elevenlabs.music.finetunes.list`
+### `fern.music.finetunes.list`
 
 `GET /v1/music/finetunes`
 
@@ -6021,7 +6043,7 @@ Get Music Finetunes
 - `sort`
 - `sort_direction`
 
-### `elevenlabs.music.finetunes.create`
+### `fern.music.finetunes.create`
 
 `POST /v1/music/finetunes`
 
@@ -6036,7 +6058,7 @@ Create Music Finetune
 - `visibility`
 - `model_id`
 
-### `elevenlabs.music.finetunes.get`
+### `fern.music.finetunes.get`
 
 `GET /v1/music/finetunes/{finetune_id}`
 
@@ -6046,7 +6068,7 @@ Get Music Finetune
 
 - `finetune_id` (required)
 
-### `elevenlabs.music.finetunes.update`
+### `fern.music.finetunes.update`
 
 `PATCH /v1/music/finetunes/{finetune_id}`
 
@@ -6060,7 +6082,7 @@ Update Music Finetune
 - `primary_genre`
 - `visibility`
 
-### `elevenlabs.music.finetunes.delete`
+### `fern.music.finetunes.delete`
 
 `DELETE /v1/music/finetunes/{finetune_id}`
 
@@ -6072,7 +6094,7 @@ Delete Music Finetune
 
 ## Productions Orders
 
-### `elevenlabs.productions.orders.list`
+### `fern.productions.orders.list`
 
 `GET /v1/productions/orders`
 
@@ -6086,7 +6108,7 @@ List Orders
 - `start_date`
 - `end_date`
 
-### `elevenlabs.productions.orders.create`
+### `fern.productions.orders.create`
 
 `POST /v1/productions/orders`
 
@@ -6096,7 +6118,7 @@ Create Order
 
 - `sandbox`
 
-### `elevenlabs.productions.orders.get`
+### `fern.productions.orders.get`
 
 `GET /v1/productions/orders/{order_id}`
 
@@ -6106,7 +6128,7 @@ Get Order
 
 - `order_id` (required)
 
-### `elevenlabs.productions.orders.update`
+### `fern.productions.orders.update`
 
 `PATCH /v1/productions/orders/{order_id}`
 
@@ -6117,7 +6139,7 @@ Update Order
 - `order_id` (required)
 - `request` (required)
 
-### `elevenlabs.productions.orders.submit`
+### `fern.productions.orders.submit`
 
 `POST /v1/productions/orders/{order_id}/submit`
 
@@ -6129,7 +6151,7 @@ Submit Order
 
 ## Productions Orders Media
 
-### `elevenlabs.productions.orders.media.register`
+### `fern.productions.orders.media.register`
 
 `POST /v1/productions/orders/{order_id}/media`
 
@@ -6144,7 +6166,7 @@ Register Media
 - `media_url_filename`
 - `media_url_content_type`
 
-### `elevenlabs.productions.orders.media.get`
+### `fern.productions.orders.media.get`
 
 `GET /v1/productions/orders/{order_id}/media/{media_id}`
 
@@ -6157,7 +6179,7 @@ Get Media Info
 
 ## Productions Orders Items
 
-### `elevenlabs.productions.orders.items.upsert`
+### `fern.productions.orders.items.upsert`
 
 `POST /v1/productions/orders/{order_id}/items`
 
@@ -6168,7 +6190,7 @@ Upsert Order Item
 - `order_id` (required)
 - `request` (required)
 
-### `elevenlabs.productions.orders.items.remove`
+### `fern.productions.orders.items.remove`
 
 `DELETE /v1/productions/orders/{order_id}/items/{item_id}`
 
@@ -6181,7 +6203,7 @@ Remove Order Item
 
 ## Productions Orders Deliverables
 
-### `elevenlabs.productions.orders.deliverables.list`
+### `fern.productions.orders.deliverables.list`
 
 `GET /v1/productions/orders/{order_id}/deliverables`
 
@@ -6193,7 +6215,7 @@ Get Order Deliverables
 
 ## Productions Orders Languages
 
-### `elevenlabs.productions.orders.languages.list`
+### `fern.productions.orders.languages.list`
 
 `GET /v1/productions/orders/languages/{order_item_kind}`
 
@@ -6205,7 +6227,7 @@ Get Available Languages
 
 ## Voices Pvc
 
-### `elevenlabs.voices.pvc.create`
+### `fern.voices.pvc.create`
 
 `POST /v1/voices/pvc`
 
@@ -6218,7 +6240,7 @@ Create PVC voice
 - `description`
 - `labels`
 
-### `elevenlabs.voices.pvc.update`
+### `fern.voices.pvc.update`
 
 `POST /v1/voices/pvc/{voice_id}`
 
@@ -6232,7 +6254,7 @@ Edit Pvc Voice
 - `description`
 - `labels`
 
-### `elevenlabs.voices.pvc.train`
+### `fern.voices.pvc.train`
 
 `POST /v1/voices/pvc/{voice_id}/train`
 
@@ -6245,7 +6267,7 @@ Run Pvc Training
 
 ## Voices Pvc Samples Waveform
 
-### `elevenlabs.voices.pvc.samples.waveform.get`
+### `fern.voices.pvc.samples.waveform.get`
 
 `GET /v1/voices/pvc/{voice_id}/samples/{sample_id}/waveform`
 
@@ -6258,7 +6280,7 @@ Retrieve Voice Sample Visual Waveform
 
 ## Voices Pvc Samples Speakers
 
-### `elevenlabs.voices.pvc.samples.speakers.get`
+### `fern.voices.pvc.samples.speakers.get`
 
 `GET /v1/voices/pvc/{voice_id}/samples/{sample_id}/speakers`
 
@@ -6269,7 +6291,7 @@ Retrieve Speaker Separation Status
 - `voice_id` (required)
 - `sample_id` (required)
 
-### `elevenlabs.voices.pvc.samples.speakers.separate`
+### `fern.voices.pvc.samples.speakers.separate`
 
 `POST /v1/voices/pvc/{voice_id}/samples/{sample_id}/separate-speakers`
 
@@ -6282,7 +6304,7 @@ Start Speaker Separation
 
 ## Voices Pvc Verification Captcha
 
-### `elevenlabs.voices.pvc.verification.captcha.get`
+### `fern.voices.pvc.verification.captcha.get`
 
 `GET /v1/voices/pvc/{voice_id}/captcha`
 
@@ -6292,7 +6314,7 @@ Get Pvc Voice Captcha
 
 - `voice_id` (required)
 
-### `elevenlabs.voices.pvc.verification.captcha.verify`
+### `fern.voices.pvc.verification.captcha.verify`
 
 `POST /v1/voices/pvc/{voice_id}/captcha`
 
@@ -6305,7 +6327,7 @@ Verify Pvc Voice Captcha
 
 ## Voices Pvc Verification
 
-### `elevenlabs.voices.pvc.verification.request`
+### `fern.voices.pvc.verification.request`
 
 `POST /v1/voices/pvc/{voice_id}/verification`
 
@@ -6319,7 +6341,7 @@ Request Manual Verification
 
 ## Flows Video
 
-### `elevenlabs.flows.video.list`
+### `fern.flows.video.list`
 
 `GET /v1/flows/video`
 
@@ -6332,13 +6354,13 @@ List Video Generations
 - `status`
 - `model_id`
 
-### `elevenlabs.flows.video.create`
+### `fern.flows.video.create`
 
 `POST /v1/flows/video`
 
 Create Video Generation
 
-### `elevenlabs.flows.video.get`
+### `fern.flows.video.get`
 
 `GET /v1/flows/video/{generation_id}`
 
@@ -6350,7 +6372,7 @@ Get Video Generation
 
 ## Flows Image
 
-### `elevenlabs.flows.image.list`
+### `fern.flows.image.list`
 
 `GET /v1/flows/image`
 
@@ -6363,13 +6385,13 @@ List Image Generations
 - `status`
 - `model_id`
 
-### `elevenlabs.flows.image.create`
+### `fern.flows.image.create`
 
 `POST /v1/flows/image`
 
 Create Image Generation
 
-### `elevenlabs.flows.image.get`
+### `fern.flows.image.get`
 
 `GET /v1/flows/image/{generation_id}`
 
@@ -6381,7 +6403,7 @@ Get Image Generation
 
 ## Flows Templates Runs
 
-### `elevenlabs.flows.templates.runs.list`
+### `fern.flows.templates.runs.list`
 
 `GET /v1/flows/templates/{template_id}/runs`
 
@@ -6394,7 +6416,7 @@ List Template Runs
 - `page_size`
 - `version_id`
 
-### `elevenlabs.flows.templates.runs.create`
+### `fern.flows.templates.runs.create`
 
 `POST /v1/flows/templates/{template_id}/runs`
 
@@ -6407,7 +6429,7 @@ Create Template Run
 - `version_id`
 - `webhook`
 
-### `elevenlabs.flows.templates.runs.get`
+### `fern.flows.templates.runs.get`
 
 `GET /v1/flows/templates/{template_id}/runs/{run_id}`
 
@@ -6420,7 +6442,7 @@ Get Template Run
 
 ## Flows Templates
 
-### `elevenlabs.flows.templates.list`
+### `fern.flows.templates.list`
 
 `GET /v1/flows/templates`
 
@@ -6433,7 +6455,7 @@ List Templates
 - `versions_per_template`
 - `search`
 
-### `elevenlabs.flows.templates.get`
+### `fern.flows.templates.get`
 
 `GET /v1/flows/templates/{template_id}`
 
@@ -6446,7 +6468,7 @@ Get Template
 
 ## Assets
 
-### `elevenlabs.assets.list`
+### `fern.assets.list`
 
 `GET /v1/assets`
 
@@ -6458,7 +6480,7 @@ List Assets
 - `cursor`
 - `search`
 
-### `elevenlabs.assets.create`
+### `fern.assets.create`
 
 `POST /v1/assets`
 
@@ -6469,7 +6491,7 @@ Upload Asset
 - `asset` (required)
 - `name` (required)
 
-### `elevenlabs.assets.get`
+### `fern.assets.get`
 
 `GET /v1/assets/{asset_id}`
 
@@ -6479,7 +6501,7 @@ Get Asset
 
 - `asset_id` (required)
 
-### `elevenlabs.assets.delete`
+### `fern.assets.delete`
 
 `DELETE /v1/assets/{asset_id}`
 
@@ -6489,7 +6511,7 @@ Delete Asset
 
 - `asset_id` (required)
 
-### `elevenlabs.assets.list`
+### `fern.assets.list`
 
 `GET /v1/reception/assets`
 
@@ -6499,7 +6521,7 @@ Get All Assets
 
 - `xi_workspace_id` (required)
 
-### `elevenlabs.assets.create`
+### `fern.assets.create`
 
 `POST /v1/reception/assets`
 
@@ -6518,7 +6540,7 @@ Create Asset
 - `location_id`
 - `customer_facing_name`
 
-### `elevenlabs.assets.get`
+### `fern.assets.get`
 
 `GET /v1/reception/assets/{asset_id}`
 
@@ -6529,7 +6551,7 @@ Get Asset
 - `asset_id` (required)
 - `xi_workspace_id` (required)
 
-### `elevenlabs.assets.update`
+### `fern.assets.update`
 
 `PUT /v1/reception/assets/{asset_id}`
 
@@ -6549,7 +6571,7 @@ Update Asset
 - `location_id`
 - `customer_facing_name`
 
-### `elevenlabs.assets.delete`
+### `fern.assets.delete`
 
 `DELETE /v1/reception/assets/{asset_id}`
 
@@ -6562,7 +6584,7 @@ Delete Asset
 
 ## Workspace Usage
 
-### `elevenlabs.workspace.usage.get_usage_by_product_over_time`
+### `fern.workspace.usage.get_usage_by_product_over_time`
 
 `POST /v1/workspace/analytics/query/usage-by-product-over-time`
 
@@ -6577,7 +6599,7 @@ Get Workspace Usage
 - `filters`
 - `time_zone`
 
-### `elevenlabs.workspace.usage.get_usage`
+### `fern.workspace.usage.get_usage`
 
 `POST /v1/workspace/analytics/usage`
 
@@ -6593,7 +6615,7 @@ Get Workspace Cost Usage
 
 ## Workspace Analytics Requests
 
-### `elevenlabs.workspace.analytics.requests.get`
+### `fern.workspace.analytics.requests.get`
 
 `POST /v1/workspace/analytics/requests`
 
@@ -6610,7 +6632,7 @@ List Api Requests
 
 ## Reception Services
 
-### `elevenlabs.reception.services.list`
+### `fern.reception.services.list`
 
 `GET /v1/reception/services`
 
@@ -6624,7 +6646,7 @@ Get All Services
 - `kind`
 - `xi_workspace_id` (required)
 
-### `elevenlabs.reception.services.create`
+### `fern.reception.services.create`
 
 `POST /v1/reception/services`
 
@@ -6658,7 +6680,7 @@ Create Service
 - `travel_after`
 - `promotions`
 
-### `elevenlabs.reception.services.get`
+### `fern.reception.services.get`
 
 `GET /v1/reception/services/{service_id}`
 
@@ -6669,7 +6691,7 @@ Get Service
 - `service_id` (required)
 - `xi_workspace_id` (required)
 
-### `elevenlabs.reception.services.update`
+### `fern.reception.services.update`
 
 `PUT /v1/reception/services/{service_id}`
 
@@ -6706,7 +6728,7 @@ Update Service
 - `duration_minutes`
 - `price`
 
-### `elevenlabs.reception.services.delete`
+### `fern.reception.services.delete`
 
 `DELETE /v1/reception/services/{service_id}`
 
@@ -6717,7 +6739,7 @@ Delete Service
 - `service_id` (required)
 - `xi_workspace_id` (required)
 
-### `elevenlabs.reception.services.confirm_update`
+### `fern.reception.services.confirm_update`
 
 `POST /v1/reception/services/{service_id}/confirm-update`
 
@@ -6757,7 +6779,7 @@ Confirm Service Update
 
 ## Reception Products
 
-### `elevenlabs.reception.products.list`
+### `fern.reception.products.list`
 
 `GET /v1/reception/products`
 
@@ -6769,7 +6791,7 @@ Get All Products
 - `is_active`
 - `xi_workspace_id` (required)
 
-### `elevenlabs.reception.products.create`
+### `fern.reception.products.create`
 
 `POST /v1/reception/products`
 
@@ -6791,7 +6813,7 @@ Create Product
 - `location_ids`
 - `track_quantity`
 
-### `elevenlabs.reception.products.get`
+### `fern.reception.products.get`
 
 `GET /v1/reception/products/{product_id}`
 
@@ -6802,7 +6824,7 @@ Get Product
 - `product_id` (required)
 - `xi_workspace_id` (required)
 
-### `elevenlabs.reception.products.update`
+### `fern.reception.products.update`
 
 `PUT /v1/reception/products/{product_id}`
 
@@ -6825,7 +6847,7 @@ Update Product
 - `location_ids`
 - `track_quantity`
 
-### `elevenlabs.reception.products.delete`
+### `fern.reception.products.delete`
 
 `DELETE /v1/reception/products/{product_id}`
 
@@ -6838,7 +6860,7 @@ Delete Product
 
 ## Reception Products Stock
 
-### `elevenlabs.reception.products.stock.set`
+### `fern.reception.products.stock.set`
 
 `PATCH /v1/reception/products/{product_id}/stock`
 
@@ -6852,7 +6874,7 @@ Update Product Stock
 - `on_hand` (required)
 - `expected_on_hand` (required)
 
-### `elevenlabs.reception.products.stock.adjust`
+### `fern.reception.products.stock.adjust`
 
 `POST /v1/reception/products/{product_id}/stock/adjust`
 
@@ -6867,7 +6889,7 @@ Adjust Product Stock
 
 ## Reception Staff
 
-### `elevenlabs.reception.staff.list`
+### `fern.reception.staff.list`
 
 `GET /v1/reception/staff`
 
@@ -6877,7 +6899,7 @@ Get All Staff
 
 - `xi_workspace_id` (required)
 
-### `elevenlabs.reception.staff.create`
+### `fern.reception.staff.create`
 
 `POST /v1/reception/staff`
 
@@ -6900,7 +6922,7 @@ Create Staff Member
 - `display_on_booking_page`
 - `customer_facing_name`
 
-### `elevenlabs.reception.staff.get`
+### `fern.reception.staff.get`
 
 `GET /v1/reception/staff/{staff_id}`
 
@@ -6911,7 +6933,7 @@ Get Staff Member
 - `staff_id` (required)
 - `xi_workspace_id` (required)
 
-### `elevenlabs.reception.staff.update`
+### `fern.reception.staff.update`
 
 `PUT /v1/reception/staff/{staff_id}`
 
@@ -6935,7 +6957,7 @@ Update Staff Member
 - `display_on_booking_page`
 - `customer_facing_name`
 
-### `elevenlabs.reception.staff.delete`
+### `fern.reception.staff.delete`
 
 `DELETE /v1/reception/staff/{staff_id}`
 
@@ -6948,7 +6970,7 @@ Delete Staff Member
 
 ## Reception Receptionists
 
-### `elevenlabs.reception.receptionists.list`
+### `fern.reception.receptionists.list`
 
 `GET /v1/reception/customer-facing-agents`
 
@@ -6958,7 +6980,7 @@ List Receptionists
 
 - `xi_workspace_id` (required)
 
-### `elevenlabs.reception.receptionists.update`
+### `fern.reception.receptionists.update`
 
 `PATCH /v1/reception/customer-facing-agents/{agent_id}`
 
@@ -6972,7 +6994,7 @@ Update Receptionist
 - `name`
 - `widget`
 
-### `elevenlabs.reception.receptionists.activate`
+### `fern.reception.receptionists.activate`
 
 `POST /v1/reception/customer-facing-agents/{agent_id}/activate`
 
@@ -6985,7 +7007,7 @@ Activate Receptionist
 
 ## Reception Receptionists TransferRules
 
-### `elevenlabs.reception.receptionists.transfer_rules.create`
+### `fern.reception.receptionists.transfer_rules.create`
 
 `POST /v1/reception/customer-facing-agents/{agent_id}/transfer-rules`
 
@@ -7000,7 +7022,7 @@ Add Transfer Rule
 - `condition` (required)
 - `post_dial_digits`
 
-### `elevenlabs.reception.receptionists.transfer_rules.update`
+### `fern.reception.receptionists.transfer_rules.update`
 
 `PUT /v1/reception/customer-facing-agents/{agent_id}/transfer-rules/{rule_id}`
 
@@ -7016,7 +7038,7 @@ Update Transfer Rule
 - `condition` (required)
 - `post_dial_digits`
 
-### `elevenlabs.reception.receptionists.transfer_rules.delete`
+### `fern.reception.receptionists.transfer_rules.delete`
 
 `DELETE /v1/reception/customer-facing-agents/{agent_id}/transfer-rules/{rule_id}`
 
@@ -7030,7 +7052,7 @@ Delete Transfer Rule
 
 ## Reception PronunciationRules
 
-### `elevenlabs.reception.pronunciation_rules.get`
+### `fern.reception.pronunciation_rules.get`
 
 `GET /v1/reception/pronunciation-rules`
 
@@ -7040,7 +7062,7 @@ Get Pronunciation Rules
 
 - `xi_workspace_id` (required)
 
-### `elevenlabs.reception.pronunciation_rules.set`
+### `fern.reception.pronunciation_rules.set`
 
 `PUT /v1/reception/pronunciation-rules`
 
@@ -7053,7 +7075,7 @@ Set Pronunciation Rules
 
 ## Reception Holidays
 
-### `elevenlabs.reception.holidays.list`
+### `fern.reception.holidays.list`
 
 `GET /v1/reception/holidays`
 
@@ -7068,7 +7090,7 @@ Get All Holidays
 - `location_id`
 - `xi_workspace_id` (required)
 
-### `elevenlabs.reception.holidays.create`
+### `fern.reception.holidays.create`
 
 `POST /v1/reception/holidays`
 
@@ -7087,7 +7109,7 @@ Create Holiday
 - `location_id`
 - `reason`
 
-### `elevenlabs.reception.holidays.get`
+### `fern.reception.holidays.get`
 
 `GET /v1/reception/holidays/{holiday_id}`
 
@@ -7098,7 +7120,7 @@ Get Holiday
 - `holiday_id` (required)
 - `xi_workspace_id` (required)
 
-### `elevenlabs.reception.holidays.update`
+### `fern.reception.holidays.update`
 
 `PUT /v1/reception/holidays/{holiday_id}`
 
@@ -7118,7 +7140,7 @@ Update Holiday
 - `location_id`
 - `reason`
 
-### `elevenlabs.reception.holidays.delete`
+### `fern.reception.holidays.delete`
 
 `DELETE /v1/reception/holidays/{holiday_id}`
 
@@ -7131,7 +7153,7 @@ Delete Holiday
 
 ## Reception Locations
 
-### `elevenlabs.reception.locations.list`
+### `fern.reception.locations.list`
 
 `GET /v1/reception/locations`
 
@@ -7141,7 +7163,7 @@ List Locations
 
 - `xi_workspace_id` (required)
 
-### `elevenlabs.reception.locations.create`
+### `fern.reception.locations.create`
 
 `POST /v1/reception/locations`
 
@@ -7158,7 +7180,7 @@ Create Location
 - `max_concurrent_appointments`
 - `is_active`
 
-### `elevenlabs.reception.locations.get`
+### `fern.reception.locations.get`
 
 `GET /v1/reception/locations/{location_id}`
 
@@ -7169,7 +7191,7 @@ Get Location
 - `location_id` (required)
 - `xi_workspace_id` (required)
 
-### `elevenlabs.reception.locations.update`
+### `fern.reception.locations.update`
 
 `PUT /v1/reception/locations/{location_id}`
 
@@ -7187,7 +7209,7 @@ Update Location
 - `max_concurrent_appointments`
 - `is_active`
 
-### `elevenlabs.reception.locations.delete`
+### `fern.reception.locations.delete`
 
 `DELETE /v1/reception/locations/{location_id}`
 
@@ -7200,7 +7222,7 @@ Delete Location
 
 ## Reception BusinessProfile
 
-### `elevenlabs.reception.business_profile.get`
+### `fern.reception.business_profile.get`
 
 `GET /v1/reception/agent-info`
 
@@ -7210,7 +7232,7 @@ Get Business Profile
 
 - `xi_workspace_id` (required)
 
-### `elevenlabs.reception.business_profile.update`
+### `fern.reception.business_profile.update`
 
 `PUT /v1/reception/agent-info`
 
@@ -7229,7 +7251,7 @@ Update Business Profile
 
 ## Reception KnowledgeSources
 
-### `elevenlabs.reception.knowledge_sources.list`
+### `fern.reception.knowledge_sources.list`
 
 `GET /v1/reception/knowledge-sources`
 
@@ -7239,7 +7261,7 @@ List Knowledge Sources
 
 - `xi_workspace_id` (required)
 
-### `elevenlabs.reception.knowledge_sources.upload`
+### `fern.reception.knowledge_sources.upload`
 
 `POST /v1/reception/knowledge-sources`
 
@@ -7250,7 +7272,7 @@ Upload Knowledge Source
 - `xi_workspace_id` (required)
 - `file` (required)
 
-### `elevenlabs.reception.knowledge_sources.get`
+### `fern.reception.knowledge_sources.get`
 
 `GET /v1/reception/knowledge-sources/{source_id}`
 
@@ -7261,7 +7283,7 @@ Get Knowledge Source
 - `source_id` (required)
 - `xi_workspace_id` (required)
 
-### `elevenlabs.reception.knowledge_sources.delete`
+### `fern.reception.knowledge_sources.delete`
 
 `DELETE /v1/reception/knowledge-sources/{source_id}`
 
@@ -7272,7 +7294,7 @@ Delete Knowledge Source
 - `source_id` (required)
 - `xi_workspace_id` (required)
 
-### `elevenlabs.reception.knowledge_sources.add_url`
+### `fern.reception.knowledge_sources.add_url`
 
 `POST /v1/reception/knowledge-sources/urls`
 
@@ -7286,7 +7308,7 @@ Add Url Source
 
 ## Reception Workspaces
 
-### `elevenlabs.reception.workspaces.list`
+### `fern.reception.workspaces.list`
 
 `GET /v1/reception/reseller/workspaces`
 
@@ -7299,7 +7321,7 @@ List Reseller Workspaces
 - `search`
 - `sort`
 
-### `elevenlabs.reception.workspaces.create`
+### `fern.reception.workspaces.create`
 
 `POST /v1/reception/reseller/workspaces`
 
@@ -7317,7 +7339,7 @@ Create Reseller Workspace
 - `metadata`
 - `idempotency_key`
 
-### `elevenlabs.reception.workspaces.update`
+### `fern.reception.workspaces.update`
 
 `PATCH /v1/reception/reseller/workspaces/{workspace_id}`
 
@@ -7328,7 +7350,7 @@ Update Reseller Workspace
 - `workspace_id` (required)
 - `metadata`
 
-### `elevenlabs.reception.workspaces.complete_onboarding`
+### `fern.reception.workspaces.complete_onboarding`
 
 `POST /v1/reception/reseller/workspaces/{workspace_id}/complete-onboarding`
 
@@ -7340,7 +7362,7 @@ Complete Reseller Workspace Onboarding
 
 ## Reception Subscriptions
 
-### `elevenlabs.reception.subscriptions.assign`
+### `fern.reception.subscriptions.assign`
 
 `POST /v1/reception/reseller/workspaces/{workspace_id}/subscription`
 
@@ -7353,7 +7375,7 @@ Assign Reseller Tier
 - `billing_period`
 - `idempotency_key`
 
-### `elevenlabs.reception.subscriptions.change`
+### `fern.reception.subscriptions.change`
 
 `PATCH /v1/reception/reseller/workspaces/{workspace_id}/subscription`
 
@@ -7366,7 +7388,7 @@ Change Reseller Tier
 - `billing_period`
 - `idempotency_key`
 
-### `elevenlabs.reception.subscriptions.unassign`
+### `fern.reception.subscriptions.unassign`
 
 `DELETE /v1/reception/reseller/workspaces/{workspace_id}/subscription`
 
@@ -7376,7 +7398,7 @@ Unassign Reseller Tier
 
 - `workspace_id` (required)
 
-### `elevenlabs.reception.subscriptions.restore`
+### `fern.reception.subscriptions.restore`
 
 `POST /v1/reception/reseller/workspaces/{workspace_id}/subscription/restore`
 
@@ -7386,7 +7408,7 @@ Restore Reseller Subscription
 
 - `workspace_id` (required)
 
-### `elevenlabs.reception.subscriptions.cancel_pending_downgrade`
+### `fern.reception.subscriptions.cancel_pending_downgrade`
 
 `POST /v1/reception/reseller/workspaces/{workspace_id}/subscription/cancel-downgrade`
 
@@ -7398,7 +7420,7 @@ Cancel Reseller Pending Downgrade
 
 ## Reception Tiers
 
-### `elevenlabs.reception.tiers.list`
+### `fern.reception.tiers.list`
 
 `GET /v1/reception/reseller/tier-ladder`
 
@@ -7406,7 +7428,7 @@ List Reseller Tiers
 
 ## Reception Billing
 
-### `elevenlabs.reception.billing.list_invoices`
+### `fern.reception.billing.list_invoices`
 
 `GET /v1/reception/reseller/billing/invoices`
 
@@ -7417,7 +7439,7 @@ List Reseller Invoices
 - `cursor`
 - `page_size`
 
-### `elevenlabs.reception.billing.get_invoice`
+### `fern.reception.billing.get_invoice`
 
 `GET /v1/reception/reseller/billing/invoices/{invoice_id}`
 
@@ -7427,7 +7449,7 @@ Get Reseller Invoice
 
 - `invoice_id` (required)
 
-### `elevenlabs.reception.billing.list_upcoming_payments`
+### `fern.reception.billing.list_upcoming_payments`
 
 `GET /v1/reception/reseller/billing/upcoming`
 

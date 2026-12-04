@@ -1,0 +1,21 @@
+# frozen_string_literal: true
+
+module Fern
+  module Workspace
+    module Types
+      class BodySetWorkspaceThirdPartyDisablingPolicyV1WorkspacesAPIKeysThirdPartyDisablingPost < ::Fern::Internal::Types::Model
+        # `true` forces every key in the workspace to be disable-able by its holder; `false` forbids it for every key; `null` clears the override (per-key values and the plan default apply).
+        field :third_party_disable_allowed, -> { ::Fern::Internal::Types::Boolean }, optional: true, nullable: true
+
+        def self.load(str)
+          coerce(::JSON.parse(str, symbolize_names: true))
+        end
+
+        def self.dump(value)
+          coerced = coerce(value)
+          ::JSON.generate(coerced.nil? || !coerced.respond_to?(:to_h) ? coerced : coerced.to_h)
+        end
+      end
+    end
+  end
+end

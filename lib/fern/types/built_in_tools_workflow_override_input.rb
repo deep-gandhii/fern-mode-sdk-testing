@@ -1,0 +1,31 @@
+# frozen_string_literal: true
+
+module Fern
+  module Types
+    class BuiltInToolsWorkflowOverrideInput < ::Fern::Internal::Types::Model
+      # The transfer to agent tool
+      field :transfer_to_agent, -> { ::Fern::Types::SystemToolConfigInput }, optional: true, nullable: false
+      # The end call tool
+      field :end_call, -> { ::Fern::Types::SystemToolConfigInput }, optional: true, nullable: false
+      # The language detection tool
+      field :language_detection, -> { ::Fern::Types::SystemToolConfigInput }, optional: true, nullable: false
+      # The transfer to number tool
+      field :transfer_to_number, -> { ::Fern::Types::SystemToolConfigInput }, optional: true, nullable: false
+      # The skip turn tool
+      field :skip_turn, -> { ::Fern::Types::SystemToolConfigInput }, optional: true, nullable: false
+      # The play DTMF tool
+      field :play_keypad_touch_tone, -> { ::Fern::Types::SystemToolConfigInput }, optional: true, nullable: false
+      # The voicemail detection tool
+      field :voicemail_detection, -> { ::Fern::Types::SystemToolConfigInput }, optional: true, nullable: false
+
+      def self.load(str)
+        coerce(::JSON.parse(str, symbolize_names: true))
+      end
+
+      def self.dump(value)
+        coerced = coerce(value)
+        ::JSON.generate(coerced.nil? || !coerced.respond_to?(:to_h) ? coerced : coerced.to_h)
+      end
+    end
+  end
+end
