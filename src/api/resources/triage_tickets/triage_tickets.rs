@@ -129,6 +129,11 @@ impl TriageTicketsClient {
         for (key, value) in &config.custom_headers {
             request = request.header(key.as_str(), value.as_str());
         }
+        request = crate::core::HttpClient::apply_identification_headers(
+            request,
+            &config,
+            options.as_ref(),
+        );
         request = crate::core::auth::apply_auth(&config, request, true);
 
         let response = self
@@ -211,6 +216,11 @@ impl TriageTicketsClient {
         for (key, value) in &config.custom_headers {
             request = request.header(key.as_str(), value.as_str());
         }
+        request = crate::core::HttpClient::apply_identification_headers(
+            request,
+            &config,
+            options.as_ref(),
+        );
         request = crate::core::auth::apply_auth(&config, request, true);
 
         let response = self
@@ -258,6 +268,7 @@ impl TriageTicketsClient {
     ) -> Result<GetAgentConversationTicketsPageResponseModel, crate::error::ApiError> {
         let page_size = request.page_size.clone();
         let agent_id = request.agent_id.clone();
+        let conversation_id = request.conversation_id.clone();
         let status = request.status.clone();
         let sources = request.sources.clone();
         let priorities = request.priorities.clone();
@@ -276,6 +287,9 @@ impl TriageTicketsClient {
         }
         if let Some(val) = &agent_id {
             request = request.query(&[("agent_id", &val.to_string())]);
+        }
+        if let Some(val) = &conversation_id {
+            request = request.query(&[("conversation_id", &val.to_string())]);
         }
         if let Some(val) = &status {
             request = request.query(&[("status", &val.to_string())]);
@@ -336,6 +350,11 @@ impl TriageTicketsClient {
         for (key, value) in &config.custom_headers {
             request = request.header(key.as_str(), value.as_str());
         }
+        request = crate::core::HttpClient::apply_identification_headers(
+            request,
+            &config,
+            options.as_ref(),
+        );
         request = crate::core::auth::apply_auth(&config, request, true);
 
         let response = self
@@ -416,6 +435,11 @@ impl TriageTicketsClient {
         for (key, value) in &config.custom_headers {
             request = request.header(key.as_str(), value.as_str());
         }
+        request = crate::core::HttpClient::apply_identification_headers(
+            request,
+            &config,
+            options.as_ref(),
+        );
         request = crate::core::auth::apply_auth(&config, request, true);
 
         let response = self
@@ -492,6 +516,11 @@ impl TriageTicketsClient {
         for (key, value) in &config.custom_headers {
             request = request.header(key.as_str(), value.as_str());
         }
+        request = crate::core::HttpClient::apply_identification_headers(
+            request,
+            &config,
+            options.as_ref(),
+        );
         request = crate::core::auth::apply_auth(&config, request, true);
 
         let response = self
@@ -566,6 +595,11 @@ impl TriageTicketsClient {
         for (key, value) in &config.custom_headers {
             request = request.header(key.as_str(), value.as_str());
         }
+        request = crate::core::HttpClient::apply_identification_headers(
+            request,
+            &config,
+            options.as_ref(),
+        );
         request = crate::core::auth::apply_auth(&config, request, true);
 
         let response = self
@@ -648,6 +682,11 @@ impl TriageTicketsClient {
         for (key, value) in &config.custom_headers {
             request = request.header(key.as_str(), value.as_str());
         }
+        request = crate::core::HttpClient::apply_identification_headers(
+            request,
+            &config,
+            options.as_ref(),
+        );
         request = crate::core::auth::apply_auth(&config, request, true);
 
         let response = self
@@ -721,6 +760,11 @@ impl TriageTicketsClient {
         for (key, value) in &config.custom_headers {
             request = request.header(key.as_str(), value.as_str());
         }
+        request = crate::core::HttpClient::apply_identification_headers(
+            request,
+            &config,
+            options.as_ref(),
+        );
         request = crate::core::auth::apply_auth(&config, request, true);
 
         let response = self
@@ -795,6 +839,11 @@ impl TriageTicketsClient {
         for (key, value) in &config.custom_headers {
             request = request.header(key.as_str(), value.as_str());
         }
+        request = crate::core::HttpClient::apply_identification_headers(
+            request,
+            &config,
+            options.as_ref(),
+        );
         request = crate::core::auth::apply_auth(&config, request, true);
 
         let response = self
@@ -877,6 +926,11 @@ impl TriageTicketsClient {
         for (key, value) in &config.custom_headers {
             request = request.header(key.as_str(), value.as_str());
         }
+        request = crate::core::HttpClient::apply_identification_headers(
+            request,
+            &config,
+            options.as_ref(),
+        );
         request = crate::core::auth::apply_auth(&config, request, true);
 
         let response = self
@@ -962,6 +1016,11 @@ impl TriageTicketsClient {
         for (key, value) in &config.custom_headers {
             request = request.header(key.as_str(), value.as_str());
         }
+        request = crate::core::HttpClient::apply_identification_headers(
+            request,
+            &config,
+            options.as_ref(),
+        );
         request = crate::core::auth::apply_auth(&config, request, true);
 
         let response = self

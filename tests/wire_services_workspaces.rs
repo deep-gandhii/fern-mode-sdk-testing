@@ -26,6 +26,7 @@ async fn create_sends_the_real_wire_request() {
             "pending_downgrade_at_unix": 123
         },
         "charge_customer": true,
+        "can_delete": true,
         "has_payment_issue": true,
         "owner_email": "value",
         "onboarding_completed_at_unix": 123,
@@ -213,6 +214,7 @@ async fn update_sends_the_real_wire_request() {
             "pending_downgrade_at_unix": 123
         },
         "charge_customer": true,
+        "can_delete": true,
         "has_payment_issue": true,
         "owner_email": "value",
         "onboarding_completed_at_unix": 123,

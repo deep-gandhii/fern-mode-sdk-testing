@@ -13032,6 +13032,49 @@ fn workspace_group_by_name_response_model_round_trips_through_serde() {
 }
 
 #[test]
+fn update_workspace_group_usage_limit_response_model_round_trips_through_serde() {
+    let wire = serde_json::from_str::<serde_json::Value>(
+        r#"{
+        "status": "value"
+    }"#,
+    )
+    .expect("fixture is valid JSON");
+    let decoded: UpdateWorkspaceGroupUsageLimitResponseModel =
+        serde_json::from_value(wire.clone()).expect("wire value should deserialize");
+    assert_eq!(
+        serde_json::to_value(&decoded).expect("model should serialize"),
+        wire
+    );
+}
+
+#[test]
+fn update_workspace_group_usage_limit_request_model_round_trips_through_serde() {
+    let wire = serde_json::from_str::<serde_json::Value>(
+        r#"{
+        "usage_limit": 123
+    }"#,
+    )
+    .expect("fixture is valid JSON");
+    let decoded: UpdateWorkspaceGroupUsageLimitRequestModel =
+        serde_json::from_value(wire.clone()).expect("wire value should deserialize");
+    assert_eq!(
+        serde_json::to_value(&decoded).expect("model should serialize"),
+        wire
+    );
+}
+
+#[test]
+fn usage_limit_round_trips_through_serde() {
+    let wire = serde_json::from_str::<serde_json::Value>(r#"123"#).expect("fixture is valid JSON");
+    let decoded: UsageLimit =
+        serde_json::from_value(wire.clone()).expect("wire value should deserialize");
+    assert_eq!(
+        serde_json::to_value(&decoded).expect("model should serialize"),
+        wire
+    );
+}
+
+#[test]
 fn delete_workspace_group_member_response_model_round_trips_through_serde() {
     let wire = serde_json::from_str::<serde_json::Value>(
         r#"{
@@ -13146,6 +13189,22 @@ fn update_member_request_round_trips_through_serde() {
     )
     .expect("fixture is valid JSON");
     let decoded: UpdateMemberRequest =
+        serde_json::from_value(wire.clone()).expect("wire value should deserialize");
+    assert_eq!(
+        serde_json::to_value(&decoded).expect("model should serialize"),
+        wire
+    );
+}
+
+#[test]
+fn get_member_usage_limit_response_model_round_trips_through_serde() {
+    let wire = serde_json::from_str::<serde_json::Value>(
+        r#"{
+        "usage_limit": 123
+    }"#,
+    )
+    .expect("fixture is valid JSON");
+    let decoded: GetMemberUsageLimitResponseModel =
         serde_json::from_value(wire.clone()).expect("wire value should deserialize");
     assert_eq!(
         serde_json::to_value(&decoded).expect("model should serialize"),
@@ -20687,6 +20746,269 @@ fn client_tool_call_client_event_data_round_trips_through_serde() {
 }
 
 #[test]
+fn context_usage_client_event_round_trips_through_serde() {
+    let wire = serde_json::from_str::<serde_json::Value>(
+        r#"{
+        "context_usage_event": {
+            "event_id": 123,
+            "model": "value",
+            "context_tokens": 123,
+            "context_limit_tokens": 123
+        }
+    }"#,
+    )
+    .expect("fixture is valid JSON");
+    let decoded: ContextUsageClientEvent =
+        serde_json::from_value(wire.clone()).expect("wire value should deserialize");
+    assert_eq!(
+        serde_json::to_value(&decoded).expect("model should serialize"),
+        wire
+    );
+}
+
+#[test]
+fn context_usage_client_event_data_round_trips_through_serde() {
+    let wire = serde_json::from_str::<serde_json::Value>(
+        r#"{
+        "event_id": 123,
+        "model": "value",
+        "context_tokens": 123,
+        "context_limit_tokens": 123
+    }"#,
+    )
+    .expect("fixture is valid JSON");
+    let decoded: ContextUsageClientEventData =
+        serde_json::from_value(wire.clone()).expect("wire value should deserialize");
+    assert_eq!(
+        serde_json::to_value(&decoded).expect("model should serialize"),
+        wire
+    );
+}
+
+#[test]
+fn mcp_tool_call_client_event_round_trips_through_serde() {
+    let wire = serde_json::from_str::<serde_json::Value>(
+        r#"{
+        "mcp_tool_call": {
+            "service_id": "value",
+            "tool_call_id": "value",
+            "tool_name": "value",
+            "tool_description": "value",
+            "parameters": {},
+            "timestamp": "value",
+            "state": "loading"
+        }
+    }"#,
+    )
+    .expect("fixture is valid JSON");
+    let decoded: McpToolCallClientEvent =
+        serde_json::from_value(wire.clone()).expect("wire value should deserialize");
+    assert_eq!(
+        serde_json::to_value(&decoded).expect("model should serialize"),
+        wire
+    );
+}
+
+#[test]
+fn mcp_tool_call_client_event_mcp_tool_call_round_trips_through_serde() {
+    let wire = serde_json::from_str::<serde_json::Value>(
+        r#"{
+        "service_id": "value",
+        "tool_call_id": "value",
+        "tool_name": "value",
+        "tool_description": "value",
+        "parameters": {},
+        "timestamp": "value",
+        "state": "loading"
+    }"#,
+    )
+    .expect("fixture is valid JSON");
+    let decoded: McpToolCallClientEventMcpToolCall =
+        serde_json::from_value(wire.clone()).expect("wire value should deserialize");
+    assert_eq!(
+        serde_json::to_value(&decoded).expect("model should serialize"),
+        wire
+    );
+}
+
+#[test]
+fn mcp_tool_call_client_event_loading_data_round_trips_through_serde() {
+    let wire = serde_json::from_str::<serde_json::Value>(
+        r#"{
+        "service_id": "value",
+        "tool_call_id": "value",
+        "tool_name": "value",
+        "tool_description": "value",
+        "parameters": {},
+        "timestamp": "value"
+    }"#,
+    )
+    .expect("fixture is valid JSON");
+    let decoded: McpToolCallClientEventLoadingData =
+        serde_json::from_value(wire.clone()).expect("wire value should deserialize");
+    assert_eq!(
+        serde_json::to_value(&decoded).expect("model should serialize"),
+        wire
+    );
+}
+
+#[test]
+fn mcp_tool_call_client_event_awaiting_approval_data_round_trips_through_serde() {
+    let wire = serde_json::from_str::<serde_json::Value>(
+        r#"{
+        "service_id": "value",
+        "tool_call_id": "value",
+        "tool_name": "value",
+        "tool_description": "value",
+        "parameters": {},
+        "timestamp": "value",
+        "approval_timeout_secs": 123
+    }"#,
+    )
+    .expect("fixture is valid JSON");
+    let decoded: McpToolCallClientEventAwaitingApprovalData =
+        serde_json::from_value(wire.clone()).expect("wire value should deserialize");
+    assert_eq!(
+        serde_json::to_value(&decoded).expect("model should serialize"),
+        wire
+    );
+}
+
+#[test]
+fn mcp_tool_call_client_event_success_data_round_trips_through_serde() {
+    let wire = serde_json::from_str::<serde_json::Value>(
+        r#"{
+        "service_id": "value",
+        "tool_call_id": "value",
+        "tool_name": "value",
+        "tool_description": "value",
+        "parameters": {},
+        "timestamp": "value",
+        "result": [
+            {}
+        ]
+    }"#,
+    )
+    .expect("fixture is valid JSON");
+    let decoded: McpToolCallClientEventSuccessData =
+        serde_json::from_value(wire.clone()).expect("wire value should deserialize");
+    assert_eq!(
+        serde_json::to_value(&decoded).expect("model should serialize"),
+        wire
+    );
+}
+
+#[test]
+fn mcp_tool_call_client_event_failure_data_round_trips_through_serde() {
+    let wire = serde_json::from_str::<serde_json::Value>(
+        r#"{
+        "service_id": "value",
+        "tool_call_id": "value",
+        "tool_name": "value",
+        "tool_description": "value",
+        "parameters": {},
+        "timestamp": "value",
+        "error_message": "value"
+    }"#,
+    )
+    .expect("fixture is valid JSON");
+    let decoded: McpToolCallClientEventFailureData =
+        serde_json::from_value(wire.clone()).expect("wire value should deserialize");
+    assert_eq!(
+        serde_json::to_value(&decoded).expect("model should serialize"),
+        wire
+    );
+}
+
+#[test]
+fn agent_tool_response_full_payload_streamed_event_round_trips_through_serde() {
+    let wire = serde_json::from_str::<serde_json::Value>(
+        r#"{
+        "agent_tool_response_full_payload": {
+            "tool_name": "value",
+            "tool_call_id": "value",
+            "tool_type": "value",
+            "is_error": true,
+            "is_blocked": true,
+            "event_id": 123,
+            "is_called": true,
+            "full_tool_result": "value",
+            "truncated": true,
+            "status": "success"
+        }
+    }"#,
+    )
+    .expect("fixture is valid JSON");
+    let decoded: AgentToolResponseFullPayloadStreamedEvent =
+        serde_json::from_value(wire.clone()).expect("wire value should deserialize");
+    assert_eq!(
+        serde_json::to_value(&decoded).expect("model should serialize"),
+        wire
+    );
+}
+
+#[test]
+fn agent_tool_response_full_payload_client_event_data_round_trips_through_serde() {
+    let wire = serde_json::from_str::<serde_json::Value>(
+        r#"{
+        "tool_name": "value",
+        "tool_call_id": "value",
+        "tool_type": "value",
+        "is_error": true,
+        "is_blocked": true,
+        "event_id": 123,
+        "is_called": true,
+        "full_tool_result": "value",
+        "truncated": true,
+        "status": "success"
+    }"#,
+    )
+    .expect("fixture is valid JSON");
+    let decoded: AgentToolResponseFullPayloadClientEventData =
+        serde_json::from_value(wire.clone()).expect("wire value should deserialize");
+    assert_eq!(
+        serde_json::to_value(&decoded).expect("model should serialize"),
+        wire
+    );
+}
+
+#[test]
+fn agent_response_metadata_streamed_event_round_trips_through_serde() {
+    let wire = serde_json::from_str::<serde_json::Value>(
+        r#"{
+        "agent_response_metadata_event": {
+            "metadata": {},
+            "event_id": 123
+        }
+    }"#,
+    )
+    .expect("fixture is valid JSON");
+    let decoded: AgentResponseMetadataStreamedEvent =
+        serde_json::from_value(wire.clone()).expect("wire value should deserialize");
+    assert_eq!(
+        serde_json::to_value(&decoded).expect("model should serialize"),
+        wire
+    );
+}
+
+#[test]
+fn agent_response_metadata_client_event_data_round_trips_through_serde() {
+    let wire = serde_json::from_str::<serde_json::Value>(
+        r#"{
+        "metadata": {},
+        "event_id": 123
+    }"#,
+    )
+    .expect("fixture is valid JSON");
+    let decoded: AgentResponseMetadataClientEventData =
+        serde_json::from_value(wire.clone()).expect("wire value should deserialize");
+    assert_eq!(
+        serde_json::to_value(&decoded).expect("model should serialize"),
+        wire
+    );
+}
+
+#[test]
 fn send_conversation_message_stream_request_round_trips_through_serde() {
     let wire = serde_json::from_str::<serde_json::Value>(
         r#"{
@@ -23211,6 +23533,7 @@ fn body_create_agent_v1_convai_agents_create_post_round_trips_through_serde() {
                                 "trigger_action": {
                                     "type": "end_call"
                                 },
+                                "include_rationale": true,
                                 "evaluate_full_response_only": true
                             }
                         ]
@@ -29574,6 +29897,7 @@ fn agent_platform_settings_request_model_round_trips_through_serde() {
                             "trigger_action": {
                                 "type": "end_call"
                             },
+                            "include_rationale": true,
                             "evaluate_full_response_only": true
                         }
                     ]
@@ -30941,6 +31265,7 @@ fn guardrails_v1_input_round_trips_through_serde() {
                         "trigger_action": {
                             "type": "end_call"
                         },
+                        "include_rationale": true,
                         "evaluate_full_response_only": true
                     }
                 ]
@@ -31158,6 +31483,7 @@ fn custom_guardrail_input_round_trips_through_serde() {
                     "trigger_action": {
                         "type": "end_call"
                     },
+                    "include_rationale": true,
                     "evaluate_full_response_only": true
                 }
             ]
@@ -31189,6 +31515,7 @@ fn custom_guardrails_config_input_round_trips_through_serde() {
                 "trigger_action": {
                     "type": "end_call"
                 },
+                "include_rationale": true,
                 "evaluate_full_response_only": true
             }
         ]
@@ -31217,6 +31544,7 @@ fn custom_guardrail_config_round_trips_through_serde() {
         "trigger_action": {
             "type": "end_call"
         },
+        "include_rationale": true,
         "evaluate_full_response_only": true
     }"#,
     )
@@ -37703,6 +38031,7 @@ fn get_agent_response_model_round_trips_through_serde() {
                                 "trigger_action": {
                                     "type": "end_call"
                                 },
+                                "include_rationale": true,
                                 "evaluate_full_response_only": true
                             }
                         ]
@@ -38389,6 +38718,7 @@ fn agent_platform_settings_response_model_round_trips_through_serde() {
                             "trigger_action": {
                                 "type": "end_call"
                             },
+                            "include_rationale": true,
                             "evaluate_full_response_only": true
                         }
                     ]
@@ -38804,6 +39134,7 @@ fn guardrails_v1_output_round_trips_through_serde() {
                         "trigger_action": {
                             "type": "end_call"
                         },
+                        "include_rationale": true,
                         "evaluate_full_response_only": true
                     }
                 ]
@@ -38902,6 +39233,7 @@ fn custom_guardrail_output_round_trips_through_serde() {
                     "trigger_action": {
                         "type": "end_call"
                     },
+                    "include_rationale": true,
                     "evaluate_full_response_only": true
                 }
             ]
@@ -38933,6 +39265,7 @@ fn custom_guardrails_config_output_round_trips_through_serde() {
                 "trigger_action": {
                     "type": "end_call"
                 },
+                "include_rationale": true,
                 "evaluate_full_response_only": true
             }
         ]
@@ -47324,6 +47657,7 @@ fn update_agent_request_round_trips_through_serde() {
                                 "trigger_action": {
                                     "type": "end_call"
                                 },
+                                "include_rationale": true,
                                 "evaluate_full_response_only": true
                             }
                         ]
@@ -52351,6 +52685,7 @@ fn run_agent_tests_request_model_round_trips_through_serde() {
                                     "trigger_action": {
                                         "type": "end_call"
                                     },
+                                    "include_rationale": true,
                                     "evaluate_full_response_only": true
                                 }
                             ]
@@ -53713,6 +54048,7 @@ fn adhoc_agent_config_override_for_test_request_model_round_trips_through_serde(
                                 "trigger_action": {
                                     "type": "end_call"
                                 },
+                                "include_rationale": true,
                                 "evaluate_full_response_only": true
                             }
                         ]
@@ -63512,6 +63848,7 @@ fn resubmit_tests_request_model_round_trips_through_serde() {
                                     "trigger_action": {
                                         "type": "end_call"
                                     },
+                                    "include_rationale": true,
                                     "evaluate_full_response_only": true
                                 }
                             ]
@@ -72977,6 +73314,7 @@ fn merge_preview_response_model_round_trips_through_serde() {
                                 "trigger_action": {
                                     "type": "end_call"
                                 },
+                                "include_rationale": true,
                                 "evaluate_full_response_only": true
                             }
                         ]
@@ -83000,6 +83338,72 @@ fn gpt_image25_flare_request_round_trips_through_serde() {
 }
 
 #[test]
+fn gpt_image26_sunburst_request_round_trips_through_serde() {
+    let wire = serde_json::from_str::<serde_json::Value>(
+        r#"{
+        "webhook": {
+            "type": "all"
+        },
+        "prompt": "value",
+        "images": [
+            {
+                "type": "generation",
+                "generation_id": "value"
+            }
+        ],
+        "mask": {
+            "type": "generation",
+            "generation_id": "value"
+        },
+        "quality": "low",
+        "aspect_ratio": "auto",
+        "resolution": "1K",
+        "background": "transparent"
+    }"#,
+    )
+    .expect("fixture is valid JSON");
+    let decoded: GptImage26SunburstRequest =
+        serde_json::from_value(wire.clone()).expect("wire value should deserialize");
+    assert_eq!(
+        serde_json::to_value(&decoded).expect("model should serialize"),
+        wire
+    );
+}
+
+#[test]
+fn gpt_image26_flare_request_round_trips_through_serde() {
+    let wire = serde_json::from_str::<serde_json::Value>(
+        r#"{
+        "webhook": {
+            "type": "all"
+        },
+        "prompt": "value",
+        "images": [
+            {
+                "type": "generation",
+                "generation_id": "value"
+            }
+        ],
+        "mask": {
+            "type": "generation",
+            "generation_id": "value"
+        },
+        "quality": "low",
+        "aspect_ratio": "auto",
+        "resolution": "1K",
+        "background": "transparent"
+    }"#,
+    )
+    .expect("fixture is valid JSON");
+    let decoded: GptImage26FlareRequest =
+        serde_json::from_value(wire.clone()).expect("wire value should deserialize");
+    assert_eq!(
+        serde_json::to_value(&decoded).expect("model should serialize"),
+        wire
+    );
+}
+
+#[test]
 fn gemini25_flash_image_request_round_trips_through_serde() {
     let wire = serde_json::from_str::<serde_json::Value>(
         r#"{
@@ -86026,6 +86430,7 @@ fn reseller_workspaces_response_round_trips_through_serde() {
                     "pending_downgrade_at_unix": 123
                 },
                 "charge_customer": true,
+                "can_delete": true,
                 "has_payment_issue": true,
                 "owner_email": "value",
                 "onboarding_completed_at_unix": 123,
@@ -86068,6 +86473,7 @@ fn reseller_workspace_summary_round_trips_through_serde() {
             "pending_downgrade_at_unix": 123
         },
         "charge_customer": true,
+        "can_delete": true,
         "has_payment_issue": true,
         "owner_email": "value",
         "onboarding_completed_at_unix": 123,
@@ -86127,6 +86533,7 @@ fn provision_reseller_workspace_response_round_trips_through_serde() {
             "pending_downgrade_at_unix": 123
         },
         "charge_customer": true,
+        "can_delete": true,
         "has_payment_issue": true,
         "owner_email": "value",
         "onboarding_completed_at_unix": 123,
@@ -87214,6 +87621,28 @@ fn v1_speech_to_text_realtime_entity_redaction_round_trips_through_serde() {
 }
 
 #[test]
+fn send_audio_chunk_round_trips_through_serde() {
+    let wire = serde_json::from_str::<serde_json::Value>(
+        r#"{
+        "message_type": "value",
+        "audio_base_64": "value",
+        "commit": true,
+        "previous_text": "value",
+        "keyterm_library": [
+            "value"
+        ]
+    }"#,
+    )
+    .expect("fixture is valid JSON");
+    let decoded: SendAudioChunk =
+        serde_json::from_value(wire.clone()).expect("wire value should deserialize");
+    assert_eq!(
+        serde_json::to_value(&decoded).expect("model should serialize"),
+        wire
+    );
+}
+
+#[test]
 fn input_audio_chunk_round_trips_through_serde() {
     let wire = serde_json::from_str::<serde_json::Value>(
         r#"{
@@ -87228,6 +87657,25 @@ fn input_audio_chunk_round_trips_through_serde() {
     )
     .expect("fixture is valid JSON");
     let decoded: InputAudioChunk =
+        serde_json::from_value(wire.clone()).expect("wire value should deserialize");
+    assert_eq!(
+        serde_json::to_value(&decoded).expect("model should serialize"),
+        wire
+    );
+}
+
+#[test]
+fn update_keyterms_round_trips_through_serde() {
+    let wire = serde_json::from_str::<serde_json::Value>(
+        r#"{
+        "message_type": "value",
+        "keyterms": [
+            "value"
+        ]
+    }"#,
+    )
+    .expect("fixture is valid JSON");
+    let decoded: UpdateKeyterms =
         serde_json::from_value(wire.clone()).expect("wire value should deserialize");
     assert_eq!(
         serde_json::to_value(&decoded).expect("model should serialize"),
@@ -87773,6 +88221,41 @@ fn scribe_warning_round_trips_through_serde() {
     )
     .expect("fixture is valid JSON");
     let decoded: ScribeWarning =
+        serde_json::from_value(wire.clone()).expect("wire value should deserialize");
+    assert_eq!(
+        serde_json::to_value(&decoded).expect("model should serialize"),
+        wire
+    );
+}
+
+#[test]
+fn keyterms_updated_round_trips_through_serde() {
+    let wire = serde_json::from_str::<serde_json::Value>(
+        r#"{
+        "message_type": "keyterms_updated",
+        "keyterm_count": 123
+    }"#,
+    )
+    .expect("fixture is valid JSON");
+    let decoded: KeytermsUpdated =
+        serde_json::from_value(wire.clone()).expect("wire value should deserialize");
+    assert_eq!(
+        serde_json::to_value(&decoded).expect("model should serialize"),
+        wire
+    );
+}
+
+#[test]
+fn keyterms_update_rejected_round_trips_through_serde() {
+    let wire = serde_json::from_str::<serde_json::Value>(
+        r#"{
+        "message_type": "keyterms_update_rejected",
+        "reason": "too_many_terms",
+        "detail": "value"
+    }"#,
+    )
+    .expect("fixture is valid JSON");
+    let decoded: KeytermsUpdateRejected =
         serde_json::from_value(wire.clone()).expect("wire value should deserialize");
     assert_eq!(
         serde_json::to_value(&decoded).expect("model should serialize"),
@@ -98159,6 +98642,11 @@ fn workspace_group_permission_variants_round_trip_through_serde() {
                 .expect("fixture is valid JSON"),
         ),
         (
+            WorkspaceGroupPermission::UsageLimitsManage,
+            serde_json::from_str::<serde_json::Value>(r#""usage_limits_manage""#)
+                .expect("fixture is valid JSON"),
+        ),
+        (
             WorkspaceGroupPermission::AllResourcesAccess,
             serde_json::from_str::<serde_json::Value>(r#""all_resources_access""#)
                 .expect("fixture is valid JSON"),
@@ -99647,6 +100135,36 @@ fn conversation_initiation_source_variants_round_trip_through_serde() {
         (
             ConversationInitiationSource::PythonSdk,
             serde_json::from_str::<serde_json::Value>(r#""python_sdk""#)
+                .expect("fixture is valid JSON"),
+        ),
+        (
+            ConversationInitiationSource::DotnetSdk,
+            serde_json::from_str::<serde_json::Value>(r#""dotnet_sdk""#)
+                .expect("fixture is valid JSON"),
+        ),
+        (
+            ConversationInitiationSource::GoSdk,
+            serde_json::from_str::<serde_json::Value>(r#""go_sdk""#)
+                .expect("fixture is valid JSON"),
+        ),
+        (
+            ConversationInitiationSource::JavaSdk,
+            serde_json::from_str::<serde_json::Value>(r#""java_sdk""#)
+                .expect("fixture is valid JSON"),
+        ),
+        (
+            ConversationInitiationSource::PhpSdk,
+            serde_json::from_str::<serde_json::Value>(r#""php_sdk""#)
+                .expect("fixture is valid JSON"),
+        ),
+        (
+            ConversationInitiationSource::RubySdk,
+            serde_json::from_str::<serde_json::Value>(r#""ruby_sdk""#)
+                .expect("fixture is valid JSON"),
+        ),
+        (
+            ConversationInitiationSource::RustSdk,
+            serde_json::from_str::<serde_json::Value>(r#""rust_sdk""#)
                 .expect("fixture is valid JSON"),
         ),
         (
@@ -113895,6 +114413,96 @@ fn scribe_warning_message_type_variants_round_trip_through_serde() {
 }
 
 #[test]
+fn keyterms_updated_message_type_variants_round_trip_through_serde() {
+    let cases: Vec<(KeytermsUpdatedMessageType, serde_json::Value)> = vec![(
+        KeytermsUpdatedMessageType::KeytermsUpdated,
+        serde_json::from_str::<serde_json::Value>(r#""keyterms_updated""#)
+            .expect("fixture is valid JSON"),
+    )];
+    for (variant, wire) in cases {
+        assert_eq!(
+            serde_json::to_value(&variant).expect("variant should serialize"),
+            wire,
+        );
+        let decoded: KeytermsUpdatedMessageType =
+            serde_json::from_value(wire.clone()).expect("wire value should deserialize");
+        assert_eq!(decoded, variant);
+    }
+
+    let unrecognized = serde_json::Value::String("__not_a_declared_variant__".to_string());
+    let decoded: KeytermsUpdatedMessageType = serde_json::from_value(unrecognized.clone())
+        .expect("an unrecognized value should fall through to the catch-all variant");
+    assert_eq!(
+        serde_json::to_value(&decoded).expect("catch-all should serialize"),
+        unrecognized,
+    );
+}
+
+#[test]
+fn keyterms_update_rejected_message_type_variants_round_trip_through_serde() {
+    let cases: Vec<(KeytermsUpdateRejectedMessageType, serde_json::Value)> = vec![(
+        KeytermsUpdateRejectedMessageType::KeytermsUpdateRejected,
+        serde_json::from_str::<serde_json::Value>(r#""keyterms_update_rejected""#)
+            .expect("fixture is valid JSON"),
+    )];
+    for (variant, wire) in cases {
+        assert_eq!(
+            serde_json::to_value(&variant).expect("variant should serialize"),
+            wire,
+        );
+        let decoded: KeytermsUpdateRejectedMessageType =
+            serde_json::from_value(wire.clone()).expect("wire value should deserialize");
+        assert_eq!(decoded, variant);
+    }
+
+    let unrecognized = serde_json::Value::String("__not_a_declared_variant__".to_string());
+    let decoded: KeytermsUpdateRejectedMessageType = serde_json::from_value(unrecognized.clone())
+        .expect("an unrecognized value should fall through to the catch-all variant");
+    assert_eq!(
+        serde_json::to_value(&decoded).expect("catch-all should serialize"),
+        unrecognized,
+    );
+}
+
+#[test]
+fn reason_variants_round_trip_through_serde() {
+    let cases: Vec<(Reason, serde_json::Value)> = vec![
+        (
+            Reason::TooManyTerms,
+            serde_json::from_str::<serde_json::Value>(r#""too_many_terms""#)
+                .expect("fixture is valid JSON"),
+        ),
+        (
+            Reason::TooManyCharacters,
+            serde_json::from_str::<serde_json::Value>(r#""too_many_characters""#)
+                .expect("fixture is valid JSON"),
+        ),
+        (
+            Reason::InvalidKeyterm,
+            serde_json::from_str::<serde_json::Value>(r#""invalid_keyterm""#)
+                .expect("fixture is valid JSON"),
+        ),
+    ];
+    for (variant, wire) in cases {
+        assert_eq!(
+            serde_json::to_value(&variant).expect("variant should serialize"),
+            wire,
+        );
+        let decoded: Reason =
+            serde_json::from_value(wire.clone()).expect("wire value should deserialize");
+        assert_eq!(decoded, variant);
+    }
+
+    let unrecognized = serde_json::Value::String("__not_a_declared_variant__".to_string());
+    let decoded: Reason = serde_json::from_value(unrecognized.clone())
+        .expect("an unrecognized value should fall through to the catch-all variant");
+    assert_eq!(
+        serde_json::to_value(&decoded).expect("catch-all should serialize"),
+        unrecognized,
+    );
+}
+
+#[test]
 fn scribe_quota_exceeded_error_message_type_variants_round_trip_through_serde() {
     let cases: Vec<(ScribeQuotaExceededErrorMessageType, serde_json::Value)> = vec![(
         ScribeQuotaExceededErrorMessageType::QuotaExceeded,
@@ -114346,6 +114954,39 @@ fn translation_realtime_tts_model_id_variants_round_trip_through_serde() {
 
     let unrecognized = serde_json::Value::String("__not_a_declared_variant__".to_string());
     let decoded: TranslationRealtimeTtsModelId = serde_json::from_value(unrecognized.clone())
+        .expect("an unrecognized value should fall through to the catch-all variant");
+    assert_eq!(
+        serde_json::to_value(&decoded).expect("catch-all should serialize"),
+        unrecognized,
+    );
+}
+
+#[test]
+fn translation_realtime_stt_model_id_variants_round_trip_through_serde() {
+    let cases: Vec<(TranslationRealtimeSttModelId, serde_json::Value)> = vec![
+        (
+            TranslationRealtimeSttModelId::ScribeV3Live,
+            serde_json::from_str::<serde_json::Value>(r#""scribe_v3_live""#)
+                .expect("fixture is valid JSON"),
+        ),
+        (
+            TranslationRealtimeSttModelId::ScribeV3LiveMedical,
+            serde_json::from_str::<serde_json::Value>(r#""scribe_v3_live_medical""#)
+                .expect("fixture is valid JSON"),
+        ),
+    ];
+    for (variant, wire) in cases {
+        assert_eq!(
+            serde_json::to_value(&variant).expect("variant should serialize"),
+            wire,
+        );
+        let decoded: TranslationRealtimeSttModelId =
+            serde_json::from_value(wire.clone()).expect("wire value should deserialize");
+        assert_eq!(decoded, variant);
+    }
+
+    let unrecognized = serde_json::Value::String("__not_a_declared_variant__".to_string());
+    let decoded: TranslationRealtimeSttModelId = serde_json::from_value(unrecognized.clone())
         .expect("an unrecognized value should fall through to the catch-all variant");
     assert_eq!(
         serde_json::to_value(&decoded).expect("catch-all should serialize"),
@@ -116077,6 +116718,36 @@ fn source_info_source_variants_round_trip_through_serde() {
         (
             SourceInfoSource::PythonSdk,
             serde_json::from_str::<serde_json::Value>(r#""python_sdk""#)
+                .expect("fixture is valid JSON"),
+        ),
+        (
+            SourceInfoSource::DotnetSdk,
+            serde_json::from_str::<serde_json::Value>(r#""dotnet_sdk""#)
+                .expect("fixture is valid JSON"),
+        ),
+        (
+            SourceInfoSource::GoSdk,
+            serde_json::from_str::<serde_json::Value>(r#""go_sdk""#)
+                .expect("fixture is valid JSON"),
+        ),
+        (
+            SourceInfoSource::JavaSdk,
+            serde_json::from_str::<serde_json::Value>(r#""java_sdk""#)
+                .expect("fixture is valid JSON"),
+        ),
+        (
+            SourceInfoSource::PhpSdk,
+            serde_json::from_str::<serde_json::Value>(r#""php_sdk""#)
+                .expect("fixture is valid JSON"),
+        ),
+        (
+            SourceInfoSource::RubySdk,
+            serde_json::from_str::<serde_json::Value>(r#""ruby_sdk""#)
+                .expect("fixture is valid JSON"),
+        ),
+        (
+            SourceInfoSource::RustSdk,
+            serde_json::from_str::<serde_json::Value>(r#""rust_sdk""#)
                 .expect("fixture is valid JSON"),
         ),
         (

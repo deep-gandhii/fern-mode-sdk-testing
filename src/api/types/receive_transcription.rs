@@ -14,6 +14,8 @@ pub enum ReceiveTranscription {
     RedactedTranscript(RedactedTranscript),
     EditedTranscript(EditedTranscript),
     ScribeWarning(ScribeWarning),
+    KeytermsUpdated(KeytermsUpdated),
+    KeytermsUpdateRejected(KeytermsUpdateRejected),
     ScribeError(ScribeError),
     ScribeAuthError(ScribeAuthError),
     ScribeQuotaExceededError(ScribeQuotaExceededError),
@@ -266,6 +268,48 @@ impl<'de> serde::Deserialize<'de> for ReceiveTranscription {
                     }
                 }
                 return Ok(chosen.unwrap_or(Self::ScribeWarning(parsed)));
+            }
+        }
+
+        if value
+            .get("message_type")
+            .and_then(serde_json::Value::as_str)
+            == Some("keyterms_updated")
+        {
+            matched_literal = true;
+            if let Ok(parsed) = serde_json::from_value::<KeytermsUpdated>(value.clone()) {
+                let best = matching_keys(&["message_type", "keyterm_count"]);
+                let mut chosen = None;
+                let score = matching_keys(&["message_type", "text", "edited_text"]);
+                if score > best {
+                    if let Ok(alternative) =
+                        serde_json::from_value::<EditedTranscript>(value.clone())
+                    {
+                        chosen = Some(Self::EditedTranscript(alternative));
+                    }
+                }
+                return Ok(chosen.unwrap_or(Self::KeytermsUpdated(parsed)));
+            }
+        }
+
+        if value
+            .get("message_type")
+            .and_then(serde_json::Value::as_str)
+            == Some("keyterms_update_rejected")
+        {
+            matched_literal = true;
+            if let Ok(parsed) = serde_json::from_value::<KeytermsUpdateRejected>(value.clone()) {
+                let best = matching_keys(&["message_type", "reason", "detail"]);
+                let mut chosen = None;
+                let score = matching_keys(&["message_type", "text", "edited_text"]);
+                if score > best {
+                    if let Ok(alternative) =
+                        serde_json::from_value::<EditedTranscript>(value.clone())
+                    {
+                        chosen = Some(Self::EditedTranscript(alternative));
+                    }
+                }
+                return Ok(chosen.unwrap_or(Self::KeytermsUpdateRejected(parsed)));
             }
         }
 
@@ -620,6 +664,14 @@ impl<'de> serde::Deserialize<'de> for ReceiveTranscription {
                 return Ok(Self::ScribeWarning(parsed));
             }
 
+            if let Ok(parsed) = serde_json::from_value::<KeytermsUpdated>(value.clone()) {
+                return Ok(Self::KeytermsUpdated(parsed));
+            }
+
+            if let Ok(parsed) = serde_json::from_value::<KeytermsUpdateRejected>(value.clone()) {
+                return Ok(Self::KeytermsUpdateRejected(parsed));
+            }
+
             if let Ok(parsed) = serde_json::from_value::<ScribeError>(value.clone()) {
                 return Ok(Self::ScribeError(parsed));
             }
@@ -891,6 +943,42 @@ impl ReceiveTranscription {
     pub fn into_scribe_warning(self) -> Option<ScribeWarning> {
         match self {
             Self::ScribeWarning(value) => Some(value),
+            _ => None,
+        }
+    }
+
+    pub fn is_keyterms_updated(&self) -> bool {
+        matches!(self, Self::KeytermsUpdated(_))
+    }
+
+    pub fn as_keyterms_updated(&self) -> Option<&KeytermsUpdated> {
+        match self {
+            Self::KeytermsUpdated(value) => Some(value),
+            _ => None,
+        }
+    }
+
+    pub fn into_keyterms_updated(self) -> Option<KeytermsUpdated> {
+        match self {
+            Self::KeytermsUpdated(value) => Some(value),
+            _ => None,
+        }
+    }
+
+    pub fn is_keyterms_update_rejected(&self) -> bool {
+        matches!(self, Self::KeytermsUpdateRejected(_))
+    }
+
+    pub fn as_keyterms_update_rejected(&self) -> Option<&KeytermsUpdateRejected> {
+        match self {
+            Self::KeytermsUpdateRejected(value) => Some(value),
+            _ => None,
+        }
+    }
+
+    pub fn into_keyterms_update_rejected(self) -> Option<KeytermsUpdateRejected> {
+        match self {
+            Self::KeytermsUpdateRejected(value) => Some(value),
             _ => None,
         }
     }
@@ -1210,6 +1298,16 @@ impl fmt::Display for ReceiveTranscription {
                 serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
             ),
             Self::ScribeWarning(value) => write!(
+                f,
+                "{}",
+                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
+            ),
+            Self::KeytermsUpdated(value) => write!(
+                f,
+                "{}",
+                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
+            ),
+            Self::KeytermsUpdateRejected(value) => write!(
                 f,
                 "{}",
                 serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))

@@ -2917,6 +2917,7 @@ async fn resubmit_sends_the_real_wire_request() {
                                     "trigger_action": {
                                         "type": "end_call"
                                     },
+                                    "include_rationale": true,
                                     "evaluate_full_response_only": true
                                 }
                             ]
@@ -4323,6 +4324,7 @@ async fn resubmit_surfaces_the_declared_422() {
                                     "trigger_action": {
                                         "type": "end_call"
                                     },
+                                    "include_rationale": true,
                                     "evaluate_full_response_only": true
                                 }
                             ]

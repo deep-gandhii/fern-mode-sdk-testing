@@ -9,6 +9,9 @@ pub struct ListForWorkspaceQueryRequest {
     /// Only issues for this agent.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub agent_id: Option<String>,
+    /// Filter agent issues by conversation id.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub conversation_id: Option<String>,
     /// Filter agent issues by status.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub status: Option<AgentConversationTicketStatus>,
@@ -52,6 +55,7 @@ impl ListForWorkspaceQueryRequest {
 pub struct ListForWorkspaceQueryRequestBuilder {
     page_size: Option<i64>,
     agent_id: Option<String>,
+    conversation_id: Option<String>,
     status: Option<AgentConversationTicketStatus>,
     sources: Option<Vec<AgentConversationTicketSource>>,
     priorities: Option<Vec<AgentConversationTicketPriority>>,
@@ -72,6 +76,11 @@ impl ListForWorkspaceQueryRequestBuilder {
 
     pub fn agent_id(mut self, value: impl Into<String>) -> Self {
         self.agent_id = Some(value.into());
+        self
+    }
+
+    pub fn conversation_id(mut self, value: impl Into<String>) -> Self {
+        self.conversation_id = Some(value.into());
         self
     }
 
@@ -130,6 +139,7 @@ impl ListForWorkspaceQueryRequestBuilder {
         Ok(ListForWorkspaceQueryRequest {
             page_size: self.page_size,
             agent_id: self.agent_id,
+            conversation_id: self.conversation_id,
             status: self.status,
             sources: self.sources,
             priorities: self.priorities,
